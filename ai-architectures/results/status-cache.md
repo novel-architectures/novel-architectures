@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(2591 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(2594 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
+- proof-204-chunk1-lr2p5-summary.json: None steps=None acc=None
+- proof-204-169c-d256-s16000-lr2p5e-3-seed0-chunk1.json: charlm steps=16000 acc=0.624
+- proof-204-169c-d256-s16000-lr2p5e-3-seed0-chunk1-chunk-summary.json: None steps=None acc=None
 - proof-204-lrstab-summary.json: None steps=None acc=None
 - proof-204-lrstab-lr3p5e-3-summary.json: None steps=None acc=None
 - proof-204-lrstab-lr2p5e-3-summary.json: None steps=None acc=None
 - proof-204-lrstab-169c-d256-s16000-stop2000-lr3p5e-3-seed0.json: charlm steps=16000 acc=0.597
 - proof-204-lrstab-169c-d256-s16000-stop2000-lr3p5e-3-seed0-chunk-summary.json: None steps=None acc=None
-- proof-204-lrstab-169c-d256-s16000-stop2000-lr2p5e-3-seed0.json: charlm steps=16000 acc=0.606
-- proof-204-lrstab-169c-d256-s16000-stop2000-lr2p5e-3-seed0-chunk-summary.json: None steps=None acc=None
-- verify-204-equiv-uninterrupted.json: charlm steps=200 acc=0.412
