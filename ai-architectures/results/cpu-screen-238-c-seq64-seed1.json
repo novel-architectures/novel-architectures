@@ -1,0 +1,114 @@
+{
+  "candidate": 238,
+  "arm": "noscale",
+  "task": "charlm",
+  "steps": 800,
+  "steps_executed": 800,
+  "batch": 8,
+  "seed": 1,
+  "seq_len": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "noscale bounded gated conv 6L d168 lambda-init0.1 RF6 tied head",
+  "params": 875448,
+  "val_eval_loss": 1.7932002425193787,
+  "val_perplexity": 6.008650870222848,
+  "val_accuracy": 0.4978515625,
+  "test_eval_loss": 1.784963035583496,
+  "test_perplexity": 5.959359659258656,
+  "test_accuracy": 0.490625,
+  "val_bucket_ce": [
+    1.850744092464447,
+    1.7580550909042358,
+    1.7736045837402343,
+    1.7903972268104553
+  ],
+  "gate_mean_per_block": [
+    0.5594679117202759,
+    0.4746629297733307,
+    0.45256146788597107,
+    0.4469485580921173,
+    0.4294745624065399,
+    0.44794419407844543
+  ],
+  "gate_sat_per_block": [
+    0.7949451208114624,
+    0.6626209020614624,
+    0.6961262822151184,
+    0.741455078125,
+    0.7660667896270752,
+    0.7919224500656128
+  ],
+  "lambda_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "lambda_min_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "lambda_max_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "lambda_std_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "stream_rms_per_block": [
+    0.6905586123466492,
+    0.9898665547370911,
+    1.2293461561203003,
+    1.4269979000091553,
+    1.6058861017227173,
+    1.814710259437561
+  ],
+  "conv_branch_ratio_per_block": [
+    7.726027488708496,
+    0.8835240006446838,
+    0.6100011467933655,
+    0.4957497715950012,
+    0.4235341548919678,
+    0.39231130480766296
+  ],
+  "cand_abs_mean_per_block": [
+    0.9168037176132202,
+    0.9028283953666687,
+    0.9098552465438843,
+    0.9170277118682861,
+    0.9220917224884033,
+    0.9281651377677917
+  ],
+  "cand_sat_per_block": [
+    0.7459891438484192,
+    0.7298176884651184,
+    0.7561732530593872,
+    0.7775413990020752,
+    0.7863537073135376,
+    0.8014439344406128
+  ],
+  "final_train_loss": 1.7616270875930786,
+  "clip_fraction": 0.04,
+  "grad_norm_mean": 0.6698321598023176,
+  "grad_norm_max": 3.239231824874878,
+  "train_seconds": 21.1,
+  "s_per_step": 0.0264,
+  "chars_seen": 409600
+}
