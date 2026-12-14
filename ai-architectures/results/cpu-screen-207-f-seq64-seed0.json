@@ -1,0 +1,40 @@
+{
+  "candidate": 207,
+  "arm": "reverse",
+  "task": "charlm",
+  "steps": 800,
+  "steps_executed": 800,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "reverse two-stream 8L d64 MLP256 tied head",
+  "params": 506752,
+  "val_eval_loss": 3.149250531196594,
+  "val_perplexity": 23.318581480882433,
+  "val_accuracy": 0.191015625,
+  "test_eval_loss": 3.0881953477859496,
+  "test_perplexity": 21.937452758957903,
+  "test_accuracy": 0.1896484375,
+  "val_bucket_ce": [
+    3.155183267593384,
+    3.101930260658264,
+    3.1934858560562134,
+    3.1464030265808107
+  ],
+  "val_random_order_perplexity": 24.694678904122274,
+  "mix_fraction": {
+    "identity": 0.5,
+    "random": 0.0,
+    "reverse": 0.5
+  },
+  "final_train_loss": 3.1103412961959838,
+  "clip_fraction": 0.04,
+  "grad_norm_mean": 0.4718412097170949,
+  "grad_norm_max": 3.17811918258667,
+  "train_seconds": 38.0,
+  "s_per_step": 0.0475,
+  "chars_seen": 409600
+}
