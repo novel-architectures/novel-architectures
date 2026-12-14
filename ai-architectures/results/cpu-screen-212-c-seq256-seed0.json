@@ -1,0 +1,50 @@
+{
+  "candidate": 212,
+  "arm": "plain",
+  "task": "charlm",
+  "steps": 200,
+  "steps_executed": 200,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "plain glu-full-conv 6L d168 dil1-32 tied head",
+  "params": 875784,
+  "val_eval_loss": 2.063461971282959,
+  "val_perplexity": 7.873179404729839,
+  "val_accuracy": 0.410009765625,
+  "test_eval_loss": 2.0921847343444826,
+  "test_perplexity": 8.102597865105228,
+  "test_accuracy": 0.4017578125,
+  "val_bucket_ce": [
+    2.106375288963318,
+    2.050970697402954,
+    2.0344668507575987,
+    2.0620351433753967
+  ],
+  "gate_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "gate_sat_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "final_train_loss": 2.0997283935546873,
+  "clip_fraction": 0.1,
+  "grad_norm_mean": 0.7109621481597423,
+  "grad_norm_max": 3.2290544509887695,
+  "train_seconds": 16.8,
+  "s_per_step": 0.0842,
+  "chars_seen": 409600
+}
