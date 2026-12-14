@@ -1,16 +1,7 @@
-# Trainer liveness — 2026-12-10 04:14:15 UTC
+# Trainer liveness — 2026-12-14 01:44:22 UTC
 
-- PID 18422 (up 04:30): `venv/bin/python prototypes/torch_lab/train_ier_mqar.py --model ier3 --steps 2000 --n-pairs 16 --n-queries 16 --result-name 200-ier3-p16`
-- PID 18423 (up 04:30): `venv/bin/python prototypes/torch_lab/train_ier_mqar.py --model ier0 --steps 2000 --n-pairs 16 --n-queries 16 --result-name 200-ier0-p16`
-- PID 18424 (up 04:30): `venv/bin/python prototypes/torch_lab/train_ier_mqar.py --model ier5 --steps 2000 --n-pairs 16 --n-queries 16 --result-name 200-ier5-p16`
-- PID 18425 (up 04:30): `venv/bin/python prototypes/torch_lab/train_comp85_mqar.py --d 64 --batch 64 --steps 2000 --lr 2e-3 --seed 0 --lattice --causal-ttt --n-pairs 16 --n-queries 16 --result-name 200-comp101-p16 --eval-nois`
+- PID 15906 (up 01:06): `../../venv/bin/python train_mps205_charlm.py --arm flat --steps 200 --seq-len 256 --seed 0 --lr 1e-3 --result-name verify-205-flat-seq256-s200-lr1e3.json`
 
 Latest log lines:
-- autobot.log: 2026-12-10T04:14:15Z trainer running — results sync SKIPPED (partial JSON risk); liveness only
-- batch-200-nohup2.log: === wave 2 (16-pair legs) 2026-12-10T04:09:45Z ===
-- batch-200.log: --- comp101-p16 started (2026-12-10T04:09:45Z) ---
-- mqar-200-comp101-p16.log: CHECKPOINT step 250 -> /home/hatch/workspace/novel-ai-architecture/checkpoints/mqar-200-comp101-p16.pt
-- mqar-200-ier0-p16.log: CHECKPOINT step 500 -> /home/hatch/workspace/novel-ai-architecture/checkpoints/mqar-200-ier0-p16.pt
-- mqar-200-ier3-p16.log: CHECKPOINT step 250 -> /home/hatch/workspace/novel-ai-architecture/checkpoints/mqar-200-ier3-p16.pt
-- mqar-200-ier5-p16.log: MODEL DEVICE: cpu params=99780 vocab=64 model=ier5
-- mqar-200-ier5-p64.log: {"model": "200-ier5-p64", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "n_pairs": 64, "n_queries": 64, "distinct": false, "ier_model": "ier5", "ier_n_steps": 5, "ier_read_mode": "su
+- autobot.log: 2026-12-14T01:44:22Z trainer running — results sync SKIPPED (partial JSON risk); liveness only
+- proof-204-seed1-chunk3-lr2p5-watch.log: 2026-12-14 01:43:43 UTC poll 4: charlesblob/arch-hnet204-169c-d256-seed1-chunk3-lr2p5 has status "KernelWorkerStatus.RUNNING"
