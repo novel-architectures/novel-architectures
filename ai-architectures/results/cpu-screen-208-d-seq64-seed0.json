@@ -1,0 +1,51 @@
+{
+  "candidate": 208,
+  "arm": "fclamped",
+  "task": "charlm",
+  "steps": 800,
+  "steps_executed": 800,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "fclamped QRNN 6L d140 k2 tied head",
+  "params": 872340,
+  "val_eval_loss": 1.9268311500549316,
+  "val_perplexity": 6.86771297180924,
+  "val_accuracy": 0.4541015625,
+  "test_eval_loss": 1.91925390958786,
+  "test_perplexity": 6.815871315549503,
+  "test_accuracy": 0.440625,
+  "val_bucket_ce": [
+    1.9982585430145263,
+    1.8733436822891236,
+    1.907880687713623,
+    1.9278414011001588
+  ],
+  "mean_f_per_layer": [
+    0.8157076239585876,
+    0.8878903388977051,
+    0.9139561057090759,
+    0.9389556646347046,
+    0.9564273357391357,
+    0.9671737551689148
+  ],
+  "horizon_per_layer": [
+    5.426160438537566,
+    8.919837863817516,
+    11.621975135375529,
+    16.38153637050678,
+    22.95016880338373,
+    30.463429647397195
+  ],
+  "h_abs_max": 0.9999973177909851,
+  "final_train_loss": 1.8993924164772034,
+  "clip_fraction": 0.02625,
+  "grad_norm_mean": 0.6706570606306195,
+  "grad_norm_max": 3.6656076908111572,
+  "train_seconds": 56.2,
+  "s_per_step": 0.0703,
+  "chars_seen": 409600
+}
