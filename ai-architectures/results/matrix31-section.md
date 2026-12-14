@@ -1299,3 +1299,10 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 - Screen log `results/screens-205.log` (DONE 01:39:54Z): seq256 arm (b) mean val ppl 13.6247 vs bar <=6.46; seq64 (b) 8.5908 vs bar 12.7643. Ablation gaps seq256: uniform +9.6845, shuffled -1.7065 (both must exceed +0.2).
 - Verdict per screen: **KILLED — shuffled gap -1.7065 <= 0.2** (shuffling helped, so the state mechanism earns nothing measurable). Routine kill, no message to Thomas.
 - A flat-control verify (`results/verify-205-flat-seq256-s200-lr1e3.json`, val ppl 19.9191) landed 01:44Z during this tick; driver fairness review may follow — this entry records the screen verdict only. (Entry added by the 20:42 EST hub-watch tick.)
+
+## Dec 14 ~17:12 EST — Candidate 230 composed proof landed — FAIL, killed
+
+- Kernel `andyrew09/arch-230-composed-proof-d256-s1500` COMPLETE, output pulled by hub-watch self-loop tick; numbers from `kaggle/kernel-230-proof-andrew/output/arch-230-composed-proof-d256-s1500.log` PROOF-230 DONE line (lr 0.0025 chosen by probe, two-seed means).
+- proof-composed val **3.7699** / test 3.8818; proof-plain val 3.8339 / test 3.9550; bar (plain − 0.5) **3.3339** — composed misses the bar by ~0.44, gap over plain only 0.064.
+- Ablations: proof-alloc 3.7754, proof-splineonly 3.8221, proof-shuffled **3.7682** — shuffled ties/beats composed, so the composition mechanism earns nothing; gain is capacity, not structure.
+- Verdict: **FAIL / KILLED** per pre-registered bar. Routine kill, no message to Thomas. Next dispatch is the continuous-engine driver's call (241 already dispatched per STATE.md). (Entry added by the 17:12 EST hub-watch tick.)
