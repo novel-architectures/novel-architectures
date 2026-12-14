@@ -1,0 +1,52 @@
+{
+  "candidate": 205,
+  "arm": "shuffled",
+  "task": "charlm",
+  "steps": 800,
+  "steps_executed": 800,
+  "batch": 8,
+  "seed": 1,
+  "seq_len": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "frob_mode": "unit",
+  "config": "MPS H=4 D=64 R=16 emb64 alpha_hidden128 readout_hidden320",
+  "params": 1011905,
+  "val_eval_loss": 2.174818289279938,
+  "val_perplexity": 8.800585816100865,
+  "val_accuracy": 0.37890625,
+  "test_eval_loss": 2.1496925354003906,
+  "test_perplexity": 8.58221926286908,
+  "test_accuracy": 0.38203125,
+  "val_bucket_ce": [
+    2.220388078689575,
+    2.099103128910065,
+    2.2230282545089723,
+    2.1567537903785707
+  ],
+  "final_train_loss": 2.1339224100112917,
+  "clip_fraction": 0.05,
+  "grad_norm_mean": 0.7401616550981999,
+  "grad_norm_max": 17.798097610473633,
+  "diagnostics": {
+    "state_eff_rank_per_head": [
+      7.7393879890441895,
+      38.15107345581055,
+      8.267317771911621,
+      34.77116775512695
+    ],
+    "state_eff_rank_mean": 22.232236742973328,
+    "alpha_entropy": 1.2863584756851196,
+    "alpha_entropy_max_logR": 2.772588722239781,
+    "log_norm_mean": -1.4141284227371216,
+    "log_norm_min": -2.636533737182617,
+    "log_norm_max": -0.5892260670661926,
+    "basis_spectral_norm_mean": 0.3545984625816345,
+    "basis_spectral_norm_max": 0.6021318435668945,
+    "basis_scale_mean": 0.9937832951545715
+  },
+  "train_seconds": 44.3,
+  "s_per_step": 0.0554,
+  "chars_seen": 409600
+}

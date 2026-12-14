@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(2602 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(2633 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
-- proof-204-seed1-chunk2-lr2p5-summary.json: None steps=None acc=None
-- proof-204-169c-d256-s16000-lr2p5e-3-seed1-chunk2.json: charlm steps=16000 acc=0.643
-- proof-204-169c-d256-s16000-lr2p5e-3-seed1-chunk2-chunk-summary.json: None steps=None acc=None
-- proof-204-seed1-chunk1-lr2p5-summary.json: None steps=None acc=None
-- proof-204-169c-d256-s16000-lr2p5e-3-seed1-chunk1-chunk-summary.json: None steps=None acc=None
-- proof-204-169c-d256-s16000-lr2p5e-3-seed1-chunk1.json: charlm steps=16000 acc=0.624
-- proof-204-169c-d256-s16000-lr2p5e-3-seed0-aws-final.json: charlm steps=16000 acc=0.666
-- proof-204-aws-summary.json: None steps=None acc=None
+- verify-206-sparse-seq256-s100.json: charlm steps=100 acc=None
+- verify-206-e-hnet-smoke30.json: charlm steps=30 acc=0.287
+- verify-206-random-k-smoke30.json: charlm steps=30 acc=None
+- verify-206-wide-dense-smoke30.json: charlm steps=30 acc=None
+- verify-206-sparse-smoke30.json: charlm steps=30 acc=None
+- verify-206-dense-smoke30.json: charlm steps=30 acc=None
+- verify-205-flat-seq256-s200-lr2p5e3.json: charlm steps=200 acc=None
+- verify-205-flat-seq256-s200-lr1e3.json: charlm steps=200 acc=None

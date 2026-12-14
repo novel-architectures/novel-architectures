@@ -1293,3 +1293,9 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 - Arm A seed 1: val **3.5793** / test 3.6849, acc 0.624; seq-64 eval val 3.8353. Two-seed mean val **3.5823** (3.5853 / 3.5793), params 12,357,328.
 - Arm B seed 1: val **3.5912** / test 3.6957, acc 0.621; seq-64 eval val 3.8264. Two-seed mean val **3.5900** (3.5887 / 3.5912), params 11,063,504.
 - Verdict: **dead tie** — A ahead by only 0.008 on val mean while carrying ~12% more params; B slightly better on seq-64 eval both seeds. The extra depth/params in A earn nothing measurable at d=256/1500 steps. Per the pre-agreed plan the cheaper config (arm B, 169(c)) is the decider candidate vs H-Net 3.3109 at 16k steps; firing it is the continuous-engine driver's / main agent's call, not this tick's. No breakthrough; routine candidate result per quiet rule, but it closes 203 and unblocks the decider. (Entry added by the 15:12 EST hub-watch tick.)
+
+## Dec 13 ~20:42 EST — Candidate 205 (matrix-product-state automaton) screen landed — KILLED
+
+- Screen log `results/screens-205.log` (DONE 01:39:54Z): seq256 arm (b) mean val ppl 13.6247 vs bar <=6.46; seq64 (b) 8.5908 vs bar 12.7643. Ablation gaps seq256: uniform +9.6845, shuffled -1.7065 (both must exceed +0.2).
+- Verdict per screen: **KILLED — shuffled gap -1.7065 <= 0.2** (shuffling helped, so the state mechanism earns nothing measurable). Routine kill, no message to Thomas.
+- A flat-control verify (`results/verify-205-flat-seq256-s200-lr1e3.json`, val ppl 19.9191) landed 01:44Z during this tick; driver fairness review may follow — this entry records the screen verdict only. (Entry added by the 20:42 EST hub-watch tick.)
