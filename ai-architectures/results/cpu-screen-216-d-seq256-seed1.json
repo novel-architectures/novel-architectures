@@ -1,0 +1,49 @@
+{
+  "candidate": 216,
+  "arm": "strided",
+  "task": "charlm",
+  "steps": 200,
+  "steps_executed": 200,
+  "batch": 8,
+  "seed": 1,
+  "seq_len": 256,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "strided conv+SWA-conformer 6L d168 convk2w225/SWAw16 tied head",
+  "params": 878331,
+  "val_eval_loss": 2.13775897026062,
+  "val_perplexity": 8.480411463455852,
+  "val_accuracy": 0.38623046875,
+  "test_eval_loss": 2.1629760026931764,
+  "test_perplexity": 8.69698142397185,
+  "test_accuracy": 0.380419921875,
+  "val_bucket_ce": [
+    2.176139235496521,
+    2.1262999773025513,
+    2.111981189250946,
+    2.1366154670715334
+  ],
+  "attn_entropy_per_block": [
+    0.39434102177619934,
+    0.4293062090873718,
+    0.29491126537323
+  ],
+  "attn_mean_lag_per_block": [
+    43.649147033691406,
+    41.759803771972656,
+    43.51247787475586
+  ],
+  "attn_max_logit_per_block": [
+    93.111328125,
+    114.05792999267578,
+    148.7825927734375
+  ],
+  "final_train_loss": 2.17190664768219,
+  "clip_fraction": 0.11,
+  "grad_norm_mean": 0.8345987039804459,
+  "grad_norm_max": 22.821308135986328,
+  "train_seconds": 30.1,
+  "s_per_step": 0.1507,
+  "chars_seen": 409600
+}
