@@ -1,0 +1,117 @@
+{
+  "candidate": 233,
+  "arm": "plain",
+  "task": "charlm",
+  "steps": 200,
+  "steps_executed": 200,
+  "batch": 8,
+  "seed": 1,
+  "seq_len": 256,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "plain splinegate-bounded-conv 6L k2 dil1 tied head",
+  "params": 875448,
+  "val_eval_loss": 1.8916550874710083,
+  "val_perplexity": 6.630333386483374,
+  "val_accuracy": 0.45576171875,
+  "test_eval_loss": 1.9139652729034424,
+  "test_perplexity": 6.779919799523066,
+  "test_accuracy": 0.44560546875,
+  "val_bucket_ce": [
+    1.9461715579032899,
+    1.8832742333412171,
+    1.8638339638710022,
+    1.8733406782150268
+  ],
+  "gate_mean_per_block": [
+    0.5562678575515747,
+    0.5189969539642334,
+    0.4525527060031891,
+    0.4501568078994751,
+    0.44809219241142273,
+    0.4258973300457001
+  ],
+  "gate_sat_per_block": [
+    0.7312796711921692,
+    0.4532645046710968,
+    0.5169677734375,
+    0.5354149341583252,
+    0.5268409252166748,
+    0.60809326171875
+  ],
+  "cand_abs_mean_per_block": [
+    0.8558599352836609,
+    0.8057203888893127,
+    0.8430867791175842,
+    0.8701017498970032,
+    0.8802453875541687,
+    0.907782256603241
+  ],
+  "cand_sat_per_block": [
+    0.5934913158416748,
+    0.4883597195148468,
+    0.5691004991531372,
+    0.6316644549369812,
+    0.6528117060661316,
+    0.7380545735359192
+  ],
+  "g_abs_mean_per_block": [
+    5.27822208404541,
+    3.0221076011657715,
+    3.3702516555786133,
+    3.467684507369995,
+    3.384143590927124,
+    3.741042375564575
+  ],
+  "g_out_frac_per_block": [
+    0.7250133752822876,
+    0.444577157497406,
+    0.5082135796546936,
+    0.5265270471572876,
+    0.5181419849395752,
+    0.5995599627494812
+  ],
+  "gate_logit_abs_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "coeff_norm_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "coeff_drift_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "w_silu_abs_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "basis_occupancy": null,
+  "basis_occupancy_share": null,
+  "dead_basis_count": null,
+  "final_train_loss": 1.9208749985694886,
+  "clip_fraction": 0.08,
+  "grad_norm_mean": 0.6305913177132606,
+  "grad_norm_max": 3.1721572875976562,
+  "train_seconds": 14.9,
+  "s_per_step": 0.0747,
+  "chars_seen": 409600
+}
