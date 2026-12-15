@@ -1320,3 +1320,8 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 - 255 (lr 0.0025): bilinear val **3.8129** / test 3.9327; additive 3.8418; rolled 3.8818 — gaps only ~0.029/0.069. Verdict in `results/proof-255-summary.json`: **KILLED**.
 - 257 (lr 0.0025): depthread val **3.8262** / test 3.9452; single 3.8418; uniform 3.8424 — gaps only ~0.016. Verdict in `results/proof-257-summary.json`: **KILLED**. (256 has lr-probe JSONs only, no summary yet.)
 - Routine kills, no message to Thomas. Next dispatch is the continuous-engine driver's call. (Entry added by the 04:42 EST hub-watch tick.)
+
+## Dec 15 ~05:12 EST — Candidate 258 pointer-copy proof landed — KILLED
+
+- 258 (lr 0.005 chosen by probe, two-seed means): pointer val **3.8142** / test 3.9258; single 3.8526; rolled 3.8627 — gaps +0.0385/+0.0485, below the >0.1 pass bar. Verdict in `results/proof-258-summary.json`: **KILLED**.
+- Routine kill, no message to Thomas. STATE.md records 259 already dispatched on Kaggle by the continuous-engine driver; this tick did not duplicate it. (Entry added by the 05:12 EST hub-watch tick.)
