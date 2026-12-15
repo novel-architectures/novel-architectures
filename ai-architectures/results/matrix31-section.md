@@ -1342,3 +1342,8 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 
 - 263 (lr 0.0025 chosen by probe, two-seed means): delta val **3.6824** / test 3.8090; single 3.8418; additive 3.7427 — gaps +0.1594 over single/anchor and +0.0604 over additive, clearing the >0.1 pass bar vs single. Verdict in `results/proof-263-summary.json`: **PASS**.
 - First proof-scale pass in the 251-263 run; reported to Thomas per hub-watch rules. Next dispatch is the continuous-engine driver's call. (Entry added by the 07:42 EST hub-watch tick.)
+
+## Dec 15 ~09:12 EST — Candidate 263 confirmation (3000 steps) landed — PASS
+
+- 263-confirm (lr 0.0025 chosen by per-arm probe, two-seed means): delta val **3.5152** / test 3.6310; single 3.7144; additive 3.5531 — gaps +0.1991 over single (bar >0.1, widened from +0.1594 at 1500 steps) and +0.0379 over additive (bar >0.02). Verdict in `results/proof-263c-summary.json`: **PASS**.
+- Already recorded in continuous-engine STATE.md and reported to Thomas before this tick; 279 DeltaNet+shortconv dispatched 09:05 EST and RUNNING on Kaggle per self-loop, not duplicated. (Entry added by the 09:12 EST hub-watch tick.)
