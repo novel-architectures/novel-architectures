@@ -1,0 +1,94 @@
+{
+  "candidate": 226,
+  "kind": "headline",
+  "arm": "plain",
+  "task": "charlm",
+  "steps": 1500,
+  "steps_executed": 1500,
+  "schedule_steps": 1500,
+  "batch": 32,
+  "seed": 1,
+  "seq_len": 256,
+  "lr": 0.0025,
+  "warmup_steps": 100,
+  "lm_data": "wikitext2",
+  "params": 1901718,
+  "val_eval_loss": 1.3461604118347168,
+  "val_perplexity": 3.8426430028512035,
+  "val_accuracy": 0.60103759765625,
+  "test_eval_loss": 1.3784988164901733,
+  "test_perplexity": 3.968939047301649,
+  "test_accuracy": 0.59390869140625,
+  "val_bucket_ce": [
+    1.373183584213257,
+    1.3486676692962647,
+    1.3245530724525452,
+    1.3382373809814454
+  ],
+  "gate_mean_per_block": [
+    0.3357272446155548,
+    0.4111170768737793,
+    0.467182457447052,
+    0.494418203830719,
+    0.5231026411056519,
+    0.5979344844818115
+  ],
+  "cand_sat_per_block": [
+    0.30706217885017395,
+    0.44809505343437195,
+    0.5253134965896606,
+    0.5641943216323853,
+    0.5913842916488647,
+    0.6561132669448853
+  ],
+  "cand_abs_mean_per_block": [
+    0.7404463291168213,
+    0.7965564727783203,
+    0.8220480680465698,
+    0.8360682129859924,
+    0.8457821607589722,
+    0.8720773458480835
+  ],
+  "v_out_frac_per_block": [
+    0.09102281928062439,
+    0.1959952414035797,
+    0.28184473514556885,
+    0.3284192979335785,
+    0.3623964786529541,
+    0.4382825791835785
+  ],
+  "coeff_drift_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "coeff_norm_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "w_silu_abs_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "basis_occupancy_share": null,
+  "dead_basis_count": null,
+  "final_train_loss": 1.31176739692688,
+  "clip_fraction": 0.029333333333333333,
+  "grad_norm_mean": 0.370077593177557,
+  "grad_norm_max": 3.829939842224121,
+  "train_seconds": 124.8,
+  "s_per_step": 0.0832,
+  "chars_seen": 12288000,
+  "device": "Tesla T4"
+}
