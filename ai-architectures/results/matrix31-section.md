@@ -1325,3 +1325,9 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 
 - 258 (lr 0.005 chosen by probe, two-seed means): pointer val **3.8142** / test 3.9258; single 3.8526; rolled 3.8627 — gaps +0.0385/+0.0485, below the >0.1 pass bar. Verdict in `results/proof-258-summary.json`: **KILLED**.
 - Routine kill, no message to Thomas. STATE.md records 259 already dispatched on Kaggle by the continuous-engine driver; this tick did not duplicate it. (Entry added by the 05:12 EST hub-watch tick.)
+
+## Dec 15 ~05:42 EST — Candidates 259 and 260 proofs landed — both KILLED
+
+- 259 (lr 0.0025 chosen by probe, two-seed means): neftune val **3.8541** / test 3.9772 — single beats it (gap single-minus-neftune -0.0123), hiddennoise also beats it (-0.0141). Verdict in `results/proof-259-summary.json`: **KILLED**.
+- 260 (lr 0.0025 chosen by probe, two-seed means): ema val **3.9127** / test 4.0382; single 3.8418; tailavg 3.8248 — both controls beat ema (gaps -0.0709/-0.0878). Verdict in `results/proof-260-summary.json`: **KILLED**.
+- Routine kills, no message to Thomas. Next dispatch is the continuous-engine driver's call. (Entry added by the 05:42 EST hub-watch tick.)
