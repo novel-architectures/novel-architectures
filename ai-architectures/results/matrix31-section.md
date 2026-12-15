@@ -1306,3 +1306,9 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 - proof-composed val **3.7699** / test 3.8818; proof-plain val 3.8339 / test 3.9550; bar (plain − 0.5) **3.3339** — composed misses the bar by ~0.44, gap over plain only 0.064.
 - Ablations: proof-alloc 3.7754, proof-splineonly 3.8221, proof-shuffled **3.7682** — shuffled ties/beats composed, so the composition mechanism earns nothing; gain is capacity, not structure.
 - Verdict: **FAIL / KILLED** per pre-registered bar. Routine kill, no message to Thomas. Next dispatch is the continuous-engine driver's call (241 already dispatched per STATE.md). (Entry added by the 17:12 EST hub-watch tick.)
+
+## Dec 15 ~00:12 EST — Candidates 251 and 252 proofs landed — both KILLED
+
+- 251 (lr 0.005 chosen by probe, two-seed means): primary val **3.8831** / test 3.9882; k2form 3.8928; shuffled 3.8838 — shuffled ties primary (gap 0.0008), mechanism earns nothing. Verdict in `results/proof-251-summary.json`: **KILLED**.
+- 252 (lr 0.0025 chosen by probe, two-seed means): deform val **3.8107** / test 3.9390; fixed 3.8418; rolled 3.8408 — gaps only ~0.031/0.030 over controls. Verdict in `results/proof-252-summary.json`: **KILLED**.
+- Routine kills, no message to Thomas. Next dispatch is the continuous-engine driver's call. (Entry added by the 00:12 EST hub-watch tick.)
