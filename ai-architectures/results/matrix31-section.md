@@ -1347,3 +1347,7 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 
 - 263-confirm (lr 0.0025 chosen by per-arm probe, two-seed means): delta val **3.5152** / test 3.6310; single 3.7144; additive 3.5531 — gaps +0.1991 over single (bar >0.1, widened from +0.1594 at 1500 steps) and +0.0379 over additive (bar >0.02). Verdict in `results/proof-263c-summary.json`: **PASS**.
 - Already recorded in continuous-engine STATE.md and reported to Thomas before this tick; 279 DeltaNet+shortconv dispatched 09:05 EST and RUNNING on Kaggle per self-loop, not duplicated. (Entry added by the 09:12 EST hub-watch tick.)
+
+## Dec 15 ~17:12 EST — Candidate 263 rung-3 shape probe (3000 steps) — PASS
+- 263-rung3-shape3000 (two-seed means, per-arm lr probe): scaled d512/10b val **3.2990** (3.2959/3.3020) / test 3.3956, lr 6.25e-4; current d255/6b val 3.5152 / test 3.6310, lr 2.5e-3 — gap +0.2162, clearing the >0.05 bar. Verdict in `results/proof-263r3-summary.json`: **PASS**.
+- Scaled at 3000 steps already below the H-Net 16k reference 3.3109 (different steps/schedule, so not a head-to-head win yet). Rung-4 decider already dispatched by the continuous-engine driver per STATE.md (~16:59 EST, Andrew's Kaggle, 16k steps); hub-watch did not duplicate it. (Entry added by the 17:12 EST hub-watch tick.)
