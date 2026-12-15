@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(3773 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(3783 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
-- proof-256-lrprobe-lr0.01-seed0.json: charlm steps=400 acc=None
-- proof-256-lrprobe-lr0.005-seed0.json: charlm steps=400 acc=None
-- proof-256-lrprobe-lr0.0025-seed0.json: charlm steps=400 acc=None
-- proof-255-summary.json: None steps=None acc=None
-- proof-255-rolled-d256-s1500-lr0.0025-seed1.json: charlm steps=1500 acc=None
-- proof-255-rolled-d256-s1500-lr0.0025-seed0.json: charlm steps=1500 acc=None
-- proof-255-lrprobe-lr0.01-seed0.json: charlm steps=400 acc=None
-- proof-255-lrprobe-lr0.005-seed0.json: charlm steps=400 acc=None
+- proof-257-uniform-d256-s1500-lr0.0025-seed1.json: charlm steps=1500 acc=None
+- proof-257-uniform-d256-s1500-lr0.0025-seed0.json: charlm steps=1500 acc=None
+- proof-257-summary.json: None steps=None acc=None
+- proof-257-single-d256-s1500-lr0.0025-seed1.json: charlm steps=1500 acc=None
+- proof-257-single-d256-s1500-lr0.0025-seed0.json: charlm steps=1500 acc=None
+- proof-257-lrprobe-lr0.01-seed0.json: charlm steps=400 acc=None
+- proof-257-lrprobe-lr0.005-seed0.json: charlm steps=400 acc=None
+- proof-257-lrprobe-lr0.0025-seed0.json: charlm steps=400 acc=None
