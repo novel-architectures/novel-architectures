@@ -1312,3 +1312,11 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 - 251 (lr 0.005 chosen by probe, two-seed means): primary val **3.8831** / test 3.9882; k2form 3.8928; shuffled 3.8838 — shuffled ties primary (gap 0.0008), mechanism earns nothing. Verdict in `results/proof-251-summary.json`: **KILLED**.
 - 252 (lr 0.0025 chosen by probe, two-seed means): deform val **3.8107** / test 3.9390; fixed 3.8418; rolled 3.8408 — gaps only ~0.031/0.030 over controls. Verdict in `results/proof-252-summary.json`: **KILLED**.
 - Routine kills, no message to Thomas. Next dispatch is the continuous-engine driver's call. (Entry added by the 00:12 EST hub-watch tick.)
+
+## Dec 15 ~04:42 EST — Candidates 253-255 and 257 proofs landed — all KILLED
+
+- 253 (lr 0.0025, two-seed means): multistream val **3.8439** / test 3.9629; single 3.8418; identitymix 3.8944 — single beats primary (gap -0.0021). Verdict in `results/proof-253-summary.json`: **KILLED**.
+- 254 (lr 0.0025): mtp val **3.8655** / test 3.9904; single 3.8406; shuffled 3.8556 — both controls beat primary. Verdict in `results/proof-254-summary.json`: **KILLED**.
+- 255 (lr 0.0025): bilinear val **3.8129** / test 3.9327; additive 3.8418; rolled 3.8818 — gaps only ~0.029/0.069. Verdict in `results/proof-255-summary.json`: **KILLED**.
+- 257 (lr 0.0025): depthread val **3.8262** / test 3.9452; single 3.8418; uniform 3.8424 — gaps only ~0.016. Verdict in `results/proof-257-summary.json`: **KILLED**. (256 has lr-probe JSONs only, no summary yet.)
+- Routine kills, no message to Thomas. Next dispatch is the continuous-engine driver's call. (Entry added by the 04:42 EST hub-watch tick.)
