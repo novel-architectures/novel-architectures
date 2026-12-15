@@ -1337,3 +1337,8 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 - 261 (lr 0.0025 chosen by probe, two-seed means): mask val **3.9590** / test 4.0943; single 3.8418; randrepl 4.1361 — single beats mask (gap -0.1172). Verdict in `results/proof-261-summary.json`: **KILLED**.
 - 262 (lr 0.005 chosen by probe, two-seed means): mixture val **3.8574** / test 3.9734; single 3.8526; shuffled 3.8464 — both controls beat mixture (gaps -0.0048/-0.0110). Verdict in `results/proof-262-summary.json`: **KILLED**.
 - Routine kills, no message to Thomas. Next dispatch is the continuous-engine driver's call. (Entry added by the 06:42 EST hub-watch tick.)
+
+## Dec 15 ~07:42 EST — Candidate 263 delta proof landed — PASS
+
+- 263 (lr 0.0025 chosen by probe, two-seed means): delta val **3.6824** / test 3.8090; single 3.8418; additive 3.7427 — gaps +0.1594 over single/anchor and +0.0604 over additive, clearing the >0.1 pass bar vs single. Verdict in `results/proof-263-summary.json`: **PASS**.
+- First proof-scale pass in the 251-263 run; reported to Thomas per hub-watch rules. Next dispatch is the continuous-engine driver's call. (Entry added by the 07:42 EST hub-watch tick.)
