@@ -1356,3 +1356,7 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 - 281 surprise-gated delta write (lr 0.0025, two-seed means): surprise val **3.5100** (3.5146/3.5055); plain 263 control 3.5152 (3.4933/3.5371); random-gate 3.6237 — gap only +0.0052 over plain, far below the >0.1 proof bar (beats random, so gate signal is real but negligible). Verdict: **KILLED** as an improvement over plain 263.
 - 282 two-timescale delta heads (lr 0.0025, two-seed mean): val **3.5198** (3.5048/3.5348) vs plain 3.5152 — slightly worse (-0.0046). Verdict: **KILLED**.
 - Routine kills, no message to Thomas. Next dispatch (283 state-erase) is the continuous-engine driver's call. (Entry added by the 11:12 EST hub-watch tick.)
+
+## Dec 16 ~15:42 EST — Candidate 283 state-erase proof (3000 steps) landed — KILLED
+- 283 state-erase regularization (erase_p 0.1, lr 0.0025 chosen by per-arm probe, two-seed means): erase val **3.5288** (3.5276/3.5301) / test 3.6521; plain 263 control 3.5152 / test 3.6310; eval-erase 3.5845 — erase is worse than plain by 0.0136 (gap plain-minus-erase -0.0136). Verdict in `results/proof-283-summary.json`: **KILLED**.
+- Third straight 263 add-on to fail (281 surprise, 282 two-timescale, 283 state-erase); plain 263 still the shape. Routine kill, no message to Thomas. Next dispatch is the continuous-engine driver's call. (Entry added by the 15:42 EST hub-watch tick.)
