@@ -1351,3 +1351,8 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 ## Dec 15 ~17:12 EST — Candidate 263 rung-3 shape probe (3000 steps) — PASS
 - 263-rung3-shape3000 (two-seed means, per-arm lr probe): scaled d512/10b val **3.2990** (3.2959/3.3020) / test 3.3956, lr 6.25e-4; current d255/6b val 3.5152 / test 3.6310, lr 2.5e-3 — gap +0.2162, clearing the >0.05 bar. Verdict in `results/proof-263r3-summary.json`: **PASS**.
 - Scaled at 3000 steps already below the H-Net 16k reference 3.3109 (different steps/schedule, so not a head-to-head win yet). Rung-4 decider already dispatched by the continuous-engine driver per STATE.md (~16:59 EST, Andrew's Kaggle, 16k steps); hub-watch did not duplicate it. (Entry added by the 17:12 EST hub-watch tick.)
+
+## Dec 16 ~11:12 EST — Candidates 281/282 proof (3000 steps) landed — KILLED
+- 281 surprise-gated delta write (lr 0.0025, two-seed means): surprise val **3.5100** (3.5146/3.5055); plain 263 control 3.5152 (3.4933/3.5371); random-gate 3.6237 — gap only +0.0052 over plain, far below the >0.1 proof bar (beats random, so gate signal is real but negligible). Verdict: **KILLED** as an improvement over plain 263.
+- 282 two-timescale delta heads (lr 0.0025, two-seed mean): val **3.5198** (3.5048/3.5348) vs plain 3.5152 — slightly worse (-0.0046). Verdict: **KILLED**.
+- Routine kills, no message to Thomas. Next dispatch (283 state-erase) is the continuous-engine driver's call. (Entry added by the 11:12 EST hub-watch tick.)
