@@ -31,7 +31,17 @@ NOW="$(date '+%Y-%m-%d %H:%M:%S %Z')"
     echo "- PID $pid (up $elapsed): \`$cmd\`"
     FOUND=1
   done
-  [ "$FOUND" = 0 ] && echo "- No train_*.py process running."
+  [ "$FOUND" = 0 ] && echo "- No local train_*.py process running (local training banned; AWS/Kaggle legs below)."
+  # Registered AWS leg (Dec 16, 2026): without this, liveness read "nothing
+  # running" during every AWS proof leg — a stale-status trap.
+  if [ -f "$LOGDIR/aws-active-leg.json" ]; then
+    python3 -c "
+import json,os
+d=json.load(open('$LOGDIR/aws-active-leg.json')); leg=d.get('leg','?')
+done=os.path.exists('$LOGDIR/collect-%s.done.json'%leg)
+print('- AWS leg %s on %s (%s), ETA %s EST, collected=%s; collector status: logs/collect-%s.status' % (leg,d.get('iid','?'),d.get('ip','?'),d.get('eta_est','?'),done,leg))
+" 2>/dev/null || true
+  fi
   echo
   echo "Latest log lines:"
   for f in "$LOGDIR"/*.log; do

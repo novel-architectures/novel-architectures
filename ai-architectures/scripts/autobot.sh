@@ -201,6 +201,11 @@ cmd_tick() {
   # 1b. Watchdog — auto-resume a dead recorded trainer (Thomas's rule
   # Nov 19: do this without being told).
   watchdog_resume
+  # 1c. AWS leg watchdog (Dec 16, 2026): detached collectors die on VM/cell
+  # restarts (282/283/280/286/287); restart a dead collector for the
+  # registered leg and flag stray running instances. Report-only in dry
+  # run; failure never fails the tick.
+  DRY_RUN="$DRY_RUN" bash "$SCRIPTS/aws-leg-watchdog.sh" 2>&1 | while read -r l; do log "$l"; done || true
   # 2. Status cache — regenerated from result JSONs, cannot drift.
   #    Dry run: skip the write, just say so.
   if [ "$DRY_RUN" = 1 ]; then
