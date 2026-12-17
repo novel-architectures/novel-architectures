@@ -1360,3 +1360,6 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 ## Dec 16 ~15:42 EST — Candidate 283 state-erase proof (3000 steps) landed — KILLED
 - 283 state-erase regularization (erase_p 0.1, lr 0.0025 chosen by per-arm probe, two-seed means): erase val **3.5288** (3.5276/3.5301) / test 3.6521; plain 263 control 3.5152 / test 3.6310; eval-erase 3.5845 — erase is worse than plain by 0.0136 (gap plain-minus-erase -0.0136). Verdict in `results/proof-283-summary.json`: **KILLED**.
 - Third straight 263 add-on to fail (281 surprise, 282 two-timescale, 283 state-erase); plain 263 still the shape. Routine kill, no message to Thomas. Next dispatch is the continuous-engine driver's call. (Entry added by the 15:42 EST hub-watch tick.)
+
+## Dec 16 ~18:42 EST — Candidate 286 slot-competitive delta proof (3000 steps) landed — worse than plain
+- 286 slot arm (lr 0.0025, two-seed): val **3.5405** (3.5553/3.5258) / test 3.6602; plain 263 control 3.5152 / test 3.6310 — worse than plain by 0.0253, no improvement. No proof-286-summary.json yet, so formal verdict/shuffled control still with the continuous-engine driver; on headline numbers this is another routine 263 add-on miss, no message to Thomas. (Entry added by the 18:42 EST hub-watch tick.)
