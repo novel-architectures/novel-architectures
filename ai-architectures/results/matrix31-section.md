@@ -1363,3 +1363,4 @@ refresh Nov 28 00:00 UTC. 102, 101, 84, 98 queued. 96 BLOCKED.
 
 ## Dec 16 ~18:42 EST — Candidate 286 slot-competitive delta proof (3000 steps) landed — worse than plain
 - 286 slot arm (lr 0.0025, two-seed): val **3.5405** (3.5553/3.5258) / test 3.6602; plain 263 control 3.5152 / test 3.6310 — worse than plain by 0.0253, no improvement. No proof-286-summary.json yet, so formal verdict/shuffled control still with the continuous-engine driver; on headline numbers this is another routine 263 add-on miss, no message to Thomas. (Entry added by the 18:42 EST hub-watch tick.)
+- Update Dec 16 ~20:12 EST: `results/proof-286-summary.json` landed, formal verdict **KILLED**: gap plain-minus-slot -0.0253 (needed >0.05), randslot-minus-slot +0.0479 (needed >0.02, passed that half). Slot addressing beats random slots but loses to plain 263. Routine kill, no message to Thomas. (Entry added by the 20:12 EST hub-watch tick.)
