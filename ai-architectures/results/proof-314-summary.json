@@ -1,0 +1,669 @@
+{
+  "candidate": "314",
+  "steps": 3000,
+  "chosen_lr_per_arm": {
+    "plain": 0.0025,
+    "ternwide": 0.00125,
+    "fpwide": 0.00125,
+    "ternplain": 0.0025
+  },
+  "probes": {
+    "plain": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.254388061562615,
+        "clip": 0.15666666666666668,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.23717114792926,
+        "clip": 0.1,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.309392745748914,
+        "clip": 0.07166666666666667,
+        "skipped": 0
+      }
+    ],
+    "ternwide": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.100982562741596,
+        "clip": 0.2633333333333333,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.124171823655056,
+        "clip": 0.15333333333333332,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.189979452014977,
+        "clip": 0.12166666666666667,
+        "skipped": 0
+      }
+    ],
+    "fpwide": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.004404074066307,
+        "clip": 0.155,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.057782480015754,
+        "clip": 0.11,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.2114646312191475,
+        "clip": 0.09166666666666666,
+        "skipped": 0
+      }
+    ],
+    "ternplain": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.5940762269933675,
+        "clip": 0.3883333333333333,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.511157215964729,
+        "clip": 0.17666666666666667,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.512213953840273,
+        "clip": 0.12166666666666667,
+        "skipped": 0
+      }
+    ]
+  },
+  "headline_attempts": {
+    "plain": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ],
+    "ternwide": [
+      {
+        "lr": 0.00125,
+        "ok": true
+      }
+    ],
+    "fpwide": [
+      {
+        "lr": 0.00125,
+        "ok": true
+      }
+    ],
+    "ternplain": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ]
+  },
+  "meta": {
+    "device": "Tesla T4",
+    "torch": "2.12.1+cu130",
+    "fla_version": "0.6.1",
+    "triton": "3.7.1",
+    "fla_tril_precision_env": "ieee(default)"
+  },
+  "verify": {
+    "mechanism": "ternary byte-matched wide delta: plain d255 H4 bf16 3753282B vs ternwide d576 H9 STE ternary 3487536B vs fpwide same shape 17394480B vs ternplain diagnostic 1023798B",
+    "n_blocks": {
+      "plain": 6,
+      "ternwide": 6,
+      "fpwide": 6,
+      "ternplain": 6
+    },
+    "heads": {
+      "plain": 4,
+      "ternwide": 9,
+      "fpwide": 9,
+      "ternplain": 4
+    },
+    "stored_bytes": {
+      "plain": 3753282,
+      "ternwide": 3487536,
+      "fpwide": 17394480,
+      "ternplain": 1023798
+    },
+    "state_floats_per_head": {
+      "plain": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "ternwide": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "fpwide": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "ternplain": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      }
+    },
+    "equiv_fla_bf16_vs_old_fp32": {
+      "256_sigmoid": {
+        "out_max_abs": 0.006457865238189697,
+        "out_rel": 0.0050078099593520164,
+        "grad_rel": [
+          0.0047383070923388,
+          0.004779215436428785,
+          0.004413186572492123,
+          0.0044536348432302475,
+          0.005183343775570393
+        ]
+      },
+      "130_sigmoid": {
+        "out_max_abs": 0.004735708236694336,
+        "out_rel": 0.0049449303187429905,
+        "grad_rel": [
+          0.004707281943410635,
+          0.0047151376493275166,
+          0.004528419114649296,
+          0.004443304613232613,
+          0.0051259263418614864
+        ]
+      }
+    },
+    "init_identical_ternwide_fpwide": true,
+    "init_identical_plain_ternplain": true,
+    "ternary_values_exact": true,
+    "leak_plain": 0.0,
+    "rf_plain": [
+      0.801457405090332,
+      0.040028251707553864,
+      0.010673850774765015
+    ],
+    "eval_smoke_plain": 1186.0201894096751,
+    "leak_ternwide": 0.0,
+    "rf_ternwide": [
+      0.8533657789230347,
+      0.028174132108688354,
+      0.015246987342834473
+    ],
+    "eval_smoke_ternwide": 1351.5358829375211,
+    "leak_fpwide": 0.0,
+    "rf_fpwide": [
+      1.0894241333007812,
+      0.05634760856628418,
+      0.018984436988830566
+    ],
+    "eval_smoke_fpwide": 1278.0596966021503,
+    "leak_ternplain": 0.0,
+    "rf_ternplain": [
+      0.5642913579940796,
+      0.02094539999961853,
+      0.00834512710571289
+    ],
+    "eval_smoke_ternplain": 1158.4602708976972,
+    "leaky_worst": 2.597940444946289
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "plain": 0.10845391750335694,
+      "ternwide": 0.28129883607228595,
+      "fpwide": 0.2824355959892273,
+      "ternplain": 0.10959343910217285
+    },
+    "projected_total_s": 6997.897951602936,
+    "projected_cost_usd": 1.0224706451508734
+  },
+  "means": {
+    "plain": {
+      "val_ppl": 3.5082854500992697,
+      "test_ppl": 3.6371310490849407,
+      "per_seed_val": [
+        3.5083959857023346,
+        3.5081749144962053
+      ],
+      "per_seed_test": [
+        3.6457060494620817,
+        3.6285560487077992
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16",
+      "val_ppl_at1500_midrun": [
+        3.7699997870442896,
+        3.7665756915939044
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.02,
+        0.021666666666666667
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1111,
+        0.1111
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.600728873660167,
+      "alpha_mean": 0.6719992918272814,
+      "delta_out_rms": 0.6371608381470044,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "stored_bytes": 3753282.0,
+      "heads": 4,
+      "ternary": false,
+      "latent_rms_per_block": [
+        [
+          0.064316026866436,
+          0.07439203560352325,
+          0.08165444433689117,
+          0.09186941385269165,
+          0.09290921688079834,
+          0.09241698682308197
+        ],
+        [
+          0.06284190714359283,
+          0.0731455609202385,
+          0.08240991085767746,
+          0.0864105373620987,
+          0.0887046605348587,
+          0.09311213344335556
+        ]
+      ]
+    },
+    "ternwide": {
+      "val_ppl": 3.3976239189358046,
+      "test_ppl": 3.493229363167641,
+      "per_seed_val": [
+        3.391777320460616,
+        3.403470517410993
+      ],
+      "per_seed_test": [
+        3.4933168749634618,
+        3.49314185137182
+      ],
+      "lr": 0.00125,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+ternary_ste",
+      "val_ppl_at1500_midrun": [
+        3.652464457045642,
+        3.65283030491062
+      ],
+      "params": 8697240,
+      "d": 576,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.05266666666666667,
+        0.050333333333333334
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.2857,
+        0.2855
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.5707879833877086,
+      "alpha_mean": 0.6785222013791403,
+      "delta_out_rms": 0.3826073408126831,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "stored_bytes": 3487536.0,
+      "heads": 9,
+      "ternary": true,
+      "latent_rms_per_block": [
+        [
+          0.038261834532022476,
+          0.04421689733862877,
+          0.04770287871360779,
+          0.04986847564578056,
+          0.05021001026034355,
+          0.051012009382247925
+        ],
+        [
+          0.038811296224594116,
+          0.04372096434235573,
+          0.04750174656510353,
+          0.04966146498918533,
+          0.05068666487932205,
+          0.05101330578327179
+        ]
+      ]
+    },
+    "fpwide": {
+      "val_ppl": 3.3141818474328466,
+      "test_ppl": 3.41820908426815,
+      "per_seed_val": [
+        3.3190145965466615,
+        3.3093490983190317
+      ],
+      "per_seed_test": [
+        3.4266848816147855,
+        3.4097332869215142
+      ],
+      "lr": 0.00125,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16",
+      "val_ppl_at1500_midrun": [
+        3.5635836274619512,
+        3.575220351833121
+      ],
+      "params": 8697240,
+      "d": 576,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.031,
+        0.028666666666666667
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.284,
+        0.2841
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.5617937264343102,
+      "alpha_mean": 0.7079853196938832,
+      "delta_out_rms": 0.6400365961094697,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "stored_bytes": 17394480.0,
+      "heads": 9,
+      "ternary": false,
+      "latent_rms_per_block": [
+        [
+          0.034775473177433014,
+          0.04025495424866676,
+          0.04418687894940376,
+          0.046436794102191925,
+          0.04717753455042839,
+          0.04742175713181496
+        ],
+        [
+          0.03516611456871033,
+          0.0400603823363781,
+          0.04440482705831528,
+          0.04596136137843132,
+          0.04678194224834442,
+          0.04731495678424835
+        ]
+      ]
+    },
+    "ternplain": {
+      "val_ppl": 3.694560347250008,
+      "test_ppl": 3.8335894034723603,
+      "per_seed_val": [
+        3.697886420834173,
+        3.691234273665843
+      ],
+      "per_seed_test": [
+        3.8314193645745322,
+        3.835759442370189
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+ternary_ste",
+      "val_ppl_at1500_midrun": [
+        3.9792777015983947,
+        3.9793832970641865
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.035333333333333335,
+        0.03133333333333333
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1118,
+        0.1119
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.5985018377502759,
+      "alpha_mean": 0.6529706386228402,
+      "delta_out_rms": 0.43947817496955394,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "stored_bytes": 1023798.0,
+      "heads": 4,
+      "ternary": true,
+      "latent_rms_per_block": [
+        [
+          0.0780511423945427,
+          0.08846891671419144,
+          0.09752929210662842,
+          0.10622795671224594,
+          0.10517086088657379,
+          0.10499256104230881
+        ],
+        [
+          0.0756291002035141,
+          0.08831701427698135,
+          0.09806498885154724,
+          0.10671250522136688,
+          0.10535545647144318,
+          0.10960230231285095
+        ]
+      ]
+    }
+  },
+  "early_kill": {
+    "gate": "none (no early-kill@1500 as kill)",
+    "early_killed": false
+  },
+  "gap_plain_minus_ternwide": 0.11066153116346511,
+  "gap_fpwide_minus_ternwide": -0.08344207150295802,
+  "gap_plain_minus_ternplain": -0.1862748971507382,
+  "pass_band_ternwide_val_max": 3.4583,
+  "caveat_fp_gap_band": 0.15,
+  "stored_bytes": {
+    "plain": 3753282,
+    "ternwide": 3487536,
+    "fpwide": 17394480,
+    "ternplain": 1023798
+  },
+  "plain263_reference_3000": 3.5083,
+  "historical_refs": {
+    "plain_fla_val": 3.5083,
+    "plain_old_scan_val": 3.5152,
+    "dp2_308_val": 3.4879,
+    "full309_val": 3.5354,
+    "hybrid64_311_val": 3.5072,
+    "mlp3_312_val": 3.5665,
+    "mlp6narrow_312_val": 3.4594,
+    "hier4_313_val": 3.7297
+  },
+  "spec": "ternary byte-matched wide delta: plain d255 H4 bf16 stored 3753282B vs 3.5083; ternwide d576 H9 6blk STE ternary Wq/Wk/Wv/Wgate/Wo per-row absmean scale latent fp, params 8697240 ternary params 7962624 stored 3487536B (92.9% plain bytes, emb bf16 counted, slack declared); fpwide identical shape full precision stored 17394480B; ternplain plain-shape ternary diagnostic stored 1023798B. PASS ternwide<=3.4583, PASS-WITH-CAVEAT if trails fpwide >0.15. Novelty: ternary/STE published, byte-matched DeltaNet allocation test ours.",
+  "verdict": "PASS",
+  "total_seconds": 6222.2
+}
