@@ -1,0 +1,662 @@
+{
+  "candidate": "311",
+  "steps": 3000,
+  "chosen_lr_per_arm": {
+    "plain": 0.0025,
+    "hybrid64": 0.0025,
+    "swa64": 0.0025,
+    "hybrid32": 0.0025
+  },
+  "probes": {
+    "plain": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.254388061562615,
+        "clip": 0.15666666666666668,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.23717114792926,
+        "clip": 0.1,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.309392745748914,
+        "clip": 0.07166666666666667,
+        "skipped": 0
+      }
+    ],
+    "hybrid64": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.263994355907252,
+        "clip": 0.14,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.203116766486859,
+        "clip": 0.08833333333333333,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.316977136474674,
+        "clip": 0.07166666666666667,
+        "skipped": 0
+      }
+    ],
+    "swa64": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.334578162077329,
+        "clip": 0.09,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.322551998566314,
+        "clip": 0.06666666666666667,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 5.266742805203316,
+        "clip": 0.07833333333333334,
+        "skipped": 0
+      }
+    ],
+    "hybrid32": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.2496079522785575,
+        "clip": 0.14666666666666667,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.234858778673447,
+        "clip": 0.08833333333333333,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.351118390427254,
+        "clip": 0.065,
+        "skipped": 0
+      }
+    ]
+  },
+  "headline_attempts": {
+    "plain": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ],
+    "hybrid64": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ],
+    "swa64": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ],
+    "hybrid32": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ]
+  },
+  "meta": {
+    "device": "Tesla T4",
+    "torch": "2.12.1+cu130",
+    "fla_version": "0.6.1",
+    "triton": "3.7.1",
+    "fla_tril_precision_env": "ieee(default)"
+  },
+  "verify": {
+    "mechanism": "MEGA-5 hybrid anchor: every 4th mixer exact SWA64 (block idx3 of 6), rest plain 263 delta FLA; pure swa64 + hybrid32 diagnostic; RoPE fixed, fp32 softmax",
+    "mixer_kinds": {
+      "plain": [
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ]
+      ],
+      "hybrid64": [
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "swa",
+          64
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ]
+      ],
+      "swa64": [
+        [
+          "swa",
+          64
+        ],
+        [
+          "swa",
+          64
+        ],
+        [
+          "swa",
+          64
+        ],
+        [
+          "swa",
+          64
+        ],
+        [
+          "swa",
+          64
+        ],
+        [
+          "swa",
+          64
+        ]
+      ],
+      "hybrid32": [
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "swa",
+          32
+        ],
+        [
+          "delta",
+          0
+        ],
+        [
+          "delta",
+          0
+        ]
+      ]
+    },
+    "state_floats_per_head": {
+      "plain": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048.0,
+        "max_per_head": 2048
+      },
+      "hybrid64": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          6144,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2730.6666666666665,
+        "max_per_head": 6144
+      },
+      "swa64": {
+        "per_layer_per_head": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "avg_per_head": 6144.0,
+        "max_per_head": 6144
+      },
+      "hybrid32": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          3072,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2218.6666666666665,
+        "max_per_head": 3072
+      }
+    },
+    "equiv_fla_bf16_vs_old_fp32": {
+      "256_sigmoid": {
+        "out_max_abs": 0.006457865238189697,
+        "out_rel": 0.0050078099593520164,
+        "grad_rel": [
+          0.0047383070923388,
+          0.004779215436428785,
+          0.004413186572492123,
+          0.0044536348432302475,
+          0.005183343775570393
+        ]
+      },
+      "130_sigmoid": {
+        "out_max_abs": 0.004735708236694336,
+        "out_rel": 0.0049449303187429905,
+        "grad_rel": [
+          0.004707281943410635,
+          0.0047151376493275166,
+          0.004528419114649296,
+          0.004443304613232613,
+          0.0051259263418614864
+        ]
+      }
+    },
+    "mask_exact_w64": true,
+    "mask_exact_w32": true,
+    "equiv_err_swa64": 1.1920928955078125e-07,
+    "equiv_err_swa32": 1.1920928955078125e-07,
+    "swa_causality": {
+      "before": 0.0,
+      "beyond_window": 0.0,
+      "inside": 1.000000238418579
+    },
+    "init_identical_across_arms": true,
+    "leak_plain": 0.0,
+    "rf_plain": [
+      0.801457405090332,
+      0.040028251707553864,
+      0.010673850774765015
+    ],
+    "eval_smoke_plain": 1186.0201894096751,
+    "leak_hybrid64": 0.0,
+    "rf_hybrid64": [
+      0.5273849368095398,
+      0.07998902350664139,
+      0.010702550411224365
+    ],
+    "eval_smoke_hybrid64": 1207.4260569311587,
+    "leak_swa64": 0.0,
+    "rf_swa64": [
+      0.028973795473575592,
+      0.2182571291923523,
+      0.06271901726722717
+    ],
+    "eval_smoke_swa64": 1230.6031512589368,
+    "leak_hybrid32": 0.0,
+    "rf_hybrid32": [
+      0.6388521194458008,
+      0.0419238805770874,
+      0.009770054370164871
+    ],
+    "eval_smoke_hybrid32": 1207.7930929577042,
+    "leaky_worst": 1.763368010520935
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "plain": 0.10830512444178263,
+      "hybrid64": 0.10266391038894654,
+      "swa64": 0.07435140609741211,
+      "hybrid32": 0.10273070732752482
+    },
+    "projected_total_s": 3926.7989563941956,
+    "projected_cost_usd": 0.5737489586287075
+  },
+  "means": {
+    "plain": {
+      "val_ppl": 3.5082854500992697,
+      "test_ppl": 3.6371310490849407,
+      "per_seed_val": [
+        3.5083959857023346,
+        3.5081749144962053
+      ],
+      "per_seed_test": [
+        3.6457060494620817,
+        3.6285560487077992
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16",
+      "val_ppl_at1500_midrun": [
+        3.7699997870442896,
+        3.7665756915939044
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048.0,
+        "max_per_head": 2048
+      },
+      "clip_fraction": [
+        0.02,
+        0.021666666666666667
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1114,
+        0.1115
+      ],
+      "attn_dist": null,
+      "beta_mean": 0.600728873660167,
+      "alpha_mean": 0.6719992918272814,
+      "delta_out_rms": 0.6371608381470044,
+      "attn_dist_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "hybrid64": {
+      "val_ppl": 3.5071621257406447,
+      "test_ppl": 3.6212014915157935,
+      "per_seed_val": [
+        3.514379016835651,
+        3.499945234645638
+      ],
+      "per_seed_test": [
+        3.6203115814467477,
+        3.6220914015848398
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "5xfla_bf16+1xswa64_rope_fp32softmax",
+      "val_ppl_at1500_midrun": [
+        3.7725566793203127,
+        3.76111178441709
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          6144,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2730.6666666666665,
+        "max_per_head": 6144
+      },
+      "clip_fraction": [
+        0.017666666666666667,
+        0.016666666666666666
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1056,
+        0.1055
+      ],
+      "attn_dist": 6.743932747840882,
+      "beta_mean": 0.7054022851586342,
+      "alpha_mean": 0.6384924900531769,
+      "delta_out_rms": 0.7701518580317497,
+      "attn_dist_per_block": [
+        [
+          null,
+          null,
+          null,
+          6.6243617057800295,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          6.863503789901733,
+          null,
+          null
+        ]
+      ]
+    },
+    "swa64": {
+      "val_ppl": 3.555091587127678,
+      "test_ppl": 3.6653320419447715,
+      "per_seed_val": [
+        3.5487746437345136,
+        3.5614085305208425
+      ],
+      "per_seed_test": [
+        3.6583724440468655,
+        3.6722916398426775
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "6xswa64_rope_fp32softmax",
+      "val_ppl_at1500_midrun": [
+        3.8231554351736925,
+        3.824519983148863
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "avg_per_head": 6144.0,
+        "max_per_head": 6144
+      },
+      "clip_fraction": [
+        0.013333333333333334,
+        0.013666666666666667
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.0768,
+        0.0769
+      ],
+      "attn_dist": 2.4309082021315893,
+      "beta_mean": null,
+      "alpha_mean": null,
+      "delta_out_rms": 1.9259720891714096,
+      "attn_dist_per_block": [
+        [
+          1.6913318634033203,
+          1.9381842613220215,
+          2.249572825431824,
+          2.4613359451293944,
+          2.1017702341079714,
+          2.8172791719436647
+        ],
+        [
+          1.8224830389022828,
+          2.335025691986084,
+          2.9264298915863036,
+          4.89149842262268,
+          2.380122923851013,
+          1.555864155292511
+        ]
+      ]
+    },
+    "hybrid32": {
+      "val_ppl": 3.5282534848069136,
+      "test_ppl": 3.6385943748725214,
+      "per_seed_val": [
+        3.5332186715092817,
+        3.5232882981045455
+      ],
+      "per_seed_test": [
+        3.6438260114076138,
+        3.633362738337429
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "5xfla_bf16+1xswa32_rope_fp32softmax",
+      "val_ppl_at1500_midrun": [
+        3.7827334643753026,
+        3.764817416562452
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          3072,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2218.6666666666665,
+        "max_per_head": 3072
+      },
+      "clip_fraction": [
+        0.017666666666666667,
+        0.015333333333333332
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1055,
+        0.1055
+      ],
+      "attn_dist": 3.536679995059967,
+      "beta_mean": 0.6946981197595596,
+      "alpha_mean": 0.6584732913970948,
+      "delta_out_rms": 0.8226597219705583,
+      "attn_dist_per_block": [
+        [
+          null,
+          null,
+          null,
+          3.399355888366699,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          3.6740041017532348,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "early_kill": {
+    "gate": "none (no early-kill@1500 as kill)",
+    "early_killed": false
+  },
+  "gap_plain_minus_hybrid64": 0.0011233243586250552,
+  "gap_swa64_minus_hybrid64": 0.047929461387033356,
+  "gap_plain_minus_hybrid32": -0.019968034707643856,
+  "pass_band_hybrid64_val_max": 3.4283,
+  "band_over_swa64": 0.02,
+  "plain263_reference_3000": 3.5083,
+  "historical_refs": {
+    "plain_fla_val": 3.5083,
+    "plain_old_scan_val": 3.5152,
+    "dp2_308_val": 3.4879,
+    "full309_val": 3.5354
+  },
+  "spec": "MEGA-5 hybrid anchor calibration: plain d255 FLA vs 3.5083; hybrid64 every 4th mixer (block idx3 of 6, 5:1 declared) exact SWA window64 RoPE fp32 softmax, rest plain delta FLA; swa64 pure SWA64 all layers; hybrid32 window32 diagnostic. Params 1876641 exact all arms, trunk init identical. KV/state declared not state-matched: delta 2048 floats/head/layer, SWA64 KV 6144/head/layer bounded, hybrid64 avg 2730.7. PASS hybrid64<=3.4283 (higher calibration bar, -0.08) and >0.02 over pure swa64; KILL otherwise. Novelty none, measurement/calibration only.",
+  "verdict": "KILLED",
+  "total_seconds": 3135.3
+}
