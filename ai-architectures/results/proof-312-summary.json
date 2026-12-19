@@ -1,0 +1,544 @@
+{
+  "candidate": "312",
+  "steps": 3000,
+  "chosen_lr_per_arm": {
+    "plain": 0.0025,
+    "mlp3": 0.00125,
+    "linmlp3": 0.00125,
+    "mlp6narrow": 0.0025
+  },
+  "probes": {
+    "plain": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.254388061562615,
+        "clip": 0.15666666666666668,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.23717114792926,
+        "clip": 0.1,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.309392745748914,
+        "clip": 0.07166666666666667,
+        "skipped": 0
+      }
+    ],
+    "mlp3": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.317024224807121,
+        "clip": 0.13333333333333333,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.3347357134732425,
+        "clip": 0.085,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.513396354351948,
+        "clip": 0.07666666666666666,
+        "skipped": 0
+      }
+    ],
+    "linmlp3": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.859642846059289,
+        "clip": 0.16666666666666666,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.918769723665726,
+        "clip": 0.135,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 5.188709643029274,
+        "clip": 0.10333333333333333,
+        "skipped": 0
+      }
+    ],
+    "mlp6narrow": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.2418950439257985,
+        "clip": 0.145,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.234443471690704,
+        "clip": 0.09666666666666666,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.289799513253792,
+        "clip": 0.075,
+        "skipped": 0
+      }
+    ]
+  },
+  "headline_attempts": {
+    "plain": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ],
+    "mlp3": [
+      {
+        "lr": 0.00125,
+        "ok": true
+      }
+    ],
+    "linmlp3": [
+      {
+        "lr": 0.00125,
+        "ok": true
+      }
+    ],
+    "mlp6narrow": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ]
+  },
+  "meta": {
+    "device": "Tesla T4",
+    "torch": "2.12.1+cu130",
+    "fla_version": "0.6.1",
+    "triton": "3.7.1",
+    "fla_tril_precision_env": "ieee(default)"
+  },
+  "verify": {
+    "mechanism": "delta+MLP trunk allocation: plain d255 6blk noMLP vs mlp3 d260 3blk+GELU h491 exact params vs linmlp3 identity-act control vs mlp6narrow d193 6blk+GELU h195 diagnostic",
+    "n_blocks": {
+      "plain": 6,
+      "mlp3": 3,
+      "linmlp3": 3,
+      "mlp6narrow": 6
+    },
+    "mlp_h": {
+      "plain": 0,
+      "mlp3": 491,
+      "linmlp3": 491,
+      "mlp6narrow": 195
+    },
+    "state_floats_per_head": {
+      "plain": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "mlp3": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 6144,
+        "n_blocks": 3
+      },
+      "linmlp3": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 6144,
+        "n_blocks": 3
+      },
+      "mlp6narrow": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      }
+    },
+    "equiv_fla_bf16_vs_old_fp32": {
+      "256_sigmoid": {
+        "out_max_abs": 0.006457865238189697,
+        "out_rel": 0.0050078099593520164,
+        "grad_rel": [
+          0.0047383070923388,
+          0.004779215436428785,
+          0.004413186572492123,
+          0.0044536348432302475,
+          0.005183343775570393
+        ]
+      },
+      "130_sigmoid": {
+        "out_max_abs": 0.004735708236694336,
+        "out_rel": 0.0049449303187429905,
+        "grad_rel": [
+          0.004707281943410635,
+          0.0047151376493275166,
+          0.004528419114649296,
+          0.004443304613232613,
+          0.0051259263418614864
+        ]
+      }
+    },
+    "init_identical_mlp3_linmlp3": true,
+    "leak_plain": 0.0,
+    "rf_plain": [
+      0.801457405090332,
+      0.040028251707553864,
+      0.010673850774765015
+    ],
+    "eval_smoke_plain": 1186.0201894096751,
+    "leak_mlp3": 0.0,
+    "rf_mlp3": [
+      0.5212770700454712,
+      0.003110438585281372,
+      0.0010126233100891113
+    ],
+    "eval_smoke_mlp3": 1221.5045101463743,
+    "leak_linmlp3": 0.0,
+    "rf_linmlp3": [
+      0.41045260429382324,
+      0.0023523569107055664,
+      0.000478893518447876
+    ],
+    "eval_smoke_linmlp3": 1217.3904998793125,
+    "leak_mlp6narrow": 0.0,
+    "rf_mlp6narrow": [
+      0.26624876260757446,
+      0.0033380091190338135,
+      0.0015171468257904053
+    ],
+    "eval_smoke_mlp6narrow": 1202.3205183485798,
+    "leaky_worst": 1.1482985019683838
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "plain": 0.10738730033238729,
+      "mlp3": 0.0704085111618042,
+      "linmlp3": 0.06948485771814981,
+      "mlp6narrow": 0.11644319295883179
+    },
+    "projected_total_s": 3737.04612493515,
+    "projected_cost_usd": 0.546023961587747
+  },
+  "means": {
+    "plain": {
+      "val_ppl": 3.5082854500992697,
+      "test_ppl": 3.6371310490849407,
+      "per_seed_val": [
+        3.5083959857023346,
+        3.5081749144962053
+      ],
+      "per_seed_test": [
+        3.6457060494620817,
+        3.6285560487077992
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16",
+      "val_ppl_at1500_midrun": [
+        3.7699997870442896,
+        3.7665756915939044
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.02,
+        0.021666666666666667
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1099,
+        0.1099
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.600728873660167,
+      "alpha_mean": 0.6719992918272814,
+      "delta_out_rms": 0.6371608381470044,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "mlp3": {
+      "val_ppl": 3.5664971113508814,
+      "test_ppl": 3.6739424744585607,
+      "per_seed_val": [
+        3.5682675394989536,
+        3.5647266832028093
+      ],
+      "per_seed_test": [
+        3.67965790939371,
+        3.668227039523412
+      ],
+      "lr": 0.00125,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+gelu_mlp",
+      "val_ppl_at1500_midrun": [
+        3.830071485632033,
+        3.811975856230276
+      ],
+      "params": 1876641,
+      "d": 260,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 6144,
+        "n_blocks": 3
+      },
+      "clip_fraction": [
+        0.02666666666666667,
+        0.027
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.0725,
+        0.0725
+      ],
+      "mlp_ratio": 2.120046510299047,
+      "beta_mean": 0.6139397253592809,
+      "alpha_mean": 0.7049893359343211,
+      "delta_out_rms": 0.44066579639911646,
+      "mlp_ratio_per_block": [
+        [
+          4.139061975479126,
+          0.6936587631702423,
+          1.4076629400253295
+        ],
+        [
+          4.503580474853516,
+          0.7143551170825958,
+          1.2619597911834717
+        ]
+      ]
+    },
+    "linmlp3": {
+      "val_ppl": 3.9109139542958866,
+      "test_ppl": 4.057679099684957,
+      "per_seed_val": [
+        3.917061700004707,
+        3.9047662085870662
+      ],
+      "per_seed_test": [
+        4.07294015003824,
+        4.042418049331675
+      ],
+      "lr": 0.00125,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+gelu_mlp+lin_mlp",
+      "val_ppl_at1500_midrun": [
+        4.223456365311394,
+        4.206559441000567
+      ],
+      "params": 1876641,
+      "d": 260,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 6144,
+        "n_blocks": 3
+      },
+      "clip_fraction": [
+        0.03333333333333333,
+        0.038
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.0712,
+        0.0713
+      ],
+      "mlp_ratio": 4.603613029172022,
+      "beta_mean": 0.7080882454911868,
+      "alpha_mean": 0.6651281088590622,
+      "delta_out_rms": 0.9545622331400712,
+      "mlp_ratio_per_block": [
+        [
+          12.812403774261474,
+          0.24664224088191986,
+          0.6967941343784332
+        ],
+        [
+          12.864333820343017,
+          0.24218104928731918,
+          0.7593231558799743
+        ]
+      ]
+    },
+    "mlp6narrow": {
+      "val_ppl": 3.459401762287308,
+      "test_ppl": 3.5670963898484613,
+      "per_seed_val": [
+        3.460904727848388,
+        3.4578987967262282
+      ],
+      "per_seed_test": [
+        3.5583610776889065,
+        3.5758317020080157
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+gelu_mlp",
+      "val_ppl_at1500_midrun": [
+        3.715422524283558,
+        3.7417341895342853
+      ],
+      "params": 1876647,
+      "d": 193,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.019333333333333334,
+        0.021
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1196,
+        0.1196
+      ],
+      "mlp_ratio": 1.293518151467045,
+      "beta_mean": 0.5757552452385426,
+      "alpha_mean": 0.6907566408316295,
+      "delta_out_rms": 0.630027103672425,
+      "mlp_ratio_per_block": [
+        [
+          6.287082719802856,
+          0.3751003473997116,
+          0.2783719539642334,
+          0.2529925391077995,
+          0.274210786819458,
+          0.6804371178150177
+        ],
+        [
+          5.55277304649353,
+          0.4010679364204407,
+          0.32238596081733706,
+          0.27110330760478973,
+          0.26047288477420805,
+          0.5662192165851593
+        ]
+      ]
+    }
+  },
+  "early_kill": {
+    "gate": "none (no early-kill@1500 as kill)",
+    "early_killed": false
+  },
+  "gap_plain_minus_mlp3": -0.0582116612516117,
+  "gap_linmlp3_minus_mlp3": 0.3444168429450052,
+  "gap_plain_minus_mlp6narrow": 0.04888368781196162,
+  "pass_band_mlp3_val_max": 3.4583,
+  "band_over_linmlp3": 0.02,
+  "plain263_reference_3000": 3.5083,
+  "historical_refs": {
+    "plain_fla_val": 3.5083,
+    "plain_old_scan_val": 3.5152,
+    "dp2_308_val": 3.4879,
+    "full309_val": 3.5354,
+    "hybrid64_311_val": 3.5072
+  },
+  "spec": "delta+MLP allocation: plain d255 6blk noMLP FLA vs 3.5083; mlp3 d260 3blk GELU MLP h491 params 1876641 exact half total state; linmlp3 identity-activation same shapes/init control; mlp6narrow d193 6blk GELU h195 params 1876647 diagnostic. PASS mlp3<=3.4583 and >0.02 over linmlp3; KILL otherwise. Novelty: MLP published, allocation measurement ours.",
+  "verdict": "KILLED",
+  "total_seconds": 2930.5
+}
