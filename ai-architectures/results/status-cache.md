@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4313 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4314 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -22,5 +22,5 @@
 - proof-scale263fix-lrprobe-A_wd001-lr0.00125-seed0.json: charlm steps=600 acc=None
 - proof-scale263fix-lrprobe-A_wd001-lr0.000625-seed0.json: charlm steps=600 acc=None
 - proof-scale263fix-lrprobe-A_wd001-lr0.0003125-seed0.json: charlm steps=600 acc=None
+- proof-scale263fix-A_wd001-d512-s8000-lr0.000625-wd0.01-seed0.json: charlm steps=8000 acc=None
 - proof-306-summary.json: None steps=3000 acc=None
-- proof-306-shuffledvalue-d255-s1500-lr0.0025-seed1.json: charlm steps=1500 acc=None
