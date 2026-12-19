@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4352 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4353 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
