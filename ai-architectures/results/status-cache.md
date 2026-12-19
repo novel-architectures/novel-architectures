@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4318 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4325 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
+- proof-308-lrprobe-vectorbeta-lr0.00125-seed0.json: charlm steps=600 acc=None
+- proof-308-lrprobe-plain-lr0.005-seed0.json: charlm steps=600 acc=None
+- proof-308-lrprobe-plain-lr0.0025-seed0.json: charlm steps=600 acc=None
+- proof-308-lrprobe-plain-lr0.00125-seed0.json: charlm steps=600 acc=None
+- proof-308-lrprobe-betarange-lr0.005-seed0.json: charlm steps=600 acc=None
+- proof-308-lrprobe-betarange-lr0.0025-seed0.json: charlm steps=600 acc=None
+- proof-308-lrprobe-betarange-lr0.00125-seed0.json: charlm steps=600 acc=None
 - proof-scale263fix-summary.json: None steps=8000 acc=None
-- proof-scale263fix-lrprobe-B_wd01-lr0.00125-seed0.json: charlm steps=600 acc=None
-- proof-scale263fix-lrprobe-B_wd01-lr0.000625-seed0.json: charlm steps=600 acc=None
-- proof-scale263fix-lrprobe-B_wd01-lr0.0003125-seed0.json: charlm steps=600 acc=None
-- proof-scale263fix-lrprobe-A_wd001-lr0.00125-seed0.json: charlm steps=600 acc=None
-- proof-scale263fix-lrprobe-A_wd001-lr0.000625-seed0.json: charlm steps=600 acc=None
-- proof-scale263fix-lrprobe-A_wd001-lr0.0003125-seed0.json: charlm steps=600 acc=None
-- proof-scale263fix-B_wd01-d512-s8000-lr0.000625-wd0.1-seed1.json: charlm steps=8000 acc=None
