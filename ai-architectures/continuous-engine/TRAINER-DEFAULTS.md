@@ -1,0 +1,70 @@
+# Trainer defaults — ADOPTED Dec 19, 2026 (fp16 autocast + compile stack)
+
+Thomas approved Dec 19 19:28 EST. Measured 1.42x e2e, 1.44x with
+sync-removal, replicated v1/v2 Kaggle T4, numerics clean, sanity val
+-0.019 at 600 paired steps. Full bench: logs/kernel-fp16-2026-12-19.md.
+Every new leg (320 onward) uses this stack for ALL arms unless its spec
+says otherwise in writing. Plain 3.5083 is the OLD-stack (bf16 scan,
+fp32 projections, uncompiled) reference; Q-kernel-rebaseline measures
+plain drift under this stack. Record "stack":"autocast_fp16_compile"
+in every result JSON from now on.
+
+## Config
+- Model weights/optimizer state stay fp32. Forward under
+  torch.autocast("cuda", dtype=torch.float16) (projections/head on T4
+  fp16 tensor cores; bf16 has NO tensor cores on T4, never autocast bf16).
+- FLA scan inputs cast float16 (not bfloat16), beta passed RAW with
+  use_beta_sigmoid_in_kernel=True, disable_recompute=True.
+- torch.compile(model) default mode; AdamW fused=True.
+- torch.amp.GradScaler("cuda") dynamic, default init scale.
+- Sync-removal: single clip_grad_norm_(params, 1.0) after
+  scaler.unscale_(opt); NO per-step float(gn)/ce.item()/isfinite syncs
+  (check finite + log scaler scale every 50 steps, deferred); batches
+  pre-generated (same seeds 1000+step, same data order) and preloaded,
+  or pinned-memory H2D. Count GradScaler skips (scale drop = skipped
+  step), log them, abort if skips >2% of schedule (same rule as
+  non-finite). LR scheduler advances on skipped steps, as before.
+- Eval under the same autocast fp16 (arm vs common bf16 eval differed
+  0.0002 ppl); CE computed on float() logits.
+- Timing guard stays mandatory; expect ~0.076 s/step plain shape Kaggle
+  T4 (was 0.109-0.116). First compile/JIT in a fresh process can cost
+  ~400s; budget it in the guard projection, later arms reuse cache.
+- If candidate code graph-breaks compile into a slowdown (timing guard
+  shows it), fall back to uncompiled autocast fp16 (1.035x) for that
+  arm, never silently back to bf16, and declare it in the summary.
+
+## Code (drop into run_<cand>.py, replaces scan_fla + train step)
+```python
+SCAN_DTYPE = torch.float16
+def scan_fla(q, k, v, beta_raw, logalpha):
+    dt = SCAN_DTYPE
+    o, _ = FLA_FN(q.transpose(1,2).to(dt), k.transpose(1,2).to(dt),
+                  v.transpose(1,2).to(dt),
+                  g=logalpha.transpose(1,2).to(dt),
+                  beta=beta_raw.transpose(1,2).to(dt),  # RAW, sigmoid in kernel
+                  scale=1.0, initial_state=None, output_final_state=False,
+                  use_qk_l2norm_in_kernel=False,
+                  use_beta_sigmoid_in_kernel=True,
+                  disable_recompute=True)
+    return o.transpose(1,2).float()
+# Block.forward: beta_raw = self.Wbeta(u).transpose(1,2)  # no sigmoid here
+
+# build: model = torch.compile(make_model(arm).to(DEV))
+# opt = make_opt(model, arm, lr) with fused=True in AdamW
+# scaler = torch.amp.GradScaler("cuda")
+# step:
+opt.zero_grad(set_to_none=True)
+with torch.autocast("cuda", dtype=torch.float16):
+    loss, ce, aux = model.loss(x, y)
+scaler.scale(loss).backward()
+scaler.unscale_(opt)
+gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+scale_before = scaler.get_scale()
+scaler.step(opt); scaler.update()
+skipped += int(scaler.get_scale() < scale_before)
+sched.step()
+# every 50 steps only: finite check on loss/gn, log scaler scale + skips
+```
+Verify block in each leg must re-run: leak future-swap (0.0), scan equiv
+vs fp32 ref (fp16 out_rel ~0.0006), init-identical across arms,
+batch-identity if preloaded batches replace batch(seed) calls.

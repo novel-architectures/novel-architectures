@@ -15,7 +15,7 @@
 #   sync-results-to-repo.sh --push      # clone, copy, commit, push
 set -e
 WORKSPACE="$HOME/workspace/novel-ai-architecture"
-REPO="https://github.com/Diddy-bluds-inc/Diddy-bluds-inc.git"
+REPO="https://github.com/novel-architectures/novel-architectures.git"
 # Clone reuse (track2, Nov 20): same contract as publish-liveness.sh —
 # REPO_CLONE_DIR names a fresh clone made earlier in this tick (e.g. for
 # the comms diff); use it and leave it alone. Default: fresh --depth 1
@@ -105,6 +105,21 @@ for f in prototypes/torch_lab/eval_common.py prototypes/torch_lab/train_load64.p
   rsync $RSYNC_UPD "$WORKSPACE/$f" ai-architectures/prototypes/torch_lab/ 2>/dev/null || true
 done
 rsync $RSYNC_UPD "$WORKSPACE/kaggle/push-kernel.sh" ai-architectures/kaggle/ 2>/dev/null || true
+# 6. Continuous-engine living docs (added 2026-12-19, Lane C): allowlist
+#    only, never logs/manifests/spend-ledger/launch-specs. STATE/QUEUE etc.
+#    contain AWS instance IDs + Elastic IPs, so cloned copies are redacted
+#    in place before commit (local originals untouched). Dry-run shows the
+#    rsync list; redaction runs only on a real copy.
+mkdir -p ai-architectures/continuous-engine
+for f in STATE.md QUEUE.md LESSONS.md METRICS.md DRIVER-LOG.md \
+         CANDIDATE-INDEX.md ARM-NAMES.md LEG-STRUCTURE.md \
+         TRAINER-DEFAULTS.md PROTOCOL-V3.md RSI-ENGINE.md; do
+  rsync $RSYNC_UPD "$WORKSPACE/continuous-engine/$f" ai-architectures/continuous-engine/ 2>/dev/null || true
+done
+if [ "$MODE" = "--push" ]; then
+  sed -i -E 's/\b[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\b/[redacted-ip]/g; s/\bi-[0-9a-f]{8,17}\b/[redacted-instance]/g; s/\beip(alloc|assoc)-[0-9a-f]+\b/[redacted-eip-id]/g; s/\b(vol|sg|subnet|vpc|ami)-[0-9a-f]{8,17}\b/[redacted-aws-id]/g; s/AKIA[0-9A-Z]{16}/[redacted-key]/g' \
+    ai-architectures/continuous-engine/*.md
+fi
 
 if [ "$MODE" = "--dry-run" ]; then
   echo "--- dry run done. Nothing was copied or pushed. Re-run with --push to sync. ---"
