@@ -1227,3 +1227,6 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-20 11:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 12:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 12:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-20 13:06 EST — 324 LOOP-CORE stage2 KILLED recorded/acked 86 (loopcore 3.5192 vs plain 3.5433/nocond 3.5314/unrolled8 3.4795/loophalf 3.6571, all three gates fail, leak 0.0, routine kill quiet); 325 TERNDEEP-8 stage1 launched Kaggle Thomas charlesblob/arch-325-terndeep-stage1-s3000 pushed 12:50 EST RUNNING verified 13:06 EST queued ~15min, ETA ~13:46-13:55 EST, guard exit 0 (0.8h, quota Thomas ~15.87h est refresh 2026-12-26), spend $150.4/$200, promote gap0 vs ternmlp448 champion >-0.02, bands >0.05 plain/>0.02 champion/<=3.3607 locked, next candidate 326
+2026-12-20 13:06 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-20 13:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
