@@ -1205,3 +1205,5 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-20 05:23 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 05:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 06:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+- 2026-12-20 06:12 EST hub: CHANGED ad446d3c (own results sync commit, comms diff empty before execution-risk block); alert.json left in place per blocked-clone rule, no record-seen, housekeeping ran without clone reuse (autobot ok, self-loop kernel charlesblob/arch-322-ternskinny-stage2-s3000 RUNNING, pacing recorded), retry next tick. Driver quiet, spend $150.4/$200, Kaggle thomas 20.89h / andrew 30h, refresh 2026-12-26.
+2026-12-20 06:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
