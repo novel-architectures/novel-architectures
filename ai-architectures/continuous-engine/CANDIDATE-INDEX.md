@@ -1,14 +1,14 @@
 # Candidate index
 
-Generated at 2026-12-20T03:35:18+00:00 by `scripts/candidate_index.py` — do not hand-edit.
+Generated at 2026-12-20T04:13:17+00:00 by `scripts/candidate_index.py` — do not hand-edit.
 Regenerate: `python3 scripts/candidate_index.py` · Staleness check: `python3 scripts/candidate_index.py --check` (fails if sources changed since generation).
 
-- Proof summaries: 75 (`results/proof-*-summary.json`)
+- Proof summaries: 76 (`results/proof-*-summary.json`)
 - Candidate specs: 307 (`candidates/*.md`)
-- Verdict coverage: 61 labelled, 14 unlabelled, 8 distinct verdict spellings
+- Verdict coverage: 62 labelled, 14 unlabelled, 8 distinct verdict spellings
 - Rows carrying a benchmark manifest: 0 (pre-manifest through 320; required from 321, see ARM-NAMES.md)
-- Newest source modified: 2026-12-20T03:13:07+00:00
-- Source fingerprint: `83be03f28fa832ecb90777ff82ca8d6231bfda52d0fe24577fb5de9107650686`
+- Newest source modified: 2026-12-20T04:13:10+00:00
+- Source fingerprint: `a53c1c3b0f80444bd6ea7d02b0664658f73bae23f93b9c7b2feae553f63c8999`
 
 Headline means are each arm's `val_ppl` (lower is better); gaps are the summary's signed `gap_*`/`margin_*` fields as recorded. `—` means the field was absent in that summary.
 
@@ -88,6 +88,7 @@ Headline means are each arm's `val_ppl` (lower is better); gaps are the summary'
 | 317 | KILLED | 3000 | plain: 3.5083, swiglu6: 3.4372, gelu6: 3.4525, bilinear6: 3.4366 | gap_gelu6_minus_bilinear6: +0.0159, gap_gelu6_minus_swiglu6: +0.0154, gap_plain_minus_bilinear6: +0.0717, gap_plain_minus_gelu6: +0.0557, gap_plain_minus_swiglu6: +0.0711 | — | [proof-317-summary.json](../results/proof-317-summary.json) |
 | 318 | KILLED | 3000 | plain: 3.5117, ternbase: 3.3806, ternwsd: 3.3667, ternlal: 3.3934 | gap_plain_minus_ternlal: +0.1183, gap_ternbase_minus_ternlal: -0.0128, gap_ternwsd_minus_ternlal: -0.0267 | — | [proof-318-summary.json](../results/proof-318-summary.json) |
 | 319 | KILLED | 3000 | plain: 3.5521, wd01wsd: 3.5396, wd10cos: 3.5600, stack: 3.5540 | gap_best_single_minus_stack_tail: -0.0205, gap_plain_minus_stack_tail: -0.0278 | — | [proof-319-summary.json](../results/proof-319-summary.json) |
+| 320 | PASS | 8000 | plain: 3.4058, ternwide: 3.2517 | gap_plain_minus_ternwide_tail64: +0.1308, gap_raw64_secondary: +0.1541 | — | [proof-320-summary.json](../results/proof-320-summary.json) |
 | eff-runtime | ieee-compile: adopt=False; tf32: adopt=False; tf32-compile: adopt=False | — | — | — | — | [proof-eff-runtime-summary.json](../results/proof-eff-runtime-summary.json) |
 | fla-rebaseline | REBASELINE_RECORDED | 3000 | plain_fla: 3.5083, additive_old: 3.5531 | — | — | [proof-fla-rebaseline-summary.json](../results/proof-fla-rebaseline-summary.json) |
 | scale263fix | CONTINUE | 8000 | A_wd001: 3.2492, B_wd01: 3.2198 | margin_A_vs_hnet: +0.0617, margin_B_minus_A_val: +0.0294, margin_B_vs_hnet: +0.0911 | — | [proof-scale263fix-summary.json](../results/proof-scale263fix-summary.json) |
