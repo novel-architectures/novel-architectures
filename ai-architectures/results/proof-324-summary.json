@@ -1,0 +1,824 @@
+{
+  "candidate": "324",
+  "steps": 3000,
+  "means": {
+    "loopcore": {
+      "val_ppl": 3.5214978177554452,
+      "tail_val_ppl": 3.5021356534453805,
+      "val_ppl10": 3.478443515372665,
+      "tail_val_ppl10": 3.46014324498964,
+      "test_ppl": 3.602817174248416,
+      "tail_test_ppl": 3.582129979994153,
+      "tail_val_ppl_r3": 3.498233255040439,
+      "raw_val64_r3": 3.519145828253939,
+      "per_seed_val": [
+        3.5214978177554452
+      ],
+      "per_seed_tail_val": [
+        3.5021356534453805
+      ],
+      "seeds": [
+        0
+      ],
+      "n_seeds": 1,
+      "post_train_leak": [
+        0.0
+      ],
+      "post_train_leak_r3": [
+        0.0
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_fp16_beta_raw_disable_recompute",
+      "stack": "autocast_fp16_compile",
+      "params": 1879704,
+      "d": 255,
+      "heads": 4,
+      "dk": 32,
+      "dv": 64,
+      "state_floats_per_head": {
+        "per_pass_per_head": 2048,
+        "passes_r2": 8,
+        "passes_r3": 10,
+        "n_unique_blocks": 6,
+        "heads": 4,
+        "total_floats_r2": 65536,
+        "total_floats_r3": 81920,
+        "total_floats_all_heads_layers": 65536,
+        "state_bytes_fp32": 262144,
+        "state_bytes_bf16": 131072,
+        "state_bytes_int8": 65536
+      },
+      "clip_fraction": [
+        0.028
+      ],
+      "skipped_steps": [
+        0
+      ],
+      "s_per_step": [
+        0.1266
+      ],
+      "stored_bytes": 3759408,
+      "macs_per_tok_eval_r2": 2382975,
+      "verify_gates": {
+        "tail_snaps_ok": true,
+        "tail_snaps_expected": 7,
+        "post_train_leak_pass": true,
+        "post_train_leak_threshold": 1e-05,
+        "post_train_leak_r3_pass": true
+      },
+      "film_gamma_norm": 1.6099772453308105,
+      "film_beta_norm": 1.5175273418426514,
+      "alpha_values": [
+        -18.346477508544922,
+        13.18287181854248,
+        5.447683334350586
+      ],
+      "final_aux_ce": 1.3747605085372925,
+      "per_seed_rows": [
+        {
+          "seed": 0,
+          "val_ppl": 3.5214978177554452,
+          "tail_val_ppl": 3.5021356534453805,
+          "val_ppl10": 3.478443515372665,
+          "tail_val_ppl10": 3.46014324498964,
+          "test_ppl": 3.602817174248416,
+          "tail_test_ppl": 3.582129979994153,
+          "tail_val_ppl_r3": 3.498233255040439,
+          "lr": 0.0025,
+          "source": "stage1",
+          "post_train_leak": 0.0,
+          "verify_gates": {
+            "tail_snaps_ok": true,
+            "tail_snaps_expected": 7,
+            "post_train_leak_pass": true,
+            "post_train_leak_threshold": 1e-05,
+            "post_train_leak_r3_pass": true
+          },
+          "s_per_step": 0.1266,
+          "clip_fraction": 0.028,
+          "skipped_steps": 0
+        }
+      ]
+    },
+    "plain": {
+      "val_ppl": 3.553908662167122,
+      "tail_val_ppl": 3.5324038054105382,
+      "val_ppl10": 3.4999567083790293,
+      "tail_val_ppl10": 3.479438309206093,
+      "test_ppl": 3.6488886621973124,
+      "tail_test_ppl": 3.6247713592992747,
+      "tail_val_ppl_r3": null,
+      "raw_val64_r3": null,
+      "per_seed_val": [
+        3.553908662167122
+      ],
+      "per_seed_tail_val": [
+        3.5324038054105382
+      ],
+      "seeds": [
+        0
+      ],
+      "n_seeds": 1,
+      "post_train_leak": [
+        0.0
+      ],
+      "post_train_leak_r3": [
+        null
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_fp16_beta_raw_disable_recompute",
+      "stack": "autocast_fp16_compile",
+      "params": 1876641,
+      "d": 255,
+      "heads": 4,
+      "dk": 32,
+      "dv": 64,
+      "state_floats_per_head": {
+        "per_pass_per_head": 2048,
+        "passes_r2": 6,
+        "passes_r3": 6,
+        "n_unique_blocks": 6,
+        "heads": 4,
+        "total_floats_r2": 49152,
+        "total_floats_r3": 49152,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      },
+      "clip_fraction": [
+        0.02033333333333333
+      ],
+      "skipped_steps": [
+        0
+      ],
+      "s_per_step": [
+        0.0812
+      ],
+      "stored_bytes": 3753282,
+      "macs_per_tok_eval_r2": 1860735,
+      "verify_gates": {
+        "tail_snaps_ok": true,
+        "tail_snaps_expected": 7,
+        "post_train_leak_pass": true,
+        "post_train_leak_threshold": 1e-05,
+        "post_train_leak_r3_pass": null
+      },
+      "film_gamma_norm": null,
+      "film_beta_norm": null,
+      "alpha_values": null,
+      "final_aux_ce": null,
+      "per_seed_rows": [
+        {
+          "seed": 0,
+          "val_ppl": 3.553908662167122,
+          "tail_val_ppl": 3.5324038054105382,
+          "val_ppl10": 3.4999567083790293,
+          "tail_val_ppl10": 3.479438309206093,
+          "test_ppl": 3.6488886621973124,
+          "tail_test_ppl": 3.6247713592992747,
+          "tail_val_ppl_r3": null,
+          "lr": 0.0025,
+          "source": "stage1",
+          "post_train_leak": 0.0,
+          "verify_gates": {
+            "tail_snaps_ok": true,
+            "tail_snaps_expected": 7,
+            "post_train_leak_pass": true,
+            "post_train_leak_threshold": 1e-05,
+            "post_train_leak_r3_pass": null
+          },
+          "s_per_step": 0.0812,
+          "clip_fraction": 0.02033333333333333,
+          "skipped_steps": 0
+        }
+      ]
+    },
+    "loophalf": {
+      "val_ppl": 3.679732144700458,
+      "tail_val_ppl": 3.659528729615593,
+      "val_ppl10": 3.6256528892996993,
+      "tail_val_ppl10": 3.6080163988831755,
+      "test_ppl": 3.7723410808637943,
+      "tail_test_ppl": 3.754326646296596,
+      "tail_val_ppl_r3": 3.6585145143714186,
+      "raw_val64_r3": 3.680793089796072,
+      "per_seed_val": [
+        3.679732144700458
+      ],
+      "per_seed_tail_val": [
+        3.659528729615593
+      ],
+      "seeds": [
+        0
+      ],
+      "n_seeds": 1,
+      "post_train_leak": [
+        0.0
+      ],
+      "post_train_leak_r3": [
+        0.0
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_fp16_beta_raw_disable_recompute",
+      "stack": "autocast_fp16_compile",
+      "params": 931755,
+      "d": 160,
+      "heads": 3,
+      "dk": 32,
+      "dv": 64,
+      "state_floats_per_head": {
+        "per_pass_per_head": 2048,
+        "passes_r2": 8,
+        "passes_r3": 10,
+        "n_unique_blocks": 6,
+        "heads": 3,
+        "total_floats_r2": 49152,
+        "total_floats_r3": 61440,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      },
+      "clip_fraction": [
+        0.024
+      ],
+      "skipped_steps": [
+        0
+      ],
+      "s_per_step": [
+        0.0934
+      ],
+      "stored_bytes": 1863510,
+      "macs_per_tok_eval_r2": 1167520,
+      "verify_gates": {
+        "tail_snaps_ok": true,
+        "tail_snaps_expected": 7,
+        "post_train_leak_pass": true,
+        "post_train_leak_threshold": 1e-05,
+        "post_train_leak_r3_pass": true
+      },
+      "film_gamma_norm": 1.271591305732727,
+      "film_beta_norm": 1.1173794269561768,
+      "alpha_values": [
+        -18.144210815429688,
+        9.975682258605957,
+        2.8332810401916504
+      ],
+      "final_aux_ce": 1.4700008630752563,
+      "per_seed_rows": [
+        {
+          "seed": 0,
+          "val_ppl": 3.679732144700458,
+          "tail_val_ppl": 3.659528729615593,
+          "val_ppl10": 3.6256528892996993,
+          "tail_val_ppl10": 3.6080163988831755,
+          "test_ppl": 3.7723410808637943,
+          "tail_test_ppl": 3.754326646296596,
+          "tail_val_ppl_r3": 3.6585145143714186,
+          "lr": 0.0025,
+          "source": "stage1",
+          "post_train_leak": 0.0,
+          "verify_gates": {
+            "tail_snaps_ok": true,
+            "tail_snaps_expected": 7,
+            "post_train_leak_pass": true,
+            "post_train_leak_threshold": 1e-05,
+            "post_train_leak_r3_pass": true
+          },
+          "s_per_step": 0.0934,
+          "clip_fraction": 0.024,
+          "skipped_steps": 0
+        }
+      ]
+    }
+  },
+  "verdict": "STAGE1-PROMOTE",
+  "verdict_spec": {
+    "candidate_arm": "loopcore",
+    "candidate_arms": [
+      "loopcore"
+    ],
+    "plain_arm": "plain",
+    "control_arms": [
+      {
+        "arm": "nocond",
+        "band": 0.02
+      },
+      {
+        "arm": "unrolled8",
+        "band": -0.03
+      }
+    ],
+    "metric_field": "tail_val_ppl",
+    "band_plain": null,
+    "absolute_val_max": 3.4583,
+    "pass_band_loopcore_val_max": 3.4583,
+    "stage": 1,
+    "promote_gap0_gt": -0.02,
+    "control_band_locked": 0.0235,
+    "eval_R_primary": 2,
+    "eval_R_secondary": 3,
+    "note": "stage1 ONLY: loopcore(probed)+plain(lr2.5e-3 inherited)+loophalf diag(inherit loopcore lr) seed0 full 3000, promote gap0=plain-loopcore tail64 R2 >-0.02 + leak pass, no PASS before stage2; final PASS stage2 2-seed tail64 R2 loopcore<=3.4583 AND >0.02 over nocond AND within 0.03 of unrolled8 AND seed1 leak pass; 3.4583 stricter than +0.05 vs plain tail64 ~3.544 kept as written; (0.02,0.0235] PASS-by-band not separated; nocond/unrolled8 stage2 only so stage1 arch-tick arithmetic reads KILLED, run verdict is promote rule"
+  },
+  "primary_metric": "tail_val_ppl",
+  "stack": "autocast_fp16_compile",
+  "benchmark_manifest": {
+    "schema_version": 2,
+    "dataset": {
+      "name": "wikitext2-raw-v1",
+      "train": {
+        "file": "train.txt",
+        "sha256": "c58d555a94ada0882d1e8c0b3dc7ba68e1c269da5ad9e7a057300245d130c4e8",
+        "size_bytes": 10951562
+      },
+      "val": {
+        "file": "valid.txt",
+        "sha256": "714a24a5de7459876f7cfdc64837e551dd7cde2a51f95b763ee083fff273e307",
+        "size_bytes": 1148007
+      },
+      "test": {
+        "file": "test.txt",
+        "sha256": "aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc",
+        "size_bytes": 1292013
+      }
+    },
+    "batch": 32,
+    "seq": 256,
+    "steps": 3000,
+    "chars_per_leg": 24576000,
+    "train_seeds": [
+      0
+    ],
+    "eval_seeds": [
+      90000,
+      90001,
+      90002,
+      90003,
+      90004,
+      90005,
+      90006,
+      90007,
+      90008,
+      90009,
+      90010,
+      90011,
+      90012,
+      90013,
+      90014,
+      90015,
+      90016,
+      90017,
+      90018,
+      90019,
+      90020,
+      90021,
+      90022,
+      90023,
+      90024,
+      90025,
+      90026,
+      90027,
+      90028,
+      90029,
+      90030,
+      90031,
+      90032,
+      90033,
+      90034,
+      90035,
+      90036,
+      90037,
+      90038,
+      90039,
+      90040,
+      90041,
+      90042,
+      90043,
+      90044,
+      90045,
+      90046,
+      90047,
+      90048,
+      90049,
+      90050,
+      90051,
+      90052,
+      90053,
+      90054,
+      90055,
+      90056,
+      90057,
+      90058,
+      90059,
+      90060,
+      90061,
+      90062,
+      90063
+    ],
+    "eval_batches": 64,
+    "metric_definition": "perplexity = exp(mean token-level cross-entropy over the eval batches); lower is better",
+    "primary_metric": "tail_val_ppl",
+    "code_rev": "unknown",
+    "code_rev_source": "arg",
+    "dirty": null,
+    "arm_recipes": {
+      "loopcore": {
+        "dk": 32,
+        "dv": 64,
+        "quant": "none_identity",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "cosine warmup100 to 10% peak",
+        "warmup_steps": 100,
+        "batch": 32,
+        "seq": 256,
+        "shape": "d255 H4 dk32 dv64 2 prelude + 2 tied core looped R{2,3} + 2 coda, FiLM per loop + input injection, aux exit 0.1",
+        "d": 255,
+        "heads": 4,
+        "n_blocks": 6,
+        "unique_blocks": 6,
+        "passes_r2": 8,
+        "passes_r3": 10,
+        "film": true,
+        "injection": true,
+        "aux_exit_weight": 0.1,
+        "params": 1879704,
+        "stored_bytes": 3759408,
+        "macs_per_tok_eval_r2": 2382975,
+        "macs_per_tok_train_avg": 2938110,
+        "state_floats_r2": 65536,
+        "lr": "probe {1.25,2.5}e-3 x400 + extensions"
+      },
+      "plain": {
+        "dk": 32,
+        "dv": 64,
+        "quant": "none_identity",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "cosine warmup100 to 10% peak",
+        "warmup_steps": 100,
+        "batch": 32,
+        "seq": 256,
+        "shape": "d255 H4 dk32 dv64 6blk frozen plain",
+        "d": 255,
+        "heads": 4,
+        "n_blocks": 6,
+        "unique_blocks": 6,
+        "passes_r2": 6,
+        "passes_r3": 6,
+        "film": false,
+        "injection": false,
+        "aux_exit_weight": 0.0,
+        "params": 1876641,
+        "stored_bytes": 3753282,
+        "macs_per_tok_eval_r2": 1860735,
+        "macs_per_tok_train_avg": 1860735,
+        "state_floats_r2": 49152,
+        "lr": 0.0025
+      },
+      "nocond": {
+        "dk": 32,
+        "dv": 64,
+        "quant": "none_identity",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "cosine warmup100 to 10% peak",
+        "warmup_steps": 100,
+        "batch": 32,
+        "seq": 256,
+        "shape": "d255 H4 dk32 dv64 2+2 tied loop R{2,3}+2 no FiLM no injection (stage2 dumb-loop control, not run stage1)",
+        "d": 255,
+        "heads": 4,
+        "n_blocks": 6,
+        "unique_blocks": 6,
+        "passes_r2": 8,
+        "passes_r3": 10,
+        "film": false,
+        "injection": false,
+        "aux_exit_weight": 0.1,
+        "params": 1876641,
+        "stored_bytes": 3753282,
+        "macs_per_tok_eval_r2": 2382975,
+        "macs_per_tok_train_avg": 2938110,
+        "state_floats_r2": 65536,
+        "lr": "probe {1.25,2.5}e-3 x400 + extensions (stage2 in-kernel)"
+      },
+      "unrolled8": {
+        "dk": 32,
+        "dv": 64,
+        "quant": "none_identity",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "cosine warmup100 to 10% peak",
+        "warmup_steps": 100,
+        "batch": 32,
+        "seq": 256,
+        "shape": "d255 H4 dk32 dv64 8 unique blocks (stage2 tying-cost control, not run stage1)",
+        "d": 255,
+        "heads": 4,
+        "n_blocks": 8,
+        "unique_blocks": 8,
+        "passes_r2": 8,
+        "passes_r3": 8,
+        "film": false,
+        "injection": false,
+        "aux_exit_weight": 0.0,
+        "params": 2404013,
+        "stored_bytes": 4808026,
+        "macs_per_tok_eval_r2": 2382975,
+        "macs_per_tok_train_avg": 2382975,
+        "state_floats_r2": 65536,
+        "lr": 0.0025
+      },
+      "loophalf": {
+        "dk": 32,
+        "dv": 64,
+        "quant": "none_identity",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "cosine warmup100 to 10% peak",
+        "warmup_steps": 100,
+        "batch": 32,
+        "seq": 256,
+        "shape": "d160 H3 dk32 dv64 2+2 tied loop R{2,3}+2 FiLM+injection aux0.1 half-storage diag",
+        "d": 160,
+        "heads": 3,
+        "n_blocks": 6,
+        "unique_blocks": 6,
+        "passes_r2": 8,
+        "passes_r3": 10,
+        "film": true,
+        "injection": true,
+        "aux_exit_weight": 0.1,
+        "params": 931755,
+        "stored_bytes": 1863510,
+        "macs_per_tok_eval_r2": 1167520,
+        "macs_per_tok_train_avg": 1474880,
+        "state_floats_r2": 49152,
+        "lr": "inherit loopcore probe winner"
+      }
+    },
+    "library_versions": {
+      "torch": "2.11.0+cu130",
+      "flash-linear-attention": "0.6.2",
+      "numpy": "2.1.3",
+      "triton": "3.6.0"
+    },
+    "extra": {
+      "stack": "autocast_fp16_compile",
+      "candidate": "324",
+      "staged": true,
+      "stage": 1,
+      "promote_gap_min": -0.02,
+      "stage1_arms": [
+        "loopcore",
+        "plain",
+        "loophalf"
+      ]
+    },
+    "config_hash": "048a85e9d760996cea75e6106f87d18e193d008de0536215ed9f4a0bcbe4b358",
+    "run_hash": "31e31a6175b11fd50e049f9f26800d2a5effe67d6b098a1c29c1635b37afcc58",
+    "manifest_hash": "31e31a6175b11fd50e049f9f26800d2a5effe67d6b098a1c29c1635b37afcc58"
+  },
+  "stage": 1,
+  "stage1_gap0": 0.030268151965157752,
+  "promoted": true,
+  "gap_plain_minus_loopcore": 0.030268151965157752,
+  "gap_plain_minus_loophalf": -0.12712492420505495,
+  "gap_loophalf_minus_loopcore": 0.1573930761702127,
+  "verify_gate_failures": [],
+  "promote_gap_min": -0.02,
+  "chosen_lr": {
+    "loopcore": 0.0025,
+    "plain": 0.0025,
+    "loophalf": 0.0025
+  },
+  "probe_ranked": {
+    "loopcore": [
+      [
+        4.621254883368585,
+        0.0025
+      ],
+      [
+        4.66595739036393,
+        0.00125
+      ]
+    ]
+  },
+  "headline_error": {},
+  "meta": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "install_s": 5.1,
+    "install_rc": 0,
+    "fla_version": "0.6.2",
+    "triton": "3.6.0",
+    "fla_tril_precision_env": "ieee(default)"
+  },
+  "verify": {
+    "mechanism": "324 LOOP-CORE stage1: loopcore d255H4 2+2 tied loop R{2,3}+2 FiLM+injection aux0.1 vs plain seed0 + loophalf d160H3 diag seed0, probes loopcore {1.25,2.5}e-3 x400 + extensions, plain lr2.5e-3 inherited, loophalf inherits loopcore winner, cosine wd0.01, fp16 stack, tail64 R2 primary R3 secondary; promote gap0 vs plain >-0.02, no PASS before stage2",
+    "stack": "autocast_fp16_compile",
+    "stored_bytes": {
+      "loopcore": 3759408,
+      "plain": 3753282,
+      "nocond": 3753282,
+      "unrolled8": 4808026,
+      "loophalf": 1863510
+    },
+    "params": {
+      "loopcore": 1879704,
+      "plain": 1876641,
+      "nocond": 1876641,
+      "unrolled8": 2404013,
+      "loophalf": 931755
+    },
+    "macs_eval_r2": {
+      "loopcore": 2382975,
+      "plain": 1860735,
+      "nocond": 2382975,
+      "unrolled8": 2382975,
+      "loophalf": 1167520
+    },
+    "state_floats": {
+      "loopcore": {
+        "per_pass_per_head": 2048,
+        "passes_r2": 8,
+        "passes_r3": 10,
+        "n_unique_blocks": 6,
+        "heads": 4,
+        "total_floats_r2": 65536,
+        "total_floats_r3": 81920,
+        "total_floats_all_heads_layers": 65536,
+        "state_bytes_fp32": 262144,
+        "state_bytes_bf16": 131072,
+        "state_bytes_int8": 65536
+      },
+      "plain": {
+        "per_pass_per_head": 2048,
+        "passes_r2": 6,
+        "passes_r3": 6,
+        "n_unique_blocks": 6,
+        "heads": 4,
+        "total_floats_r2": 49152,
+        "total_floats_r3": 49152,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      },
+      "nocond": {
+        "per_pass_per_head": 2048,
+        "passes_r2": 8,
+        "passes_r3": 10,
+        "n_unique_blocks": 6,
+        "heads": 4,
+        "total_floats_r2": 65536,
+        "total_floats_r3": 81920,
+        "total_floats_all_heads_layers": 65536,
+        "state_bytes_fp32": 262144,
+        "state_bytes_bf16": 131072,
+        "state_bytes_int8": 65536
+      },
+      "unrolled8": {
+        "per_pass_per_head": 2048,
+        "passes_r2": 8,
+        "passes_r3": 8,
+        "n_unique_blocks": 8,
+        "heads": 4,
+        "total_floats_r2": 65536,
+        "total_floats_r3": 65536,
+        "total_floats_all_heads_layers": 65536,
+        "state_bytes_fp32": 262144,
+        "state_bytes_bf16": 131072,
+        "state_bytes_int8": 65536
+      },
+      "loophalf": {
+        "per_pass_per_head": 2048,
+        "passes_r2": 8,
+        "passes_r3": 10,
+        "n_unique_blocks": 6,
+        "heads": 3,
+        "total_floats_r2": 49152,
+        "total_floats_r3": 61440,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      }
+    },
+    "sched_cosine_3000": {
+      "0": 0.01,
+      "100": 1.0,
+      "1550": 0.55,
+      "3000": 0.1
+    },
+    "wd_groups_ok": true,
+    "fused_adamw": true,
+    "tail_snaps": [
+      2400,
+      2500,
+      2600,
+      2700,
+      2800,
+      2900,
+      3000
+    ],
+    "eval_batches": 64,
+    "batch_identity_ok": true,
+    "R_counts_seed0": {
+      "2": 1484,
+      "3": 1516
+    },
+    "init_deterministic": true,
+    "paired_init_ok": true,
+    "equiv_fla_fp16_vs_old_fp32_dk32": {
+      "256": {
+        "out_max_abs": 0.0008615255355834961,
+        "out_rel": 0.0006024547619745135,
+        "grad_rel_q_k_v_logalpha": [
+          0.0005631988751702011,
+          0.0005676824948750436,
+          0.0005219086888246238,
+          0.0006135951261967421
+        ],
+        "beta_raw_grad_norm": 65.47579193115234
+      },
+      "130": {
+        "out_max_abs": 0.0005881786346435547,
+        "out_rel": 0.0005905842408537865,
+        "grad_rel_q_k_v_logalpha": [
+          0.0005629205843433738,
+          0.0005639423616230488,
+          0.0005291022243909538,
+          0.0006042221211828291
+        ],
+        "beta_raw_grad_norm": 44.52659225463867
+      }
+    },
+    "leak_loopcore": 0.0,
+    "leak_loopcore_r3": 0.0,
+    "rf_loopcore": [
+      0.73016357421875,
+      0.049072265625,
+      0.00244140625
+    ],
+    "eval_smoke_loopcore": 1190.6546930114491,
+    "leaky_worst": 1.75,
+    "leak_plain": 0.0,
+    "rf_plain": [
+      0.7971210479736328,
+      0.03326416015625,
+      0.002655029296875
+    ],
+    "eval_smoke_plain": 1186.5752043980056,
+    "leak_loophalf": 0.0,
+    "leak_loophalf_r3": 0.0,
+    "rf_loophalf": [
+      0.76953125,
+      0.036376953125,
+      0.001953125
+    ],
+    "eval_smoke_loophalf": 1196.8921304101716,
+    "grad_probe_ok": true
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "loopcore": 0.13330923318862914,
+      "plain": 0.08547653357187907,
+      "loophalf": 0.09423670371373495
+    },
+    "projected_total_s": 2052.362184524536,
+    "projected_hours": 0.5701006068123712,
+    "compile_budget_s": 900
+  },
+  "gate_locked": {
+    "control_band": 0.0235,
+    "se_diff_2v2": 0.01177,
+    "note": "final PASS stage2: 2-seed tail64 R2 loopcore<=3.4583 AND >0.02 over nocond AND within 0.03 of unrolled8 AND seed1 leak pass; (0.02,0.0235] PASS-by-band not separated; stage1 arch-tick arithmetic reads KILLED (nocond/unrolled8 stage2 only), run verdict is promote rule"
+  },
+  "spec": "324 LOOP-CORE stage1: loopcore d255H4 2+2 tied loop R{2,3}+2 FiLM+injection aux0.1 (3759408B) vs plain seed0 lr2.5e-3 inherited + loophalf d160H3 diag seed0 inherit loopcore lr, probes loopcore {1.25,2.5}e-3 x400 + extensions, tail64 R2 primary R3 secondary, promote gap0 vs plain >-0.02, no PASS before stage2 (loopcore/plain/loophalf seed1 + nocond both seeds w/ probes + unrolled8 both seeds lr2.5e-3 inherited).",
+  "total_seconds": 2070.2
+}
