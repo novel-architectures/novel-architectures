@@ -1235,3 +1235,4 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-20 14:22 EST — 325 stage1 STAGE1-PROMOTE recorded (tail64 terndeep384 3.3553 vs champion 3.3787 gap0 +0.0234, sub-0.0235-band seed0 only, not PASS), stage2 launched Kaggle Thomas charlesblob/arch-325-terndeep-stage2-s3000 RUNNING verified 14:20:56 EST ETA ~15:05-15:20 EST guard exit 0, 326 TERN-EMB queued behind stage2, spend $150.4/$200
 2026-12-20 14:24 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 14:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-20 15:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
