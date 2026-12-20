@@ -1220,3 +1220,4 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-20 09:47 EST — 323 TERNMLP-6 PASS recorded/acked 84; 324 LOOP-CORE stage1 launched Kaggle Thomas charlesblob/arch-324-loopcore-stage1-s3000 pushed 09:26 EST RUNNING verified 09:46 EST queued ~20min, ETA ~10:10-10:15 EST, guard exit 0 (0.9h, quota Thomas 17.44h refresh 2026-12-26), spend $150.4/$200, promote gap0 vs plain >-0.02, bands <=3.4583/>0.02 nocond/within 0.03 unrolled8 unchanged, next candidate 325
 2026-12-20 09:48 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 10:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-20 10:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
