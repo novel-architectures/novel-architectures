@@ -134,16 +134,30 @@ if [ -f "$LAB/logs/kaggle-active.txt" ]; then
         # the files matching --file-pattern — 10KB / ~3s instead of the
         # full 534MB / ~273s output zip (measured on 94, Nov 20).
         # --page-size 200 (max) keeps the listing to one page.
+        # Kernels write result JSONs to /kaggle/working ROOT (proof-*.json),
+        # not lab/results/ — the old 'results/.*\.json$' pattern matched
+        # nothing, the CLI still exited 0 (log only), and the slug was
+        # cleared with no JSON filed (Q-noise-floor, Dec 20: COMPLETE leg
+        # invisible to the gate ~30min). Pull every output JSON instead.
         if "$LAB/venv/bin/kaggle" kernels output "$SLUG" -p "$KDIR/output" \
-            --file-pattern 'results/.*\.json$' --page-size 200 >/dev/null 2>&1; then
+            --file-pattern '.*\.json$' --page-size 200 >/dev/null 2>&1; then
           # File any new result JSONs into results/ (never overwrite a
           # filed copy — the filed copy is the record).
-          for jf in "$KDIR/output/lab/results/"*.json; do
+          NJF=0
+          for jf in "$KDIR/output/lab/results/"*.json "$KDIR/output/"*.json; do
             [ -f "$jf" ] || continue
+            NJF=$((NJF+1))
             [ -f "$LAB/results/$(basename "$jf")" ] || cp "$jf" "$LAB/results/"
           done
-          sed -i '/^'"$(echo "$SLUG" | sed 's/\//\\\//g')"'$/d' "$LAB/logs/kaggle-active.txt"
-          KERNEL="$SLUG COMPLETE output-pulled"
+          if [ "$NJF" -gt 0 ]; then
+            sed -i '/^'"$(echo "$SLUG" | sed 's/\//\\\//g')"'$/d' "$LAB/logs/kaggle-active.txt"
+            KERNEL="$SLUG COMPLETE output-pulled ($NJF json)"
+          else
+            # Guard: never clear the slug when no result JSON landed —
+            # keep it so the next tick retries / the driver collects by
+            # hand instead of the leg vanishing from every watcher.
+            KERNEL="$SLUG COMPLETE pull-EMPTY no-json (slug kept, retry next tick)"
+          fi
         else
           # Pull failed: leave the slug in place so the next tick retries
           # instead of silently dropping the kernel (the old code cleared
