@@ -1240,3 +1240,6 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-20 15:57 EST — 326 TERN-EMB stage1 RUNNING Kaggle charlesblob/arch-326-ternemb-stage1-s3000 pushed 15:56 EST ETA ~16:27-16:40 EST, ternemb384 10blk h584 ternary-emb 3,456,130B vs champion terndeep384, guard exit 0, spend $150.4/$200
 2026-12-20 16:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 16:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-20 16:54 EST — 326 stage1 STAGE1-PROMOTE recorded (ternemb384 seed0 tail64 3.3411 vs champion terndeep384 3.3553 gap0 +0.0142 > -0.02 sub-band, leak/packed pass, shuffled False recorded-either-way; gate KILLED = final band at stage1, promote correct), acking summary, 326 stage2 RUNNING Kaggle charlesblob/arch-326-ternemb-stage2-s3000 pushed 16:52 EST verified 16:52:07 EST ETA ~17:35-17:55 EST, guard exit 0, spend $150.4/$200 Kaggle Thomas est ~13.8h
+2026-12-20 16:55 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-20 17:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
