@@ -1285,3 +1285,8 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-21 05:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 06:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 06:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 06:47 EST — 331 MHC stage2 KILLED (mhc384 3.3219 vs entdeep384 3.3293 gap +0.0074 needed >0.02, absolute <=3.3069 missed, coded/leak/packed candidate gates pass, champion entdeep384 stands, $150.4/$200, Andrew quota est ~28.31h); hub CHANGED was Cosmo results sync only no comms diff recorded seen; spawning 332 design+launch subagent, queue must not sit empty.
+2026-12-21 06:45 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 06:59 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 06:59 EST — 332 PHASE stage1 RUNNING Kaggle Andrew andyrew09/arch-332-phase-stage1-s3000 pushed 06:50 EST verified 06:58 EST ETA ~07:35-07:55 EST, learned phase-rotated q/k on entdeep384 trunk (287 mechanism), bands unchanged, guard exit 0, spend $150.4/$200.
+2026-12-21 07:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
