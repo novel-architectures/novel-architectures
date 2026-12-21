@@ -1276,3 +1276,6 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-21 03:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 03:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 04:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 04:24 EST — 330 DOUBLE RAID stage2 KILLED (entraid384 3.3126 vs entdeep384 3.3235 gap +0.0108 needed >0.02, absolute 3.3126 vs <=3.3069 FAIL, vs plain +0.2262, coded/leak/packed gates PASS both seeds; kernel summary-print NameError after all arms DONE, summary reconstructed at collection acked 97, f-string bug fixed + py_compile, no relaunch, champion entdeep384 stands) + 331 MHC stage1 RUNNING Kaggle Andrew andyrew09/arch-331-mhc-stage1-s3000 pushed 04:20 RUNNING 04:23 EST ETA ~05:00-05:15 EST, guard exit 0; spend $150.4/$200 committed $0, quota Thomas est ~4.76h / Andrew 30h refresh 2026-12-26.
+2026-12-21 04:24 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 04:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]

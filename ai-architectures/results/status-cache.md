@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4691 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4697 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
+- proof-330-stage2-summary.json: None steps=3000 acc=None
+- proof-330-diag-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
+- proof-330-entdeep384-d384-s3000-lr0.00125-seed1.json: charlm steps=3000 acc=None
+- proof-330-entraid384-d384-s3000-lr0.00125-seed1.json: charlm steps=3000 acc=None
+- proof-330-plain-d255-s3000-lr0.0025-seed0.json: charlm steps=3000 acc=None
+- proof-330-plain-d255-s3000-lr0.0025-seed1.json: charlm steps=3000 acc=None
 - proof-330-stage1-summary.json: None steps=3000 acc=None
 - proof-330-lrprobe-entraid384-lr0.0025-seed0.json: None steps=400 acc=None
-- proof-330-lrprobe-entraid384-lr0.00125-seed0.json: None steps=400 acc=None
-- proof-330-lrprobe-entraid384-lr0.000625-seed0.json: None steps=400 acc=None
-- proof-330-entraid384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- proof-330-entdeep384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- proof-329-terndeep384-d384-s3000-lr0.00125-seed1.json: charlm steps=3000 acc=None
-- proof-329-stage2-summary.json: None steps=3000 acc=None
