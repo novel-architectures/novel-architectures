@@ -1284,3 +1284,4 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-21 05:29 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 05:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 06:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 06:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
