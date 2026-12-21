@@ -1307,3 +1307,7 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-21 11:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 11:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 12:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 12:27 EST — 333 HYBRID stage2 KILLED recorded (gap -0.0178 vs entdeep384, acked 103, champion entdeep384 3.3269 stands, seed1 latent .pt pulled size-verified); 334 BREEDING AUDIT designed+pushed 12:26 EST Kaggle Andrew andyrew09/arch-334-breeding-audit QUEUED guard exit 0 ETA ~12:45-13:15 EST; 335 tokenizer queued/design-owed; next candidate 336; spend $150.4/$200 committed $0
+2026-12-21 12:27 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 12:28 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 12:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
