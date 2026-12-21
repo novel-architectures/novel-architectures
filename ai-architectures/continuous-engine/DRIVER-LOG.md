@@ -1275,3 +1275,4 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-21 02:42 EST — hub CHANGED 69e2486 clone/diff blocked by execution-risk check; alert.json left in place, not record-seen, retry next tick (escalate only if same alert survives 2 ticks); housekeeping ran, 330 stage1 promote handled by driver half.
 2026-12-21 03:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 03:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 04:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
