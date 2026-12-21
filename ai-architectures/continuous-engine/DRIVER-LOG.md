@@ -1295,3 +1295,4 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-21 07:58 EST — 332 PHASE stage1 STAGE1-PROMOTE recorded (phase384 seed0 tail64 3.3234 vs entdeep384 3.3270 gap0 +0.0037 > -0.02, NOT a PASS, gate KILLED mislabel, coded/leak/packed gates pass, acked 100, $150.4/$200); stage2 pushed 07:50 EST Andrew andyrew09/arch-332-phase-stage2-s3000 RUNNING verified 07:58 EST queue wait ~7.4min, guard exit 0, ETA ~08:35-08:55 EST, champion entdeep384 stands.
 2026-12-21 08:00 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-21 08:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-21 08:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
