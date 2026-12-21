@@ -1254,3 +1254,6 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-20 20:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 21:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-20 21:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-20 21:51 EST — escalation new-result-verdict: 327 PASS recorded (terndeep384 3.1798 vs plain +0.2010, plainlong +0.1618 compute-separated, ternwide +0.0886; shuffled recorded-either-way) acked 91; entropy-raid audit blocked (no codes/checkpoint on hand, proven), 328 MORPHOGEN stage1 designed+launched Kaggle Thomas charlesblob/arch-328-morphogen-stage1-s3000 RUNNING verified 21:51 EST ETA ~22:25-22:40 EST, guard exit 0, spend $150.4/$200 committed $0, quota Thomas est ~9.62h.
+2026-12-20 21:51 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-20 22:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
