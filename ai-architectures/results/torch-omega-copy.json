@@ -1,0 +1,14 @@
+{
+  "model": "omega",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 85266,
+  "final_train_loss": 2.698302512168884,
+  "eval_loss": 2.6865771055221557,
+  "heldout_accuracy": 0.12587890625,
+  "seconds": 981.5
+}

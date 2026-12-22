@@ -1,0 +1,51 @@
+{
+  "model": "diffusion",
+  "candidate": 106,
+  "task": "charlm-masked",
+  "steps": 3400,
+  "batch": 8,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "seq_len": 256,
+  "lm_data": "wikitext2",
+  "mask_rate": 0.3,
+  "rounds": 5,
+  "metric": "masked-token accuracy (NOT perplexity); loss is CE on masked positions only",
+  "backbone": "5x bidirectional transformer block, shared head, iterative denoise loop (R=5)",
+  "causality": "NON-causal by design (bidirectional); the run's causal leak gate does NOT apply. Eval is held-out text with fresh masks.",
+  "val_masked_acc": 0.1800399899482727,
+  "val_masked_ce": 3.149288773536682,
+  "test_masked_acc": 0.18846337944269181,
+  "test_masked_ce": 3.1485790967941285,
+  "train_split_masked_acc": 0.19620269984006883,
+  "train_split_masked_ce": 3.1977367401123047,
+  "memorisation_gap_train_minus_val": 0.016162709891796134,
+  "final_train_masked_ce": 3.1315647745132447,
+  "params": 431617,
+  "seconds": 689.9,
+  "s_per_step": 0.203,
+  "device": "cpu",
+  "per_round_val_masked_acc": [
+    0.1800399899482727,
+    0.1800399899482727,
+    0.1800399899482727,
+    0.1800399899482727,
+    0.1800399899482727
+  ],
+  "per_round_test_masked_acc": [
+    0.18846337944269181,
+    0.18846337944269181,
+    0.18846337944269181,
+    0.18846337944269181,
+    0.18846337944269181
+  ],
+  "per_round_train_split_masked_acc": [
+    0.19620269984006883,
+    0.19620269984006883,
+    0.19620269984006883,
+    0.19620269984006883,
+    0.19620269984006883
+  ]
+}

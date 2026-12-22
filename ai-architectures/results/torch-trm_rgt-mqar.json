@@ -1,0 +1,17 @@
+{
+  "model": "trm_rgt",
+  "candidate": 73,
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "params": 108417,
+  "seconds": 159.3,
+  "final_train_loss": 0.6821152484416961,
+  "heldout_accuracy": 0.834765625,
+  "eval_loss": 0.678222244977951,
+  "gate_mean_mqar": 0.0013550846138969063,
+  "mqar_guard_ge_80": true,
+  "gate_stays_off_mqar": true
+}

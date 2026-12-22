@@ -1,0 +1,76 @@
+{
+  "model": "comp82",
+  "candidate": 82,
+  "stage": "interp",
+  "task": "rcopy",
+  "seed": 0,
+  "d": 64,
+  "params": 176744,
+  "theta_600": "checkpoints/comp82-theta600.pt (step 600)",
+  "theta_final": "checkpoints/comp82-theta-final.pt (step 1900 \u2014 last periodic save, 100 steps short of the true final weights; train_comp68 saves final weights only on a gate pass)",
+  "alphas": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "per_alpha": {
+    "0.0": {
+      "rcopy": 97.12,
+      "pop_pct": 0.01,
+      "depth": 29.8267,
+      "probe_act_loss": 1.3942,
+      "gold_output_pop_pct": 0.01,
+      "gold_input_push_pct": 94.24,
+      "eval_loss": 0.2321,
+      "passes_all_five": false
+    },
+    "0.25": {
+      "rcopy": 99.37,
+      "pop_pct": 0.19,
+      "depth": 29.6792,
+      "probe_act_loss": 1.2414,
+      "gold_output_pop_pct": 0.78,
+      "gold_input_push_pct": 94.2,
+      "eval_loss": 0.0615,
+      "passes_all_five": false
+    },
+    "0.5": {
+      "rcopy": 99.51,
+      "pop_pct": 2.73,
+      "depth": 26.7208,
+      "probe_act_loss": 0.952,
+      "gold_output_pop_pct": 11.61,
+      "gold_input_push_pct": 94.13,
+      "eval_loss": 0.0493,
+      "passes_all_five": false
+    },
+    "0.75": {
+      "rcopy": 99.69,
+      "pop_pct": 4.83,
+      "depth": 24.4587,
+      "probe_act_loss": 0.7852,
+      "gold_output_pop_pct": 20.58,
+      "gold_input_push_pct": 94.05,
+      "eval_loss": 0.0121,
+      "passes_all_five": false
+    },
+    "1.0": {
+      "rcopy": 100.0,
+      "pop_pct": 6.19,
+      "depth": 22.9993,
+      "probe_act_loss": 0.6617,
+      "gold_output_pop_pct": 26.31,
+      "gold_input_push_pct": 93.9,
+      "eval_loss": 0.0001,
+      "passes_all_five": false
+    }
+  },
+  "passing_alphas": [],
+  "shape": "no passing alpha",
+  "alpha1_reproduces_known_endpoint": true,
+  "loss_barrier_mid_alpha": false,
+  "seconds": 18.0,
+  "verdict": "KILL"
+}

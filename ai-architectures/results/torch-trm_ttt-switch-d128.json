@@ -1,0 +1,18 @@
+{
+  "model": "trm_ttt",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 363585,
+  "final_train_loss": 1.5816626834869385,
+  "eval_loss": 1.5620821833610534,
+  "heldout_accuracy": 0.552734375,
+  "seconds": 24.0,
+  "device": "cuda",
+  "cuda": true,
+  "z_delta": 2.21260929107666
+}

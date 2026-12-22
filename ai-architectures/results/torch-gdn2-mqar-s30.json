@@ -1,0 +1,18 @@
+{
+  "model": "gdn2",
+  "task": "mqar",
+  "steps": 30,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.0005,
+  "chunk": 16,
+  "params": 104066,
+  "final_train_loss": 4.317473189036051,
+  "eval_loss": 4.287951993942261,
+  "heldout_accuracy": 0.015625,
+  "seconds": 9.7,
+  "gate_corr": 0.0036898935213685036,
+  "erase_mean": 0.11929330229759216,
+  "write_mean": 0.11949437856674194
+}

@@ -1,0 +1,7 @@
+=== hybrid31 charlm lr5e-4 ===
+{"model": "hybrid31", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "params": 183495, "final_train_loss": 1.8037706542015075, "eval_loss": 1.9295519471168519, "heldout_accuracy": 0.43087158203125, "seconds": 3332.9, "val_perplexity": 6.886424068090169}
+=== skip_lm charlm ===
+{"model": "skip_lm", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "params": 75138, "final_train_loss": 2.253601560592651, "eval_loss": 2.331475019454956, "heldout_accuracy": 0.3126708984375, "seconds": 447.1, "val_perplexity": 10.293112883029112, "skip_rate": 0.0283203125}
+=== ttt_fastweight charlm ===
+{"model": "ttt_fastweight", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "params": 91587, "final_train_loss": 1.6164993810653687, "eval_loss": 1.6984986901283263, "heldout_accuracy": 0.43280029296875, "seconds": 498.6, "val_perplexity": 5.465735466335731}
+=== MATRIX3B DONE ===

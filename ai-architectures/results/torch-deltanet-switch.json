@@ -1,0 +1,14 @@
+{
+  "model": "deltanet",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 91716,
+  "final_train_loss": 3.5853463315963747,
+  "eval_loss": 3.600833296775818,
+  "heldout_accuracy": 0.07890625,
+  "seconds": 505.0
+}

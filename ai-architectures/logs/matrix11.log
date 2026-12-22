@@ -1,0 +1,26 @@
+=== ttt_trm_attn mqar 2000 ===
+{"model": "ttt_trm_attn", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 149889, "final_train_loss": 0.6713496792316437, "eval_loss": 0.6497283160686493, "heldout_accuracy": 0.8419921875, "seconds": 440.1, "z_delta": 1.0202137231826782}
+=== ttt_trm_attn copy 1500 ===
+=== ttt_trm_attn copy 1500 ===
+{"model": "ttt_trm_attn", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 143697, "final_train_loss": 0.025708709582686423, "eval_loss": 0.025057235546410084, "heldout_accuracy": 0.9896484375, "seconds": 691.5, "z_delta": 0.9413479566574097}
+=== ttt_trm_attn charlm 1500 ===
+{"model": "ttt_trm_attn", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 150018, "final_train_loss": 1.24193279504776, "eval_loss": 1.3630851745605468, "heldout_accuracy": 0.59215087890625, "seconds": 1412.7, "val_perplexity": 3.90823229990901, "z_delta": 0.73646479845047}
+=== ttt_trm_attn switch 2000 ===
+{"model": "ttt_trm_attn", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 149889, "final_train_loss": 1.5892049479484558, "eval_loss": 1.5939545035362244, "heldout_accuracy": 0.4021484375, "seconds": 447.7, "z_delta": 1.1050204038619995}
+=== nsa mqar 2000 ===
+{"model": "nsa", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 124248, "final_train_loss": 2.8016147565841676, "eval_loss": 2.823084568977356, "heldout_accuracy": 0.235546875, "seconds": 458.8, "nsa_gates": [[0.25534507632255554, 0.5618451237678528, 0.18280990421772003], [0.3266695439815521, 0.5737009048461914, 0.0996294617652893], [0.35449281334877014, 0.5263857841491699, 0.11912135779857635], [0.33444514870643616, 0.3992334306240082, 0.26632142066955566]]}
+=== nsa copy 1500 ===
+{"model": "nsa", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 118056, "final_train_loss": 0.08246653586626053, "eval_loss": 0.08355465792119503, "heldout_accuracy": 0.97275390625, "seconds": 732.3, "nsa_gates": [[0.22282928228378296, 0.6588440537452698, 0.11832665652036667], [0.18384695053100586, 0.7170709371566772, 0.09908204525709152], [0.30907735228538513, 0.5059435963630676, 0.18497903645038605], [0.19282259047031403, 0.6700804829597473, 0.13709695637226105]]}
+=== nsa charlm 1500 ===
+{"model": "nsa", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 124377, "final_train_loss": 1.9371988773345947, "eval_loss": 2.080372166633606, "heldout_accuracy": 0.39105224609375, "seconds": 1742.1, "val_perplexity": 8.00744846495627, "nsa_gates": [[0.15465502440929413, 0.042696721851825714, 0.8026483058929443], [0.15765434503555298, 0.04088766500353813, 0.801457941532135], [0.17564643919467926, 0.04363693296909332, 0.780716598033905], [0.19242848455905914, 0.0590055026113987, 0.7485660910606384]]}
+=== nsa switch 2000 ===
+{"model": "nsa", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 124248, "final_train_loss": 3.0008964347839355, "eval_loss": 3.0143160581588746, "heldout_accuracy": 0.1482421875, "seconds": 459.2, "nsa_gates": [[0.22299163043498993, 0.4086255133152008, 0.3683827817440033], [0.24504612386226654, 0.5204598307609558, 0.23449406027793884], [0.19251896440982819, 0.6642037034034729, 0.1432773321866989], [0.23125877976417542, 0.27096784114837646, 0.4977734088897705]]}
+=== trm_attn mqar 2000 seed1 ===
+{"model": "trm_attn", "task": "mqar", "steps": 2000, "batch": 64, "seed": 1, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 0.5957536196708679, "eval_loss": 0.5863444328308105, "heldout_accuracy": 0.8529296875, "seconds": 323.3, "z_delta": 1.0550235509872437}
+=== trm_attn copy 1500 seed1 ===
+{"model": "trm_attn", "task": "copy", "steps": 1500, "batch": 64, "seed": 1, "d": 64, "chunk": 16, "params": 102160, "final_train_loss": 0.05788878120481968, "eval_loss": 0.05449421741068363, "heldout_accuracy": 0.98037109375, "seconds": 543.5, "z_delta": 0.994994580745697}
+=== trm_attn switch 2000 seed1 ===
+{"model": "trm_attn", "task": "switch", "steps": 2000, "batch": 64, "seed": 1, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 0.8347850775718689, "eval_loss": 0.8188561081886292, "heldout_accuracy": 0.82421875, "seconds": 331.3, "z_delta": 1.0286141633987427}
+=== trm_ttt mqar 2000 seed1 ===
+{"model": "trm_ttt", "task": "mqar", "steps": 2000, "batch": 64, "seed": 1, "d": 64, "chunk": 16, "params": 99905, "final_train_loss": 1.1693149256706237, "eval_loss": 1.099609613418579, "heldout_accuracy": 0.72109375, "seconds": 338.6, "z_delta": 1.7690980434417725}
+=== trm_ttt mqar seed1 re-run done ===

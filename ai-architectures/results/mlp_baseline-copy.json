@@ -1,0 +1,10 @@
+{
+  "model": "mlp_baseline",
+  "task": "copy",
+  "steps": 100,
+  "length": 8,
+  "final_loss": 0.2178043837497965,
+  "heldout_accuracy": 0.52001953125,
+  "seconds": 0.1,
+  "params": 49
+}

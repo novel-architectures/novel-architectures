@@ -1,0 +1,16 @@
+{
+  "model": "pkm",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 206288,
+  "final_train_loss": 0.6351042342185974,
+  "eval_loss": 0.6515048325061799,
+  "heldout_accuracy": 0.7767578125,
+  "seconds": 308.5,
+  "slot_usage": 0.210693359375,
+  "top1_share": 0.2721777558326721
+}

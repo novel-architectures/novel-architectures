@@ -1,0 +1,15 @@
+{
+  "model": "transformer",
+  "task": "multihop",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 108352,
+  "final_train_loss": 3.272245316505432,
+  "eval_loss": 3.2624851942062376,
+  "heldout_accuracy": 0.09375,
+  "seconds": 213.5,
+  "heldout_accuracy_shuffled": 0.09296875
+}

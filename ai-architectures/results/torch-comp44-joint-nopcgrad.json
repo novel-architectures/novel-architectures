@@ -1,0 +1,61 @@
+{
+  "model": "comp44",
+  "task": "joint:parity,rcopy,mqar",
+  "steps": 2000,
+  "pcgrad": false,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "k_bits": 6,
+  "max_depth": 32,
+  "key_dim": 16,
+  "push_dim": 16,
+  "train_len": 16,
+  "params": 120009,
+  "seconds": 559.9,
+  "mean_cosine_shared": 0.0007696592574343412,
+  "conflict_frac": 0.4975,
+  "mean_grad_norm_ratio_parity_over_retrieval": 0.0003558349603621176,
+  "final_train_loss_parity": 0.19139282256364823,
+  "final_train_loss_retrieval": 2.2411016750335695,
+  "final_train_loss": 1.216247248798609,
+  "parity_by_len": {
+    "16": 1.0,
+    "32": 1.0,
+    "64": 1.0
+  },
+  "heldout_accuracy_rcopy": 0.3740234375,
+  "eval_loss_rcopy": 1.6762725114822388,
+  "heldout_accuracy_mqar": 0.2376953125,
+  "eval_loss_mqar": 2.7410920381546022,
+  "heldout_accuracy": {
+    "parity": 1.0,
+    "rcopy": 0.3740234375,
+    "mqar": 0.2376953125
+  },
+  "mqar_pair_sweep": {
+    "4": 0.4171875,
+    "8": 0.2376953125,
+    "16": 0.13173828125,
+    "32": 0.075341796875,
+    "64": 0.04462890625
+  },
+  "ablate_stack_rcopy": 0.20068359375,
+  "ablate_stack_mqar": 0.2345703125,
+  "ablate_register_parity_len32": 0.4859375,
+  "flip_rates_len32": [
+    0.473,
+    0.23,
+    0.109,
+    0.047,
+    0.016,
+    0.0
+  ],
+  "carry_survival_len32": 0.0,
+  "gate_on_ones": 1.0,
+  "gate_on_zeros": 1.0,
+  "key_spread": 0.7217763431488522,
+  "pop_rate": 0.03480538450642755,
+  "mean_stack_depth": 26.924547386169433,
+  "read_entropy": 0.5604476761228182
+}

@@ -1,0 +1,18 @@
+{
+  "model": "trm_ttt",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 363585,
+  "final_train_loss": 0.5437649834156036,
+  "eval_loss": 0.5239089071750641,
+  "heldout_accuracy": 0.8650390625,
+  "seconds": 23.9,
+  "device": "cuda",
+  "cuda": true,
+  "z_delta": 2.2423410415649414
+}

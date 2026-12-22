@@ -1,0 +1,521 @@
+{
+  "candidate": "noise-floor",
+  "steps": 3000,
+  "stack": "autocast_fp16_compile",
+  "code_rev": "0218ac8",
+  "dirty": true,
+  "primary_metric": "tail_val_ppl",
+  "benchmark_manifest": {
+    "schema_version": 2,
+    "dataset": {
+      "name": "wikitext2-raw-v1",
+      "train": {
+        "file": "train.txt",
+        "sha256": "c58d555a94ada0882d1e8c0b3dc7ba68e1c269da5ad9e7a057300245d130c4e8",
+        "size_bytes": 10951562
+      },
+      "val": {
+        "file": "valid.txt",
+        "sha256": "714a24a5de7459876f7cfdc64837e551dd7cde2a51f95b763ee083fff273e307",
+        "size_bytes": 1148007
+      },
+      "test": {
+        "file": "test.txt",
+        "sha256": "aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc",
+        "size_bytes": 1292013
+      }
+    },
+    "batch": 32,
+    "seq": 256,
+    "steps": 3000,
+    "chars_per_leg": 24576000,
+    "train_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "eval_seeds": [
+      90000,
+      90001,
+      90002,
+      90003,
+      90004,
+      90005,
+      90006,
+      90007,
+      90008,
+      90009,
+      90010,
+      90011,
+      90012,
+      90013,
+      90014,
+      90015,
+      90016,
+      90017,
+      90018,
+      90019,
+      90020,
+      90021,
+      90022,
+      90023,
+      90024,
+      90025,
+      90026,
+      90027,
+      90028,
+      90029,
+      90030,
+      90031,
+      90032,
+      90033,
+      90034,
+      90035,
+      90036,
+      90037,
+      90038,
+      90039,
+      90040,
+      90041,
+      90042,
+      90043,
+      90044,
+      90045,
+      90046,
+      90047,
+      90048,
+      90049,
+      90050,
+      90051,
+      90052,
+      90053,
+      90054,
+      90055,
+      90056,
+      90057,
+      90058,
+      90059,
+      90060,
+      90061,
+      90062,
+      90063
+    ],
+    "eval_batches": 64,
+    "metric_definition": "tail_val_ppl = exp(mean token-level cross-entropy) of the tail-averaged checkpoint (snapshots 2400..3000 step100) on val64 (eval batch seeds 90000..90063); also reported: raw val64, raw val10 (first-10 subset of val64), tail val10, and test64/test10 raw+tail on the same eval seeds; lower is better",
+    "primary_metric": "tail_val_ppl",
+    "code_rev": "0218ac8",
+    "code_rev_source": "arg",
+    "dirty": true,
+    "arm_recipes": {
+      "plain": {
+        "shape": "d255 H4 dk32 dv64 6blk",
+        "d": 255,
+        "heads": 4,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 6,
+        "params": 1876641,
+        "stored_bytes": 3753282,
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "cosine warmup100 to 10% peak",
+        "warmup_steps": 100,
+        "lr": 0.0025,
+        "batch": 32,
+        "seq": 256
+      }
+    },
+    "library_versions": {
+      "torch": "2.11.0+cu130",
+      "flash-linear-attention": "0.6.2",
+      "numpy": "2.1.3",
+      "triton": "3.6.0"
+    },
+    "extra": {
+      "stack": "autocast_fp16_compile",
+      "tail_snaps": [
+        2400,
+        2500,
+        2600,
+        2700,
+        2800,
+        2900,
+        3000
+      ],
+      "train_batch_seed_rule": "1000+step preloaded",
+      "eval_seed_rule": "90000+i for i in 0..63, val10 = first 10"
+    },
+    "config_hash": "c529a7c443e13a706de3e3ab7159700acfa172171dfc3d9bf356c26749fcc3ce",
+    "run_hash": "05a74accf9e66317393bf38efafdd4d0cb44b6830f4e0e699f69a67c12d68774",
+    "manifest_hash": "05a74accf9e66317393bf38efafdd4d0cb44b6830f4e0e699f69a67c12d68774"
+  },
+  "reused_seeds": [
+    {
+      "seed": 0,
+      "val_perplexity": 3.553908662167122,
+      "tail_val_perplexity": 3.5324038054105382,
+      "val_ppl10": 3.4999567083790293,
+      "tail_val_ppl10": 3.479438309206093,
+      "test_perplexity": 3.6488886621973124,
+      "tail_test_perplexity": 3.6247713592992747,
+      "post_train_leak": 0.0,
+      "s_per_step": 0.0797,
+      "skipped_steps": 0,
+      "clip_fraction": 0.02033333333333333,
+      "steps_executed": 3000,
+      "diverged": false
+    },
+    {
+      "seed": 1,
+      "val_perplexity": 3.572184058250795,
+      "tail_val_perplexity": 3.55142666288783,
+      "val_ppl10": 3.5263183249689067,
+      "tail_val_ppl10": 3.5030367417431565,
+      "test_perplexity": 3.673759093302398,
+      "tail_test_perplexity": 3.647264463317106,
+      "post_train_leak": 0.0,
+      "s_per_step": 0.0797,
+      "skipped_steps": 0,
+      "clip_fraction": 0.02033333333333333,
+      "steps_executed": 3000,
+      "diverged": false
+    }
+  ],
+  "reused_provenance": {
+    "source_leg": "Q-kernel-rebaseline",
+    "source_kernel": "charlesblob/arch-rebaseline-fp16-s3000",
+    "source_config_hash": "d0d72c6cea39d38cd92e19f471454a5c83212bb20c4c5083d1040af70f9eef8d",
+    "prospective_5seed_config_hash": "c529a7c443e13a706de3e3ab7159700acfa172171dfc3d9bf356c26749fcc3ce",
+    "source_files": [
+      "results/proof-kernel-rebaseline-plain-d255-s3000-lr0.0025-seed0.json",
+      "results/proof-kernel-rebaseline-plain-d255-s3000-lr0.0025-seed1.json"
+    ]
+  },
+  "run_seeds": [
+    2,
+    3,
+    4
+  ],
+  "headline_lr": 0.0025,
+  "headline_error": null,
+  "meta": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "install_s": 5.2,
+    "install_rc": 0,
+    "fla_version": "0.6.2",
+    "triton": "3.6.0",
+    "fla_tril_precision_env": "ieee(default)"
+  },
+  "verify": {
+    "mechanism": "plain 263 noise floor seeds2-4 (0-1 reused from rebaseline) under autocast-fp16+compile stack, tail+raw val64+val10",
+    "stack": "autocast_fp16_compile",
+    "n_blocks": 6,
+    "heads": 4,
+    "stored_bytes": 3753282,
+    "state_floats_per_head": {
+      "per_layer_per_head": [
+        2048,
+        2048,
+        2048,
+        2048,
+        2048,
+        2048
+      ],
+      "avg_per_head": 2048,
+      "total_per_head_all_layers": 12288,
+      "n_blocks": 6,
+      "heads": 4,
+      "total_floats_all_heads_layers": 49152,
+      "state_bytes_fp32": 196608,
+      "state_bytes_bf16": 98304,
+      "state_bytes_int8": 49152
+    },
+    "sched_cosine_3000": {
+      "0": 0.01,
+      "100": 1.0,
+      "3000": 0.1
+    },
+    "wd_groups_ok": true,
+    "fused_adamw": true,
+    "tail_snaps": [
+      2400,
+      2500,
+      2600,
+      2700,
+      2800,
+      2900,
+      3000
+    ],
+    "eval_batches": 64,
+    "batch_identity_ok": true,
+    "equiv_fla_fp16_vs_old_fp32": {
+      "256": {
+        "out_max_abs": 0.0008615255355834961,
+        "out_rel": 0.0006024547619745135,
+        "grad_rel_q_k_v_logalpha": [
+          0.0005631988751702011,
+          0.0005676824948750436,
+          0.0005219086888246238,
+          0.0006135951261967421
+        ],
+        "beta_raw_grad_norm": 65.47579193115234
+      },
+      "130": {
+        "out_max_abs": 0.0005881786346435547,
+        "out_rel": 0.0005905842408537865,
+        "grad_rel_q_k_v_logalpha": [
+          0.0005629205843433738,
+          0.0005639423616230488,
+          0.0005291022243909538,
+          0.0006042221211828291
+        ],
+        "beta_raw_grad_norm": 44.52659225463867
+      }
+    },
+    "init_reproducible": true,
+    "leak_plain": 0.0,
+    "rf_plain": [
+      0.7978839874267578,
+      0.0340576171875,
+      0.00244140625
+    ],
+    "eval_smoke_plain": 1186.5752043980056,
+    "eval_smoke_plain10": 1185.87078355015,
+    "leaky_worst": 1.66845703125,
+    "grad_probe_ok": true
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "plain": 0.07743215560913086
+    },
+    "projected_total_s": 1696.8894004821777,
+    "projected_hours": 0.47135816680060494,
+    "compile_budget_s": 400
+  },
+  "means": {
+    "plain": {
+      "val_ppl": 3.566751255545335,
+      "tail_val_ppl": 3.5452089055799854,
+      "val_ppl10": 3.5161123304232005,
+      "tail_val_ppl10": 3.495033466271144,
+      "test_ppl": 3.6615711497982724,
+      "tail_test_ppl": 3.636945855751884,
+      "per_seed_val": [
+        3.553908662167122,
+        3.572184058250795,
+        3.5561111064015787,
+        3.569534355908446,
+        3.582018094998734
+      ],
+      "per_seed_tail_val": [
+        3.5324038054105382,
+        3.55142666288783,
+        3.534170564427815,
+        3.547911421057597,
+        3.5601320741161446
+      ],
+      "per_seed_val10": [
+        3.4999567083790293,
+        3.5263183249689067,
+        3.5065602124438344,
+        3.521045577757306,
+        3.526680828566925
+      ],
+      "per_seed_tail_val10": [
+        3.479438309206093,
+        3.5030367417431565,
+        3.4850016935904677,
+        3.5009373717423724,
+        3.506753215073631
+      ],
+      "per_seed_test": [
+        3.6488886621973124,
+        3.673759093302398,
+        3.6391685756420524,
+        3.670840903478639,
+        3.6751985143709605
+      ],
+      "post_train_leak": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_fp16_beta_raw_disable_recompute",
+      "stack": "autocast_fp16_compile",
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 4,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      },
+      "clip_fraction": [
+        0.02033333333333333,
+        0.02033333333333333,
+        0.019666666666666666,
+        0.021,
+        0.018333333333333333
+      ],
+      "skipped_steps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.0797,
+        0.0797,
+        0.0772,
+        0.0772,
+        0.0773
+      ],
+      "stored_bytes": 3753282,
+      "heads": 4,
+      "ternary": false
+    }
+  },
+  "noise_floor_stats": {
+    "val_perplexity": {
+      "per_seed": [
+        3.553908662167122,
+        3.572184058250795,
+        3.5561111064015787,
+        3.569534355908446,
+        3.582018094998734
+      ],
+      "mean": 3.566751255545335,
+      "sd": 0.011709850108380545,
+      "se_mean5": 0.005236804169734435,
+      "se_diff_2v2": 0.011709850108380545,
+      "control_band_rec": 0.02341970021676109
+    },
+    "tail_val_perplexity": {
+      "per_seed": [
+        3.5324038054105382,
+        3.55142666288783,
+        3.534170564427815,
+        3.547911421057597,
+        3.5601320741161446
+      ],
+      "mean": 3.5452089055799854,
+      "sd": 0.01177370609393947,
+      "se_mean5": 0.0052653614346304355,
+      "se_diff_2v2": 0.01177370609393947,
+      "control_band_rec": 0.02354741218787894
+    },
+    "val_ppl10": {
+      "per_seed": [
+        3.4999567083790293,
+        3.5263183249689067,
+        3.5065602124438344,
+        3.521045577757306,
+        3.526680828566925
+      ],
+      "mean": 3.5161123304232005,
+      "sd": 0.012170039938987407,
+      "se_mean5": 0.005442607318492647,
+      "se_diff_2v2": 0.012170039938987407,
+      "control_band_rec": 0.024340079877974815
+    },
+    "tail_val_ppl10": {
+      "per_seed": [
+        3.479438309206093,
+        3.5030367417431565,
+        3.4850016935904677,
+        3.5009373717423724,
+        3.506753215073631
+      ],
+      "mean": 3.495033466271144,
+      "sd": 0.01204269921039177,
+      "se_mean5": 0.005385658813403808,
+      "se_diff_2v2": 0.01204269921039177,
+      "control_band_rec": 0.02408539842078354
+    },
+    "test_perplexity": {
+      "per_seed": [
+        3.6488886621973124,
+        3.673759093302398,
+        3.6391685756420524,
+        3.670840903478639,
+        3.6751985143709605
+      ],
+      "mean": 3.6615711497982724,
+      "sd": 0.01645372439544324,
+      "se_mean5": 0.007358329246251543,
+      "se_diff_2v2": 0.01645372439544324,
+      "control_band_rec": 0.03290744879088648
+    },
+    "tail_test_perplexity": {
+      "per_seed": [
+        3.6247713592992747,
+        3.647264463317106,
+        3.610036246839993,
+        3.6499841234243697,
+        3.652673085878676
+      ],
+      "mean": 3.636945855751884,
+      "sd": 0.01868262072830677,
+      "se_mean5": 0.008355121989268114,
+      "se_diff_2v2": 0.01868262072830677,
+      "control_band_rec": 0.03736524145661354
+    }
+  },
+  "gate_recommendation": {
+    "rule": "control band = max(0.02, 2*SE_diff), pre-registered before 321 push; SE_diff = SD*sqrt(1/2+1/2) for standard 2-seed-vs-2-seed legs",
+    "primary_metric": "tail_val_perplexity",
+    "primary_sd": 0.01177370609393947,
+    "primary_se_mean5": 0.0052653614346304355,
+    "primary_se_diff_2v2": 0.01177370609393947,
+    "control_band_rec": 0.02354741218787894,
+    "note": "gate locks at collection verdict, before 321 push; PASS band reviewed vs SE there"
+  },
+  "speed": {
+    "timing_guard_s_per_step": 0.07743215560913086,
+    "headline_s_per_step_per_seed": [
+      0.0797,
+      0.0797,
+      0.0772,
+      0.0772,
+      0.0773
+    ]
+  },
+  "verdict_spec": {
+    "candidate_arm": "plain",
+    "plain_arm": "plain",
+    "metric_field": "tail_val_ppl",
+    "note": "measurement leg, no pass/kill band; gate recommendation in gate_recommendation"
+  },
+  "spec": "Q-noise-floor: plain exact recipe wd0.01 cosine lr2.5e-3 fixed, 3000 steps seeds 0-4 (0-1 reused from Q-kernel-rebaseline iff config_hash c529a7c4 matches, 2-4 run here), fp16 stack, tail+raw val64+val10; publish mean/SD/SE, control band = max(0.02, 2*SE_diff) locked before 321 push.",
+  "verdict": "NOISE-FLOOR-MEASURED",
+  "total_seconds": 1268.3
+}

@@ -1,0 +1,19 @@
+{
+  "model": "sleep_replay0",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 85266,
+  "final_train_loss": 2.203073959350586,
+  "eval_loss": 2.1991727113723756,
+  "heldout_accuracy": 0.1984375,
+  "seconds": 25.7,
+  "device": "cuda",
+  "cuda": true,
+  "sleep_gain": 0.0,
+  "slow_norm": 0.40403610467910767
+}

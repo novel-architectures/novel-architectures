@@ -1,0 +1,17 @@
+{
+  "model": "ttt_delta_hybrid",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 648981,
+  "final_train_loss": NaN,
+  "eval_loss": NaN,
+  "heldout_accuracy": 0.0671875,
+  "seconds": 209.0,
+  "device": "cuda",
+  "cuda": true
+}

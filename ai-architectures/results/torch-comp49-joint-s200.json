@@ -1,0 +1,62 @@
+{
+  "model": "comp49",
+  "variant": "matched",
+  "task": "joint:parity,rcopy,mqar",
+  "steps": 200,
+  "gradient_surgery": false,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "k_bits": 6,
+  "max_depth": 32,
+  "key_dim": 16,
+  "push_dim": 16,
+  "train_len": 16,
+  "params": 120137,
+  "seconds": 49.7,
+  "mean_cosine_embedding": 0.0010980818089592504,
+  "mean_grad_norm_ratio_embedding": 0.00021106786094378548,
+  "mean_cosine_shared": 0.0010980818089592504,
+  "final_train_loss_parity": 0.5910043096542359,
+  "final_train_loss_retrieval": 3.3824085807800293,
+  "final_train_loss": 1.9867064452171326,
+  "parity_by_len": {
+    "16": 1.0,
+    "32": 1.0,
+    "64": 1.0
+  },
+  "heldout_accuracy_rcopy": 0.13515625,
+  "eval_loss_rcopy": 2.6483812808990477,
+  "heldout_accuracy_mqar": 0.0388671875,
+  "eval_loss_mqar": 4.118161296844482,
+  "heldout_accuracy": {
+    "parity": 1.0,
+    "rcopy": 0.13515625,
+    "mqar": 0.0388671875
+  },
+  "mqar_pair_sweep": {
+    "4": 0.05859375,
+    "8": 0.0388671875,
+    "16": 0.02783203125,
+    "32": 0.022265625,
+    "64": 0.0183837890625
+  },
+  "ablate_stack_rcopy": 0.07021484375,
+  "ablate_stack_mqar": 0.0291015625,
+  "ablate_register_parity_len32": 0.4859375,
+  "flip_rates_len32": [
+    0.473,
+    0.23,
+    0.109,
+    0.047,
+    0.016,
+    0.0
+  ],
+  "carry_survival_len32": 0.0,
+  "gate_on_ones": 1.0,
+  "gate_on_zeros": 1.0,
+  "key_spread": 0.27099311708235274,
+  "pop_rate": 0.004203607146319915,
+  "mean_stack_depth": 31.59480400085449,
+  "read_entropy": 1.997153840120467
+}

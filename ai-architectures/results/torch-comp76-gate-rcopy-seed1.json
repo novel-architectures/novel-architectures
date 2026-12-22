@@ -1,0 +1,281 @@
+{
+  "model": "comp76",
+  "candidate": 76,
+  "stage": "gate",
+  "stage_task": "rcopy",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 1,
+  "d": 64,
+  "k_bits": 6,
+  "params": 176744,
+  "seconds": 690.8,
+  "final_train_loss_rcopy": 0.01929555925540626,
+  "frozen_grad_max_abs": 0.0,
+  "action_entropy_trajectory": {
+    "0": 1.0473,
+    "200": 0.7257,
+    "400": 0.8066,
+    "600": 0.843,
+    "800": 0.9241,
+    "1000": 0.9385,
+    "1200": 0.7433,
+    "1400": 0.6782,
+    "1600": 0.5806,
+    "1800": 0.4811,
+    "2000": 0.4307
+  },
+  "entropy_at_step_600": 0.843,
+  "teacher_forcing": {
+    "p_tf": "linear 1.0 -> 0 over steps 0-600",
+    "w_act": "cosine 1.0 -> 0 over steps 0-1200",
+    "entropy_floor": "0.5 * max(0, 0.5 - H) while tau > 0.5"
+  },
+  "ema": {
+    "decay": 0.999,
+    "start_step": 600
+  },
+  "ema_vs_raw_trajectory": {
+    "600": {
+      "raw": {
+        "rcopy": 0.3807,
+        "pop_rate": 0.0012,
+        "mean_depth": 29.2382,
+        "action_entropy": 0.0149,
+        "gold_input_push": 0.9447,
+        "gold_mid_noop": 0.9964,
+        "gold_output_pop": 0.0049,
+        "probe_act_loss": 0.2274
+      },
+      "ema": {
+        "rcopy": 0.3807,
+        "pop_rate": 0.0012,
+        "mean_depth": 29.2382,
+        "action_entropy": 0.0149,
+        "gold_input_push": 0.9447,
+        "gold_mid_noop": 0.9964,
+        "gold_output_pop": 0.0049,
+        "probe_act_loss": 0.2274
+      }
+    },
+    "800": {
+      "raw": {
+        "rcopy": 0.5998,
+        "pop_rate": 0.0008,
+        "mean_depth": 29.0197,
+        "action_entropy": 0.0149,
+        "gold_input_push": 0.9377,
+        "gold_mid_noop": 0.9988,
+        "gold_output_pop": 0.0009,
+        "probe_act_loss": 0.2716
+      },
+      "ema": {
+        "rcopy": 0.4188,
+        "pop_rate": 0.001,
+        "mean_depth": 29.2033,
+        "action_entropy": 0.0138,
+        "gold_input_push": 0.9436,
+        "gold_mid_noop": 0.997,
+        "gold_output_pop": 0.0044,
+        "probe_act_loss": 0.1971
+      }
+    },
+    "1000": {
+      "raw": {
+        "rcopy": 0.5809,
+        "pop_rate": 0.0046,
+        "mean_depth": 28.3608,
+        "action_entropy": 0.0446,
+        "gold_input_push": 0.9285,
+        "gold_mid_noop": 0.9975,
+        "gold_output_pop": 0.0092,
+        "probe_act_loss": 0.2872
+      },
+      "ema": {
+        "rcopy": 0.3988,
+        "pop_rate": 0.0009,
+        "mean_depth": 29.1804,
+        "action_entropy": 0.0134,
+        "gold_input_push": 0.9425,
+        "gold_mid_noop": 0.9975,
+        "gold_output_pop": 0.0035,
+        "probe_act_loss": 0.1714
+      }
+    },
+    "1200": {
+      "raw": {
+        "rcopy": 0.9428,
+        "pop_rate": 0.0108,
+        "mean_depth": 27.5867,
+        "action_entropy": 0.046,
+        "gold_input_push": 0.9157,
+        "gold_mid_noop": 0.9996,
+        "gold_output_pop": 0.0202,
+        "probe_act_loss": 0.2217
+      },
+      "ema": {
+        "rcopy": 0.3555,
+        "pop_rate": 0.0005,
+        "mean_depth": 29.1756,
+        "action_entropy": 0.0132,
+        "gold_input_push": 0.9413,
+        "gold_mid_noop": 0.9979,
+        "gold_output_pop": 0.0018,
+        "probe_act_loss": 0.1661
+      }
+    },
+    "1400": {
+      "raw": {
+        "rcopy": 0.9938,
+        "pop_rate": 0.0405,
+        "mean_depth": 23.9147,
+        "action_entropy": 0.1419,
+        "gold_input_push": 0.8526,
+        "gold_mid_noop": 0.9962,
+        "gold_output_pop": 0.0713,
+        "probe_act_loss": 0.2095
+      },
+      "ema": {
+        "rcopy": 0.3689,
+        "pop_rate": 0.0004,
+        "mean_depth": 29.1162,
+        "action_entropy": 0.0127,
+        "gold_input_push": 0.9396,
+        "gold_mid_noop": 0.9984,
+        "gold_output_pop": 0.0012,
+        "probe_act_loss": 0.2889
+      }
+    },
+    "1600": {
+      "raw": {
+        "rcopy": 0.7605,
+        "pop_rate": 0.0955,
+        "mean_depth": 17.7706,
+        "action_entropy": 0.2588,
+        "gold_input_push": 0.7735,
+        "gold_mid_noop": 0.9769,
+        "gold_output_pop": 0.2038,
+        "probe_act_loss": 0.2083
+      },
+      "ema": {
+        "rcopy": 0.5018,
+        "pop_rate": 0.0009,
+        "mean_depth": 29.0293,
+        "action_entropy": 0.0162,
+        "gold_input_push": 0.9386,
+        "gold_mid_noop": 0.9985,
+        "gold_output_pop": 0.0021,
+        "probe_act_loss": 0.589
+      }
+    },
+    "1800": {
+      "raw": {
+        "rcopy": 0.9938,
+        "pop_rate": 0.1687,
+        "mean_depth": 9.3828,
+        "action_entropy": 0.3801,
+        "gold_input_push": 0.6921,
+        "gold_mid_noop": 0.9419,
+        "gold_output_pop": 0.412,
+        "probe_act_loss": 0.2547
+      },
+      "ema": {
+        "rcopy": 0.6541,
+        "pop_rate": 0.0022,
+        "mean_depth": 28.8702,
+        "action_entropy": 0.0243,
+        "gold_input_push": 0.937,
+        "gold_mid_noop": 0.9981,
+        "gold_output_pop": 0.0048,
+        "probe_act_loss": 0.9852
+      }
+    },
+    "2000": {
+      "raw": {
+        "rcopy": 0.9949,
+        "pop_rate": 0.219,
+        "mean_depth": 3.8645,
+        "action_entropy": 0.4343,
+        "gold_input_push": 0.6831,
+        "gold_mid_noop": 0.9119,
+        "gold_output_pop": 0.6263,
+        "probe_act_loss": 0.2823
+      },
+      "ema": {
+        "rcopy": 0.716,
+        "pop_rate": 0.0052,
+        "mean_depth": 28.5729,
+        "action_entropy": 0.039,
+        "gold_input_push": 0.9343,
+        "gold_mid_noop": 0.997,
+        "gold_output_pop": 0.0113,
+        "probe_act_loss": 1.098
+      }
+    }
+  },
+  "final_train_loss_total": 0.01929555925540626,
+  "final_train_loss_act": 0.2654388710856438,
+  "final_train_loss_ent_floor": 0.0,
+  "floor_active_frac": 0.7777777777777778,
+  "floor_eligible_steps": 1071,
+  "mean_tf_rate": 0.15027001953125,
+  "ema_dist_to_raw_final": 1.2963,
+  "ema_dist_to_theta_600": 2.1058,
+  "raw_final_dist_to_theta_600": 3.3486,
+  "heldout_accuracy_rcopy": 0.7181640625,
+  "eval_loss_rcopy": 3.020898962020874,
+  "layer0_push_rate": 0.4516,
+  "layer0_pop_rate": 0.0052,
+  "layer0_noop_rate": 0.5432,
+  "layer0_mean_depth": 28.5729,
+  "layer0_action_entropy": 0.039,
+  "layer1_push_rate": 0.2631,
+  "layer1_pop_rate": 0.2416,
+  "layer1_noop_rate": 0.4953,
+  "layer1_mean_depth": 1.3748,
+  "layer1_action_entropy": 0.004,
+  "phase_input_push_rate": 0.9343,
+  "phase_input_pop_rate": 0.0097,
+  "phase_filler_cue_push_rate": 0.0027,
+  "phase_filler_cue_pop_rate": 0.0004,
+  "phase_output_push_rate": 0.8666,
+  "phase_output_pop_rate": 0.0106,
+  "mean_stack_depth": 28.5729,
+  "stack_action_entropy": 0.039,
+  "stack_push_rate": 0.4516,
+  "stack_pop_rate": 0.0052,
+  "gold_input_push_rate": 0.9343,
+  "gold_mid_noop_rate": 0.997,
+  "gold_output_pop_rate": 0.0113,
+  "probe_act_loss_at_2000": 1.098,
+  "heldout_accuracy_rcopy_raw": 0.994140625,
+  "eval_loss_rcopy_raw": 0.021069280244410037,
+  "layer0_push_rate_raw": 0.2744,
+  "layer0_pop_rate_raw": 0.219,
+  "layer0_noop_rate_raw": 0.5066,
+  "layer0_mean_depth_raw": 3.8645,
+  "layer0_action_entropy_raw": 0.4343,
+  "layer1_push_rate_raw": 0.265,
+  "layer1_pop_rate_raw": 0.2424,
+  "layer1_noop_rate_raw": 0.4926,
+  "layer1_mean_depth_raw": 1.4466,
+  "layer1_action_entropy_raw": 0.0435,
+  "phase_input_push_rate_raw": 0.6831,
+  "phase_input_pop_rate_raw": 0.2393,
+  "phase_filler_cue_push_rate_raw": 0.0659,
+  "phase_filler_cue_pop_rate_raw": 0.0248,
+  "phase_output_push_rate_raw": 0.2826,
+  "phase_output_pop_rate_raw": 0.5872,
+  "mean_stack_depth_raw": 3.8645,
+  "stack_action_entropy_raw": 0.4343,
+  "stack_push_rate_raw": 0.2744,
+  "stack_pop_rate_raw": 0.219,
+  "gold_input_push_rate_raw": 0.6831,
+  "gold_mid_noop_rate_raw": 0.9119,
+  "gold_output_pop_rate_raw": 0.6263,
+  "probe_act_loss_at_2000_raw": 0.2823,
+  "gate_bar": "FAIL",
+  "ema_split_closer_to_gold": false,
+  "trap_diagnostic_pass": false,
+  "drift_diagnostic_pass": false
+}

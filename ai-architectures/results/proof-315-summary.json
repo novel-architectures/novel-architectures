@@ -1,0 +1,664 @@
+{
+  "candidate": "315",
+  "steps": 3000,
+  "chosen_lr_per_arm": {
+    "plain": 0.0025,
+    "trans1": 0.00125,
+    "lag8": 0.0025,
+    "halftrans": 0.0025
+  },
+  "probes": {
+    "plain": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.254388061562615,
+        "clip": 0.15666666666666668,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.23717114792926,
+        "clip": 0.1,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.309392745748914,
+        "clip": 0.07166666666666667,
+        "skipped": 0
+      }
+    ],
+    "trans1": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.287952843147296,
+        "clip": 0.11833333333333333,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.297012760691078,
+        "clip": 0.08333333333333333,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.445649293056265,
+        "clip": 0.06833333333333333,
+        "skipped": 0
+      }
+    ],
+    "lag8": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 5.064311902521164,
+        "clip": 0.145,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.974474630792796,
+        "clip": 0.095,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 5.0522183571685595,
+        "clip": 0.08,
+        "skipped": 0
+      }
+    ],
+    "halftrans": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.176651920738289,
+        "clip": 0.13833333333333334,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.133374704234241,
+        "clip": 0.09666666666666666,
+        "skipped": 0
+      },
+      {
+        "lr": 0.005,
+        "val_ppl": 4.2049924167083885,
+        "clip": 0.06666666666666667,
+        "skipped": 0
+      }
+    ]
+  },
+  "headline_attempts": {
+    "plain": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ],
+    "trans1": [
+      {
+        "lr": 0.00125,
+        "ok": true
+      }
+    ],
+    "lag8": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ],
+    "halftrans": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ]
+  },
+  "meta": {
+    "device": "Tesla T4",
+    "torch": "2.12.1+cu130",
+    "fla_version": "0.6.1",
+    "triton": "3.7.1",
+    "fla_tril_precision_env": "ieee(default)"
+  },
+  "verify": {
+    "mechanism": "transition-write delta: plain d255 6blk FLA vs trans1 k[t-1] pairing vs lag8 stale control vs halftrans diagnostic, params/init identical",
+    "n_blocks": {
+      "plain": 6,
+      "trans1": 6,
+      "lag8": 6,
+      "halftrans": 6
+    },
+    "mlp_h": {
+      "plain": 0,
+      "trans1": 0,
+      "lag8": 0,
+      "halftrans": 0
+    },
+    "k_lag": {
+      "plain": 0,
+      "trans1": 1,
+      "lag8": 8,
+      "halftrans": 1
+    },
+    "state_floats_per_head": {
+      "plain": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "trans1": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "lag8": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "halftrans": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      }
+    },
+    "equiv_fla_bf16_vs_old_fp32": {
+      "256_sigmoid": {
+        "out_max_abs": 0.006457865238189697,
+        "out_rel": 0.0050078099593520164,
+        "grad_rel": [
+          0.0047383070923388,
+          0.004779215436428785,
+          0.004413186572492123,
+          0.0044536348432302475,
+          0.005183343775570393
+        ]
+      },
+      "130_sigmoid": {
+        "out_max_abs": 0.004735708236694336,
+        "out_rel": 0.0049449303187429905,
+        "grad_rel": [
+          0.004707281943410635,
+          0.0047151376493275166,
+          0.004528419114649296,
+          0.004443304613232613,
+          0.0051259263418614864
+        ]
+      }
+    },
+    "init_identical_all_arms": true,
+    "equiv_shifted": {
+      "shift_err": 0.0,
+      "chunkwise_vs_recurrent_T64": 1.1920928955078125e-07
+    },
+    "leak_plain": 0.0,
+    "rf_plain": [
+      0.801457405090332,
+      0.040028251707553864,
+      0.010673850774765015
+    ],
+    "eval_smoke_plain": 1186.0201894096751,
+    "leak_trans1": 0.0,
+    "rf_trans1": [
+      0.9920876622200012,
+      0.04705342650413513,
+      0.013752639293670654
+    ],
+    "eval_smoke_trans1": 1176.8801802506343,
+    "leak_lag8": 0.0,
+    "rf_lag8": [
+      0.8323910236358643,
+      0.11503821611404419,
+      0.01536184549331665
+    ],
+    "eval_smoke_lag8": 1177.9954366974205,
+    "leak_halftrans": 0.0,
+    "rf_halftrans": [
+      0.8301844596862793,
+      0.04970291256904602,
+      0.011519163846969604
+    ],
+    "eval_smoke_halftrans": 1183.8029783154627,
+    "leaky_worst": 1.416477918624878
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "plain": 0.10835514863332113,
+      "trans1": 0.10968631505966187,
+      "lag8": 0.10965279738108318,
+      "halftrans": 0.11041059891382853
+    },
+    "projected_total_s": 4317.217907905579,
+    "projected_cost_usd": 0.6307935054328706
+  },
+  "means": {
+    "plain": {
+      "val_ppl": 3.5082854500992697,
+      "test_ppl": 3.6371310490849407,
+      "per_seed_val": [
+        3.5083959857023346,
+        3.5081749144962053
+      ],
+      "per_seed_test": [
+        3.6457060494620817,
+        3.6285560487077992
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16",
+      "val_ppl_at1500_midrun": [
+        3.7699997870442896,
+        3.7665756915939044
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.02,
+        0.021666666666666667
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1111,
+        0.1111
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.600728873660167,
+      "alpha_mean": 0.6719992918272814,
+      "delta_out_rms": 0.6371608381470044,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "cos_gap_per_block": [
+        [
+          0.014894768595695496,
+          0.0004028074035886675,
+          -0.0033987147733569147,
+          -0.006427430838812143,
+          0.006171718239784241,
+          0.004784793592989445
+        ],
+        [
+          0.005936489935265854,
+          0.004190366185503081,
+          0.02961966977454722,
+          -0.011129688890650868,
+          -0.006450156401842833,
+          0.011125969141721726
+        ]
+      ],
+      "cos_gap_mean": 0.004143382663702747
+    },
+    "trans1": {
+      "val_ppl": 3.571908903253966,
+      "test_ppl": 3.6864321048272073,
+      "per_seed_val": [
+        3.5725480574261486,
+        3.5712697490817833
+      ],
+      "per_seed_test": [
+        3.678804966766567,
+        3.694059242887848
+      ],
+      "lr": 0.00125,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+klag1",
+      "val_ppl_at1500_midrun": [
+        3.8253951728755977,
+        3.8211351030824514
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.023666666666666666,
+        0.022
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1125,
+        0.1125
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.5733476775387922,
+      "alpha_mean": 0.6097297462324301,
+      "delta_out_rms": 0.3717934144039949,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "cos_gap_per_block": [
+        [
+          -0.02090245266444981,
+          0.017065097762679216,
+          0.005843694694340229,
+          -0.0074559922330081465,
+          -1.538023352622986e-05,
+          -0.007845727447420358
+        ],
+        [
+          0.005780897289514542,
+          -0.0023873000405728816,
+          0.011149031296372413,
+          0.0012852109968662262,
+          0.003540590777993202,
+          0.03333477769047022
+        ]
+      ],
+      "cos_gap_mean": 0.003282703990771552
+    },
+    "lag8": {
+      "val_ppl": 3.9568277031946875,
+      "test_ppl": 4.1021274065913955,
+      "per_seed_val": [
+        3.959826263472556,
+        3.953829142916819
+      ],
+      "per_seed_test": [
+        4.1103163610870155,
+        4.093938452095776
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+klag8",
+      "val_ppl_at1500_midrun": [
+        4.284274910929233,
+        4.28144515051407
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.019,
+        0.022
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1124,
+        0.1124
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.2708746234575907,
+      "alpha_mean": 0.5674141146242618,
+      "delta_out_rms": 0.6678748053809007,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "cos_gap_per_block": [
+        [
+          0.002100486308336258,
+          0.005708270147442818,
+          -0.0002708300948143005,
+          0.008247429877519608,
+          0.0027247294783592224,
+          0.013382843136787415
+        ],
+        [
+          -0.011907893419265746,
+          -0.01989067196846008,
+          0.00459790751338005,
+          -7.960479706525803e-05,
+          -0.012568667531013489,
+          0.0005803108215332031
+        ]
+      ],
+      "cos_gap_mean": -0.000614640877271692
+    },
+    "halftrans": {
+      "val_ppl": 3.4676969212846105,
+      "test_ppl": 3.580091493886331,
+      "per_seed_val": [
+        3.4741147266451415,
+        3.4612791159240794
+      ],
+      "per_seed_test": [
+        3.5872937408535632,
+        3.5728892469190985
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        3000,
+        3000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+klag1+halftrans",
+      "val_ppl_at1500_midrun": [
+        3.7121348643808796,
+        3.6958000681492518
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6
+      },
+      "clip_fraction": [
+        0.019333333333333334,
+        0.019
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1129,
+        0.1129
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.6366600433985392,
+      "alpha_mean": 0.6798211639126142,
+      "delta_out_rms": 0.7350718026359877,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "cos_gap_per_block": [
+        [
+          -0.010443423746619374,
+          0.011722208186984062,
+          -0.002517211448866874,
+          -0.0038665298372507094,
+          0.010042280703783036,
+          0.02045275866985321
+        ],
+        [
+          0.020597232290310786,
+          -0.010693011071998626,
+          -0.005760006885975599,
+          0.02041336188558489,
+          0.006425829231739044,
+          0.010710611566901207
+        ]
+      ],
+      "cos_gap_mean": 0.005590341628703754
+    }
+  },
+  "early_kill": {
+    "gate": "none (no early-kill@1500 as kill)",
+    "early_killed": false
+  },
+  "gap_plain_minus_trans1": -0.0636234531546962,
+  "gap_lag8_minus_trans1": 0.38491879994072153,
+  "gap_plain_minus_halftrans": 0.04058852881465924,
+  "pass_band_trans1_val_max": 3.4583,
+  "band_over_lag8": 0.02,
+  "engagement_cos_gap_per_block": [
+    -0.007560777687467634,
+    0.007338898861053167,
+    0.008496362995356322,
+    -0.0030853906180709602,
+    0.0017626052722334862,
+    0.01274452512152493
+  ],
+  "engagement_blocks_over_0p05": 0,
+  "engagement_band": 0.05,
+  "plain263_reference_3000": 3.5083,
+  "historical_refs": {
+    "plain_fla_val": 3.5083,
+    "plain_old_scan_val": 3.5152,
+    "ternwide_314_val": 3.3976,
+    "fpwide_314_val": 3.3142,
+    "hier4_313_val": 3.7297
+  },
+  "spec": "transition-write delta lag-1 key pairing plain shape params identical vs plain 3.5083 vs lag8 stale control vs halftrans diagnostic. PASS trans1<=3.4583 and >0.02 over lag8, engagement cos gap >+0.05 in >=4/6 blocks else PASS-UNLOCATED. Novelty: DeltaNet/successor-rep published, write-pairing test ours.",
+  "verdict": "KILLED",
+  "total_seconds": 3527.1
+}

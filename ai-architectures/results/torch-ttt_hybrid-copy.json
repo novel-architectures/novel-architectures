@@ -1,0 +1,14 @@
+{
+  "model": "ttt_hybrid",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 93713,
+  "final_train_loss": 2.2011161041259766,
+  "eval_loss": 2.196723484992981,
+  "heldout_accuracy": 0.19931640625,
+  "seconds": 268.9
+}

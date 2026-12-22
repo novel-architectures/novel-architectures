@@ -1,0 +1,16 @@
+{
+  "model": "transformer",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 108352,
+  "final_train_loss": 2.0810700368881228,
+  "eval_loss": 2.0949867248535154,
+  "heldout_accuracy": 0.4673828125,
+  "seconds": 142.9,
+  "notes": "AR twin of the diffusion denoiser: same 2-layer d=64 transformer, causal, standard next-token objective, same steps (2000) and seed (0) as the diffusion mqar run. Reproduces the recorded 46.7% exactly. Diffusion mqar is 14.3% at the same steps/seed, so the refinement loop added cost for nothing on retrieval.",
+  "twin_of": "torch-diffusion-mqar.json"
+}

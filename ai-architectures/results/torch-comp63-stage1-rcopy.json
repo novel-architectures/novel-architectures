@@ -1,0 +1,23 @@
+{
+  "model": "comp63",
+  "candidate": 63,
+  "stage": 1,
+  "stage_task": "rcopy",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "k_bits": 6,
+  "params": 179864,
+  "seconds": 593.8,
+  "final_train_loss_rcopy": 2.6938656997680663,
+  "frozen_grad_max_abs": 0.0,
+  "heldout_accuracy_rcopy": 0.11484375,
+  "eval_loss_rcopy": 2.6931206703186037,
+  "mean_stack_depth": 2.3367467284202577,
+  "stack_action_entropy": 0.011684894417889238,
+  "stack_push_rate": 0.04854333563998807,
+  "stack_pop_rate": 0.012906866879620973,
+  "stage1_bar": "FAIL",
+  "checkpoint": "checkpoints/comp63-stage1.pt (local only)"
+}

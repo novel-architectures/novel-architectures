@@ -1,0 +1,69 @@
+{
+  "model": "ecc",
+  "task": "parity",
+  "mode": "smoke",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "train_len": 4,
+  "params": 77206,
+  "head_delay_variants": {
+    "delay1": {
+      "final_train_loss": 0.3214433413743973,
+      "eval_acc_len4": 1.0,
+      "counter_traj_c1": [
+        -0.05,
+        -0.22,
+        -0.29,
+        -0.34,
+        -0.24,
+        -0.44,
+        -0.22,
+        0.14,
+        -0.35
+      ],
+      "counter_traj_inputs": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "late_action_entropy": 0.4275889113545418,
+      "seconds": 6.9
+    },
+    "delay0": {
+      "final_train_loss": 0.16697095900774003,
+      "eval_acc_len4": 1.0,
+      "counter_traj_c1": [
+        -0.16,
+        -0.01,
+        0.0,
+        -0.17,
+        0.06,
+        0.26,
+        0.58,
+        0.03,
+        -0.04
+      ],
+      "counter_traj_inputs": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "late_action_entropy": 0.598255342245102,
+      "seconds": 6.2
+    }
+  },
+  "falsifier_smoke": "PASS",
+  "falsifier_delay_trap": "NOT-SHOWN"
+}

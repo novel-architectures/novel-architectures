@@ -1,0 +1,137 @@
+{
+ "candidate": "343",
+ "stage": 1,
+ "steps": 2000,
+ "verdict": "KILLED-STAGE1",
+ "primary_metric": "tail_val_ppl",
+ "stack": "toy_fp32_no_compile",
+ "means": {
+  "backprop128": {
+   "tail_val_ppl": 3.90276740211809,
+   "post_train_leak": [
+    0.0
+   ]
+  },
+  "thermo128": {
+   "tail_val_ppl": 20.164321162536694,
+   "post_train_leak": [
+    0.0
+   ]
+  }
+ },
+ "stage1_gap0": -16.261553760418604,
+ "gap_backprop128_minus_thermo128": -16.261553760418604,
+ "promote_gap_min": -0.15,
+ "kill_gap_lt": -0.4,
+ "promoted": false,
+ "chosen_lr": {
+  "backprop128": 0.0025,
+  "thermo128": 0.0025
+ },
+ "probe_ranked": {
+  "backprop128": [
+   [
+    4.926036668683919,
+    0.0025
+   ],
+   [
+    5.108395118820624,
+    0.00125
+   ]
+  ],
+  "thermo128": [
+   [
+    15.555185860045695,
+    0.0025
+   ],
+   [
+    19.283273599400786,
+    0.005
+   ],
+   [
+    20.31466607059707,
+    0.00125
+   ]
+  ]
+ },
+ "verdict_spec": {
+  "candidate_arm": "thermo128",
+  "candidate_arms": [
+   "thermo128"
+  ],
+  "control_arms": [
+   {
+    "arm": "backprop128",
+    "band": 0.15
+   }
+  ],
+  "metric_field": "tail_val_ppl",
+  "stage": 1,
+  "promote_gap0_gte": -0.15,
+  "kill_gap_lt": -0.4,
+  "note": "343 THERMODYNAMIC TRAINING toy d128 4blk delta trunk EP no-backprop settling vs identical backprop, matched steps/tokens/params; PROMOTE within 0.15 ppl, KILL worse 0.40 or unstable, no beta/eta rescue"
+ },
+ "verify": {
+  "params": 808224,
+  "ep_vs_backprop_grad_cosine": 0.3337621648773312,
+  "ep_diag": {
+   "free_residual_max": 0.0,
+   "settle_ce_first": 7.04041051864624,
+   "settle_ce_last": 6.964654922485352,
+   "pseudo_grad_norm": 1.170077919960022
+  },
+  "batch0hash": "decc80ab39157700",
+  "beta": 0.25,
+  "settle_eta": 0.3,
+  "settle_k": 10
+ },
+ "arms_detail": {
+  "backprop128": {
+   "arm": "backprop128",
+   "lr": 0.0025,
+   "params": 808224,
+   "tail_val_ppl": 3.90276740211809,
+   "tail_snaps": {
+    "1600": 4.000327347537839,
+    "1700": 3.982297696994988,
+    "1800": 3.957551200056275,
+    "1900": 3.8367999029253523,
+    "2000": 3.7368608630759974
+   },
+   "val_ppl": 3.7368608630759974,
+   "test_ppl": 3.854716889410142,
+   "post_train_leak": 0.0,
+   "unstable": false,
+   "seconds": 415.5229423046112,
+   "ep_diag": {},
+   "batch0hash": "decc80ab39157700"
+  },
+  "thermo128": {
+   "arm": "thermo128",
+   "lr": 0.0025,
+   "params": 808224,
+   "tail_val_ppl": 20.164321162536694,
+   "tail_snaps": {
+    "1600": 20.347138193531126,
+    "1700": 20.34705057007983,
+    "1800": 19.96577282500852,
+    "1900": 20.126086713105735,
+    "2000": 20.035557510958263
+   },
+   "val_ppl": 20.035557510958263,
+   "test_ppl": 20.034265265660917,
+   "post_train_leak": 0.0,
+   "unstable": false,
+   "seconds": 4090.2283039093018,
+   "ep_diag": {
+    "free_residual_max": 0.0,
+    "settle_ce_first": 2.9789059162139893,
+    "settle_ce_last": 2.9789059162139893,
+    "pseudo_grad_norm": 0.3011023700237274
+   },
+   "batch0hash": "decc80ab39157700"
+  }
+ },
+ "total_seconds": 6521.810626983643,
+ "spec": "candidates/343-thermodynamic-training-toy-lm.md"
+}

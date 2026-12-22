@@ -1,0 +1,18 @@
+{
+  "model": "trm_attn",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 413248,
+  "final_train_loss": 0.3735308873653412,
+  "eval_loss": 0.3692278265953064,
+  "heldout_accuracy": 0.88984375,
+  "seconds": 22.3,
+  "device": "cuda",
+  "cuda": true,
+  "z_delta": 1.4619412422180176
+}

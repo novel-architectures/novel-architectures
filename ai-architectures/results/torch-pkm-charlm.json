@@ -1,0 +1,17 @@
+{
+  "model": "pkm",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 212609,
+  "final_train_loss": 2.2279303789138796,
+  "eval_loss": 2.3217520236968996,
+  "heldout_accuracy": 0.316455078125,
+  "seconds": 620.1,
+  "val_perplexity": 10.19351795527324,
+  "slot_usage": 0.3037109375,
+  "top1_share": 0.27681636810302734
+}

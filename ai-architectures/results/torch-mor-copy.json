@@ -1,0 +1,22 @@
+{
+  "model": "mor",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "params": 52241,
+  "final_train_loss": 2.2628132486343384,
+  "eval_loss": 2.255969834327698,
+  "heldout_accuracy": 0.1888671875,
+  "seconds": 438.8,
+  "z_delta": 0.184381365776062,
+  "mean_depth": 1.205810546875,
+  "depth_hist": [
+    0.896728515625,
+    0.000732421875,
+    0.1025390625
+  ]
+}

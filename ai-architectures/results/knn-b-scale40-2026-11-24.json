@@ -1,0 +1,127 @@
+{
+  "model": "comp101-d128-wt103 (candidate 93, step1000 ckpt)",
+  "checkpoint_step": 1000,
+  "base_val_ppl_neural_only": 4.4204273219447225,
+  "datastore": "wikitext103 train only",
+  "datastore_positions": 40000000,
+  "k": 1024,
+  "nlist": 1024,
+  "nprobe": 64,
+  "method": "grouped per-list exact search over probed lists (superset-free: each query restricted to its own top-64 lists; same nlist/nprobe/k as the 2M run; FAISS IndexIVFFlat not used \u2014 it would hold 20GB in RAM on a 7GB box)",
+  "val_coverage_true_in_topk": 0.997412109375,
+  "test_coverage_true_in_topk": 0.99715576171875,
+  "val_mean_nn_cos": 0.9967683553695679,
+  "test_mean_nn_cos": 0.9966641664505005,
+  "validation_exact_top1_match_200": 1.0,
+  "temps": {
+    "0.005": {
+      "lambda_sweep_val": [
+        {
+          "lambda": 0.0,
+          "val_ppl": 4.4204273219447225,
+          "val_bpc": 2.14418584143827
+        },
+        {
+          "lambda": 0.5,
+          "val_ppl": 3.589562292361188,
+          "val_bpc": 1.8438079339816844
+        },
+        {
+          "lambda": 0.6,
+          "val_ppl": 3.520766836110154,
+          "val_bpc": 1.8158896874322483
+        },
+        {
+          "lambda": 0.7,
+          "val_ppl": 3.464684999282409,
+          "val_bpc": 1.7927241920071466
+        },
+        {
+          "lambda": 0.8,
+          "val_ppl": 3.42110006895626,
+          "val_bpc": 1.7744603043032663
+        },
+        {
+          "lambda": 0.9,
+          "val_ppl": 3.3934088366096757,
+          "val_bpc": 1.762735255871715
+        }
+      ]
+    },
+    "0.01": {
+      "lambda_sweep_val": [
+        {
+          "lambda": 0.0,
+          "val_ppl": 4.4204273219447225,
+          "val_bpc": 2.14418584143827
+        },
+        {
+          "lambda": 0.5,
+          "val_ppl": 3.6524811788239786,
+          "val_bpc": 1.8688768388638812
+        },
+        {
+          "lambda": 0.6,
+          "val_ppl": 3.584728479964489,
+          "val_bpc": 1.8418638482316396
+        },
+        {
+          "lambda": 0.7,
+          "val_ppl": 3.528144476815674,
+          "val_bpc": 1.818909640180505
+        },
+        {
+          "lambda": 0.8,
+          "val_ppl": 3.482082045813037,
+          "val_bpc": 1.7999501965826625
+        },
+        {
+          "lambda": 0.9,
+          "val_ppl": 3.4482469061499965,
+          "val_bpc": 1.7858630799736845
+        }
+      ]
+    },
+    "0.02": {
+      "lambda_sweep_val": [
+        {
+          "lambda": 0.0,
+          "val_ppl": 4.4204273219447225,
+          "val_bpc": 2.14418584143827
+        },
+        {
+          "lambda": 0.5,
+          "val_ppl": 3.7369677574290603,
+          "val_bpc": 1.9018681161944748
+        },
+        {
+          "lambda": 0.6,
+          "val_ppl": 3.6732054687485176,
+          "val_bpc": 1.8770395986161799
+        },
+        {
+          "lambda": 0.7,
+          "val_ppl": 3.6195646165499054,
+          "val_bpc": 1.8558161715294144
+        },
+        {
+          "lambda": 0.8,
+          "val_ppl": 3.5754041045442713,
+          "val_bpc": 1.8381063094922752
+        },
+        {
+          "lambda": 0.9,
+          "val_ppl": 3.5419729085115734,
+          "val_bpc": 1.8245531773903703
+        }
+      ]
+    }
+  },
+  "best_temp": 0.005,
+  "best_lambda": 0.9,
+  "best_val_ppl": 3.3934088366096757,
+  "best_val_bpc": 1.762735255871715,
+  "test_ppl_at_best": 3.4329041723342493,
+  "test_bpc_at_best": 1.7794295858044242,
+  "seconds": 6512.5
+}

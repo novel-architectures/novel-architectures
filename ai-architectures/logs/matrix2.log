@@ -1,0 +1,13 @@
+=== deltanet mqar lr5e-4 ===
+{"model": "deltanet", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "params": 91716, "final_train_loss": 3.465549602508545, "eval_loss": 3.441659665107727, "heldout_accuracy": 0.11953125, "seconds": 521.6}
+=== surprise_delta mqar lr5e-4 ===
+{"model": "surprise_delta", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "params": 95816, "final_train_loss": NaN, "eval_loss": NaN, "heldout_accuracy": 0.01796875, "seconds": 536.8}
+=== ttt_fastweight mqar ===
+{"model": "ttt_fastweight", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "params": 91458, "final_train_loss": 3.258247456550598, "eval_loss": 3.216942572593689, "heldout_accuracy": 0.1423828125, "seconds": 165.8}
+=== skm mqar ===
+{"model": "skm", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "params": 91586, "final_train_loss": 3.951428008079529, "eval_loss": 3.951088213920593, "heldout_accuracy": 0.073828125, "seconds": 857.4}
+=== transformer copy ===
+{"model": "transformer", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "params": 102160, "final_train_loss": 0.5461391586065293, "eval_loss": 0.5640257060527801, "heldout_accuracy": 0.803125, "seconds": 289.7}
+=== deltanet copy lr5e-4 ===
+{"model": "deltanet", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "params": 85524, "final_train_loss": 1.4853326964378357, "eval_loss": 1.4815673828125, "heldout_accuracy": 0.474609375, "seconds": 949.1}
+=== surprise_delta copy lr5e-4 ===

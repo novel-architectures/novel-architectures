@@ -1,0 +1,49 @@
+{
+  "candidate": 209,
+  "arm": "mixer",
+  "task": "charlm",
+  "steps": 800,
+  "steps_executed": 800,
+  "batch": 8,
+  "seed": 1,
+  "seq_len": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "mixer MIXER 6L d140 k2 tied head",
+  "params": 777152,
+  "val_eval_loss": 2.302852487564087,
+  "val_perplexity": 10.00267430323156,
+  "val_accuracy": 0.353125,
+  "test_eval_loss": 2.289916515350342,
+  "test_perplexity": 9.874113309872127,
+  "test_accuracy": 0.35078125,
+  "val_bucket_ce": [
+    2.3282883524894715,
+    2.231601619720459,
+    2.332430338859558,
+    2.31908974647522
+  ],
+  "m_row_norm_max_per_block": [
+    0.6666938066482544,
+    0.45108500123023987,
+    0.3933432102203369,
+    0.311410129070282,
+    0.5163480043411255,
+    0.7954760789871216
+  ],
+  "lag_mass_buckets_last_block": [
+    0.023196524009108543,
+    0.11192169040441513,
+    0.35923391580581665,
+    0.4900229275226593,
+    0.0
+  ],
+  "final_train_loss": 2.27892529964447,
+  "clip_fraction": 0.02375,
+  "grad_norm_mean": 0.6945985532179475,
+  "grad_norm_max": 3.429844856262207,
+  "train_seconds": 16.3,
+  "s_per_step": 0.0204,
+  "chars_seen": 409600
+}

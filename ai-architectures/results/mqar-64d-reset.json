@@ -1,0 +1,56 @@
+{
+  "model": "64d-reset",
+  "task": "mqar_distinct",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_pairs": 64,
+  "n_queries": 64,
+  "distinct": true,
+  "key_vocab": 64,
+  "val_vocab": 64,
+  "lattice": true,
+  "causal_ttt": true,
+  "params": 368745,
+  "resumed_from": 1250,
+  "final_train_loss": 0.004208349253749475,
+  "eval_loss": 0.005653302907012403,
+  "heldout_accuracy": 0.99921875,
+  "seconds": 3672.8,
+  "lattice_gate_means": [
+    0.542,
+    0.521,
+    0.5718,
+    0.0,
+    0.0
+  ],
+  "lattice_b10": [
+    [
+      0.542,
+      0.394,
+      0.2839
+    ],
+    [
+      0.521,
+      0.5796,
+      0.6114
+    ],
+    [
+      0.5718,
+      0.4879,
+      0.4881
+    ],
+    [
+      0.0,
+      null,
+      null
+    ],
+    [
+      0.0,
+      null,
+      null
+    ]
+  ],
+  "ttt_recon_loss": 0.7623
+}

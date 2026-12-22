@@ -1,0 +1,15 @@
+{
+  "model": "ttt_hybrid",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 100034,
+  "final_train_loss": 1.3343487215042114,
+  "eval_loss": 1.4250635623931884,
+  "heldout_accuracy": 0.5666015625,
+  "seconds": 534.7,
+  "val_perplexity": 4.15812213455045
+}

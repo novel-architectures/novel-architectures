@@ -1,0 +1,19 @@
+{
+  "model": "trm_ttt",
+  "task": "mqar",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "resumed_from": null,
+  "params": 99905,
+  "final_train_loss": 4.013613109588623,
+  "eval_loss": 3.9947064876556397,
+  "heldout_accuracy": 0.0771484375,
+  "seconds": 13.0,
+  "ponder_tau": 0.0,
+  "causal_ttt": true,
+  "mean_ponder_train": null,
+  "z_delta": 1.53326416015625
+}

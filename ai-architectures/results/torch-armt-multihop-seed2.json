@@ -1,0 +1,19 @@
+{
+  "model": "armt",
+  "task": "multihop",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 2,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 124996,
+  "final_train_loss": 2.112179846763611,
+  "eval_loss": 2.080154371261597,
+  "heldout_accuracy": 0.455859375,
+  "seconds": 83.4,
+  "device": "cuda",
+  "cuda": true,
+  "heldout_accuracy_shuffled": 0.24375,
+  "write_beta": 0.03396037593483925
+}

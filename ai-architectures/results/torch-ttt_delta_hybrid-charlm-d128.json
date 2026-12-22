@@ -1,0 +1,18 @@
+{
+  "model": "ttt_delta_hybrid",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 661574,
+  "final_train_loss": NaN,
+  "eval_loss": NaN,
+  "heldout_accuracy": 0.03966064453125,
+  "seconds": 418.9,
+  "device": "cuda",
+  "cuda": true,
+  "val_perplexity": NaN
+}

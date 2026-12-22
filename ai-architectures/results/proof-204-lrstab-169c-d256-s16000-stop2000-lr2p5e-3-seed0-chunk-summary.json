@@ -1,0 +1,17 @@
+{
+  "chunk_summary": true,
+  "result_name": "proof-204-lrstab-169c-d256-s16000-stop2000-lr2p5e-3-seed0.json",
+  "steps_total": 16000,
+  "stop_after_step": 2000,
+  "stopped_at_step": 2000,
+  "resumed_from": null,
+  "steps_executed": 2001,
+  "cumulative_steps_executed": 2001,
+  "checkpoint_prefix": "hnet2-charlm-d256-hgrn2-enc-bounds-loop-unshared-loop-enc1-enc1-vector-mlstm-pass2-decloop-unshared-seq256",
+  "checkpoint_file": "hnet2-charlm-d256-hgrn2-enc-bounds-loop-unshared-loop-enc1-enc1-vector-mlstm-pass2-decloop-unshared-seq256-step2000.pt",
+  "params": 11063504,
+  "val_perplexity": 3.8199884255548073,
+  "final_train_loss": 1.3007399153709411,
+  "seconds": 9759.0,
+  "steady_s_per_step": 4.827
+}

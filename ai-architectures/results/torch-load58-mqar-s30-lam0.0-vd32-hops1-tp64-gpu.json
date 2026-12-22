@@ -1,0 +1,98 @@
+{
+  "model": "load58",
+  "task": "mqar",
+  "steps": 30,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "key_dim": 16,
+  "val_dim": 32,
+  "top_k": 8,
+  "beta_fixed": null,
+  "alpha_init": 0.5,
+  "lambda_contrastive": 0.0,
+  "hops": 1,
+  "device": "cuda",
+  "train_pairs": 64,
+  "train_pairs_list": null,
+  "lambda_orth": 0.0,
+  "orth_fro_start": 2.6900177001953125,
+  "orth_fro_end": 2.688336133956909,
+  "mean_orth_loss": null,
+  "train_len": null,
+  "params": 119108,
+  "final_train_loss": 3.9913541316986083,
+  "seconds": 25.6,
+  "mean_contrastive_loss": null,
+  "late_contrastive_loss": null,
+  "mean_read_entropy": 0.8350325303991841,
+  "late_read_entropy": 0.8350325303991841,
+  "read_entropy_traj": [
+    0.835
+  ],
+  "key_spread_traj": [
+    0.022
+  ],
+  "mean_key_spread": 0.02242204360663891,
+  "late_key_spread": 0.02242204360663891,
+  "support_traj": [
+    7.85
+  ],
+  "mean_support": 7.8549222797927465,
+  "late_support": 7.8549222797927465,
+  "beta_traj": [
+    1.0
+  ],
+  "late_beta": 1.0,
+  "alpha_traj": [
+    0.5
+  ],
+  "late_alpha": 0.4999999701976776,
+  "beta_eff_traj": [
+    4.088
+  ],
+  "late_beta_eff": 4.088151772405199,
+  "heldout_accuracy": 0.2771484375,
+  "eval_loss": 3.429378843307495,
+  "key_spread": 0.05913187861442566,
+  "read_support": 6.88,
+  "expected_support": 6.88,
+  "read_entropy": 0.6066940465569497,
+  "beta": 0.9886929392814636,
+  "alpha": 0.4931318908929825,
+  "beta_eff": 2.6206915640830992,
+  "ablation_read": 0.016015625,
+  "accuracy_dense": 0.2771484375,
+  "mqar_pair_sweep": {
+    "4": 0.292578125,
+    "8": 0.2771484375,
+    "16": 0.2458984375,
+    "32": 0.18291015625,
+    "64": 0.127490234375,
+    "128": 0.06893310546875
+  },
+  "mqar_pair_sweep_dense": {
+    "4": 0.292578125,
+    "8": 0.2771484375,
+    "16": 0.24619140625,
+    "32": 0.182958984375,
+    "64": 0.1274658203125,
+    "128": 0.06842041015625
+  },
+  "hit_rate_8_pairs": 0.7740234375,
+  "hit_rate_64_pairs": 0.487158203125,
+  "hit_rate_128_pairs": 0.3844970703125,
+  "margin_8_pairs": 3.2199112268164756,
+  "margin_64_pairs": -0.6212025603279472,
+  "margin_128_pairs": -1.6793901596334764,
+  "falsifier_stability": "OK",
+  "falsifier_key_spread": "OK",
+  "falsifier_mqar": "BELOW-TRANSFORMER",
+  "falsifier_pair_sweep": "KILL-COLLAPSES-LIKE-42",
+  "falsifier_pair_sweep_128": "KILL-COLLAPSES-AT-128",
+  "falsifier_margin_128": "NEGATIVE-KEYS-NOT-SEPARATED",
+  "falsifier_sparsity": "KILL-SPARSE-DECORATION",
+  "falsifier_read_ablation": "OK-READ-USED",
+  "falsifier_support": "OK-SUPPORT-AT-K",
+  "falsifier_margin_64": "NEGATIVE-KEYS-NOT-SEPARATED"
+}

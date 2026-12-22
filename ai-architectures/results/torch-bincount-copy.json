@@ -1,0 +1,19 @@
+{
+  "model": "bincount",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "k_bits": 6,
+  "train_len": null,
+  "params": 136018,
+  "tau_anneal": false,
+  "frozen_gate": false,
+  "eval_tau": 1.0,
+  "final_train_loss": 0.46915574848651886,
+  "seconds": 376.0,
+  "heldout_accuracy": 0.83603515625,
+  "eval_loss": 0.4753430187702179,
+  "falsifier_stability": "OK"
+}

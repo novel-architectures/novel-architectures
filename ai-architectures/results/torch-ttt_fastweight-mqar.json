@@ -1,0 +1,13 @@
+{
+  "model": "ttt_fastweight",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "params": 91458,
+  "final_train_loss": 3.258247456550598,
+  "eval_loss": 3.216942572593689,
+  "heldout_accuracy": 0.1423828125,
+  "seconds": 165.8
+}

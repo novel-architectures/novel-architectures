@@ -1,0 +1,15 @@
+{
+  "model": "trm",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 58368,
+  "final_train_loss": 2.243187623023987,
+  "eval_loss": 3.1810196161270143,
+  "heldout_accuracy": 0.159765625,
+  "seconds": 241.2,
+  "z_delta": 0.9342052936553955
+}

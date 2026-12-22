@@ -1,0 +1,52 @@
+{
+  "model": "trm105",
+  "task": "charlm",
+  "steps": 500,
+  "batch": 8,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "seq_len": 256,
+  "lm_data": "wikitext2",
+  "K": 3,
+  "n_blocks": 3,
+  "iter_weights": [
+    0.5,
+    0.75,
+    1.0
+  ],
+  "loss": "deep-supervision weighted mean over iterations (weights normalised by their sum, so the scale matches plain CE)",
+  "backbone": "3x LatticeBlock(CausalAttention) weight-tied, z_{k+1}=backbone(z_k+h), shared head reads each iteration; causal by construction (causal attention mask + sequential lattice)",
+  "val_perplexity": 6.0621666421792915,
+  "val_loss": 1.802067267894745,
+  "val_acc": 0.47783203125,
+  "test_perplexity": 6.164401598559596,
+  "test_loss": 1.8187910676002503,
+  "test_acc": 0.471044921875,
+  "per_iter_train_loss": [
+    2.1618016386032104,
+    2.1464904522895814,
+    2.1512444980144503
+  ],
+  "per_iter_val_loss": [
+    1.834635353088379,
+    1.8039087891578673,
+    1.802067267894745
+  ],
+  "per_iter_val_ppl": [
+    6.262850000097272,
+    6.073340536275499,
+    6.0621666421792915
+  ],
+  "per_iter_test_loss": [
+    1.851710271835327,
+    1.8205262064933776,
+    1.8187910676002503
+  ],
+  "final_train_loss": 1.8390460991859436,
+  "params": 393409,
+  "seconds": 543.0,
+  "s_per_step": 1.086,
+  "device": "cpu"
+}

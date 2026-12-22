@@ -1,0 +1,15 @@
+{
+  "model": "trm_attn",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 102160,
+  "final_train_loss": 0.08533662430942059,
+  "eval_loss": 0.09249181672930717,
+  "heldout_accuracy": 0.96611328125,
+  "seconds": 550.2,
+  "z_delta": 0.8623619675636292
+}

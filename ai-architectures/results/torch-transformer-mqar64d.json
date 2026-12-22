@@ -1,0 +1,17 @@
+{
+  "model": "transformer",
+  "task": "mqar64d",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "resumed_from": null,
+  "params": 108352,
+  "final_train_loss": 3.840484972000122,
+  "eval_loss": 3.8418888568878176,
+  "heldout_accuracy": 0.0551025390625,
+  "seconds": 11816.1,
+  "ponder_tau": 0.0,
+  "mean_ponder_train": null
+}

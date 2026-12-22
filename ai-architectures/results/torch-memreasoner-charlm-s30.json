@@ -1,0 +1,19 @@
+{
+  "model": "memreasoner",
+  "task": "charlm",
+  "steps": 30,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 89665,
+  "final_train_loss": 3.293767507870992,
+  "eval_loss": 3.004943680763245,
+  "heldout_accuracy": 0.22645263671875,
+  "seconds": 9.6,
+  "val_perplexity": 20.185079255717202,
+  "hop_entropy": [
+    1.741640329360962,
+    1.5835216045379639
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "model": "transformer",
+  "task": "parity-length-generalisation",
+  "train_len": 16,
+  "steps": 1500,
+  "lr": 0.002,
+  "params": 100354,
+  "accuracy_by_length": {
+    "16": 0.5188,
+    "24": 0.5203,
+    "32": 0.4859,
+    "48": 0.475,
+    "64": 0.4844
+  },
+  "seconds": 98.4
+}

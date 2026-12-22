@@ -1,0 +1,35 @@
+{
+  "model": "lol",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "device": "cpu",
+  "params": 99731,
+  "final_train_loss": 3.216090455055237,
+  "eval_loss": 3.231031584739685,
+  "heldout_accuracy": 0.1080078125,
+  "seconds": 196.4,
+  "top_orders": [
+    [
+      [
+        3,
+        0,
+        2
+      ],
+      0.984
+    ],
+    [
+      [
+        3,
+        0,
+        1
+      ],
+      0.016
+    ]
+  ],
+  "router_entropy": 0.47923311591148376
+}

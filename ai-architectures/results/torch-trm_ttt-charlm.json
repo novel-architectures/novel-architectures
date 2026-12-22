@@ -1,0 +1,16 @@
+{
+  "model": "trm_ttt",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 100034,
+  "final_train_loss": 1.2522018146514893,
+  "eval_loss": 1.350817656517029,
+  "heldout_accuracy": 0.58538818359375,
+  "seconds": 1066.9,
+  "val_perplexity": 3.8605808696370314,
+  "z_delta": 0.9301065802574158
+}

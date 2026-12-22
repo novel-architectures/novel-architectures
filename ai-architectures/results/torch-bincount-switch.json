@@ -1,0 +1,19 @@
+{
+  "model": "bincount",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "k_bits": 6,
+  "train_len": null,
+  "params": 142210,
+  "tau_anneal": false,
+  "frozen_gate": false,
+  "eval_tau": 1.0,
+  "final_train_loss": 2.057956085205078,
+  "seconds": 163.3,
+  "heldout_accuracy": 0.47734375,
+  "eval_loss": 2.067175817489624,
+  "falsifier_stability": "OK"
+}

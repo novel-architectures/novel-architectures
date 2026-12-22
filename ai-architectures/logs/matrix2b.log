@@ -1,0 +1,11 @@
+=== deltanet parity lr5e-4 ===
+{"model": "deltanet", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "params": 83718, "final_train_loss": 0.6935080397129059, "eval_loss": 0.6950124859809875, "heldout_accuracy": 0.4859375, "seconds": 330.2}
+=== ttt_fastweight parity ===
+{"model": "ttt_fastweight", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "params": 83460, "final_train_loss": 0.6934175574779511, "eval_loss": 0.6944656610488892, "heldout_accuracy": 0.4828125, "seconds": 104.6}
+=== scm parity ===
+{"model": "scm", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "params": 77200, "final_train_loss": 0.6936296045780181, "eval_loss": 0.6942593336105347, "heldout_accuracy": 0.4859375, "seconds": 323.8}
+=== scm parity-gen ===
+{"model": "scm", "task": "parity-length-generalisation", "train_len": 16, "steps": 1500, "lr": 0.002, "params": 77200, "accuracy_by_length": {"16": 0.5188, "24": 0.5203, "32": 0.4859, "48": 0.475, "64": 0.4844}, "seconds": 249.5}
+=== transformer parity-gen ===
+{"model": "transformer", "task": "parity-length-generalisation", "train_len": 16, "steps": 1500, "lr": 0.002, "params": 100354, "accuracy_by_length": {"16": 0.5188, "24": 0.5203, "32": 0.4859, "48": 0.475, "64": 0.4844}, "seconds": 98.4}
+=== MATRIX2B DONE ===

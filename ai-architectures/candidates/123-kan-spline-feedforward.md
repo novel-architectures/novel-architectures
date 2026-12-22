@@ -1,0 +1,43 @@
+# Candidate 123 — KAN Feedforward (Kolmogorov–Arnold spline MLP)
+
+> Numbering note: numbers verified free before writing — the list ends at 122. 123 is the next free number.
+
+## Name
+KAN feedforward — replace the per-block MLP with a Kolmogorov–Arnold layer: learnable spline functions on the edges, no linear weights, no fixed activation
+
+## Core mechanism (in plain words)
+Every block in this run has the same MLP: Linear → fixed GELU → Linear. The nonlinearity is a choice made once by the designer, and every neuron gets the same shape. KAN inverts that. Each edge between input and output coordinates carries its own learnable univariate function — a SiLU basis plus a B-spline with a handful of control points — and each node just sums what arrives. One edge can be linear in one region, curved in another, and flat in a third, and the shape is learned per edge, per layer. This candidate swaps the block MLP for a single KAN layer (d → d), keeping the mixer, the lattice, the residual structure and the training recipe exactly as they are. Nothing about memory, attention, or recurrence changes — only what a feedforward layer is.
+
+## Why it could beat a transformer
+- It is the one function class in the whole candidate list that has never been tried here. Every candidate so far changed the mixer, the memory, the readout, or the wiring between layers; the MLP itself has been the untouched constant since candidate 85. If the feedforward is a bottleneck rather than the mixer, all the mixer work was pushing on the wrong wall.
+- The source claim is a scaling-law claim, not a trick: on small smooth compositional targets KANs show steeper parameter–error curves than MLPs, and a ~200-parameter KAN beat a ~300,000-parameter MLP on a knot-theory task. Language is compositional structure all the way down (morphemes compose into words, words into phrases); a layer whose edges can each learn their own shape is a direct bet that the same parameter-efficiency shows up on text.
+- It is parameter-matched by construction (see prototype plan), so a win cannot be a capacity win, and the spline coefficients are directly plottable afterwards — if it wins, the winning edge shapes are inspectable, which no mixer in this run has offered.
+
+## What it would fail at
+- The honest prior is weak, and the counter-evidence is named. KAN's wins are all on small-scale science tasks (function fitting, PDEs, symbolic regression); it has never shown a win on language modelling at any scale, and Yu et al. 2024 (arXiv:2407.16674, a KAN-vs-MLP comparison on vision and NLP benchmarks) found MLPs still dominate at equal compute. A char-LM tie here would be the expected outcome, not a surprise.
+- KANs train ~10× slower per parameter (the paper's own note), because every edge evaluates a spline basis. At d=64 on CPU that is tolerable for a 200-step screen but the seq-256 screen will cost noticeably more than the ~30–40 min of the other candidates; budget for it.
+- Splines need their inputs in range. If activations drift outside the spline grid, edges saturate to their boundary behaviour and the layer degrades to a SiLU-MLP with extra steps. The prototype pins the grid to the observed activation range (fixed grid, no grid extension during the screen) and normalises the KAN input with the block's existing ln2, which bounds the drift — if the screen shows the spline coefficients barely moving from init, that is the failure, and the ablation below catches it.
+
+## What would falsify it (a test that could kill it)
+- Protocol: char-LM CPU screen only — MQAR cannot separate comp101 variants (control saturated at 99.96% held-out at 64 distinct pairs), so no MQAR bar is set.
+- Leak gate (mandatory, first): add the `--ffn-kan` flag to `scripts/leak-check.py` and verify PASS. The KAN layer is pointwise per token (no cross-token mixing of any kind), so this should be trivial — a FAIL here means a wiring bug, and it kills the implementation, not the idea.
+- Screen A (mandatory, seq-64 v1, 200 steps, seed 0 + seed 1): `bash scripts/cpu-screen/run_cpu_screen.sh kan --lattice --causal-ttt --lattice-headread-perblock --ffn-kan`. Bar: two-seed mean val ≤ 7.76, i.e. beat the perblock seq-64 control mean 8.265 by > 0.5 (the README's promising threshold). A tie (±0.08 noise) is a kill, not a "try longer".
+- Screen B (mandatory, seq-256, 200 steps, seed 0 + seed 1): `SEED=0 bash scripts/cpu-screen/run_cpu_screen_seq256.sh kan ...` (same flags) and SEED=1. Bar: two-seed mean val ≤ 6.46, i.e. beat the perblock seq-256 control mean 6.956 by > 0.5. A Screen A pass with a Screen B tie means the spline win does not survive longer context — verdict WEAKENED PASS at best, no GPU proof.
+- Spline ablation (mandatory, one extra Screen A run): same build with the spline coefficients frozen at init (only the SiLU base weights train). The full model must beat the ablation by > 0.2 val ppl. If it does not, the splines are decoration and the win (if any) came from the base weights — kill as a KAN claim.
+- Param-matched control (mandatory, report, no extra run needed if the count matches): the KAN layer must come within ±5% of the MLP's parameter count (33,088 per block at d=64). Report the exact counts from the result JSONs. If the KAN is larger by more than 5%, the screen is void as a fair comparison — resize the grid and re-run.
+- Spline-movement diagnostic (mandatory, report at both screens): mean |Δ spline coefficient| from init, and the fraction of edges whose learned function deviates from its SiLU base by more than 10% of its range. If the splines barely move, the mechanism did not engage — kill regardless of val.
+- Verdict rule: Screens A + B pass and the spline ablation gap holds and splines genuinely moved = PASS, propose GPU proof (d=128, 1500 steps, seq 128, bar 3.828). Any screen ties = KILLED. Ablation flat = KILLED as a KAN claim even if a screen passes.
+
+## Prototype plan
+- New layer: `KANLayer(nn.Module)` in `prototypes/torch_lab/models.py`, next to `FineGrainedMoE` (~line 65), same (B,T,d)→(B,T,d) contract as the block MLP. One functional matrix, d → d. Each edge φ(x) = w_b · SiLU(x) + Σ_{i=1..G+k} c_i · B_i(x), with B-spline basis of order k=3 on a uniform grid G=4 over [−1, 1] (fixed grid for the screen, no grid extension), w_b init 1.0, c_i init ~0 so the layer starts close to a SiLU-linear map. Sizing: (G+k+1) = 8 params per edge × d² = 64×64×8 = 32,768 vs the MLP's 33,088 — matched within 1%. Evaluate the basis with the standard Cox–de Boor recursion on the (B,T,d) input, vectorised over edges; keep the implementation in plain torch (no custom kernel) and accept the slower step.
+- Wiring: `--ffn-kan` flag in `train_comp85_charlm.py` argparse, threaded through `run_charlm85()` → `Comp85Model` → `Block`/`LatticeBlock` (`models.py` ~line 41, `lattice.py` ~line 646) so the KAN layer replaces `self.mlp` exactly where `FineGrainedMoE` replaces it today. Default-off = old behaviour exactly. Add the flag to `scripts/leak-check.py`. Stash diagnostics (`last_spline_delta`, `last_spline_active_frac`) on the module for the trainer to read, the way the MoE router stats are read.
+- Cost: local CPU. Seq-64 screen ~15–20 min per seed (spline basis evaluation is the slow part); seq-256 ~45–60 min per seed. No Kaggle. If a single screen step is more than ~3× the base step cost, stop and profile before burning the full screen — the paper's 10×-slower note is the thing to check first.
+- Param budget: 32,768 per block (vs 33,088 for the MLP it replaces); report the exact count from the result JSON.
+
+## Sources
+- Liu et al. 2024, KAN: Kolmogorov-Arnold Networks, arXiv:2404.19756 (ICLR 2025; OpenAlex cited_by = 4929, checked Dec 1, 2026): learnable activation functions on edges, no linear weights, every weight replaced by a spline; steeper scaling laws on small science tasks; ~200-param KAN beats ~300k-param MLP on knot invariants; training ~10× slower per parameter (the paper's own caveat).
+- Yu et al. 2024, arXiv:2407.16674 (KAN-vs-MLP comparison on vision and NLP benchmarks, cited in secondary coverage of the KAN literature): MLPs still dominate at equal compute on standard benchmarks — the direct counter-evidence, and the reason the prior here is weak and the falsifier is strict.
+- Candidate 85 / `prototypes/torch_lab/models.py` `Block` (~line 41): the untouched constant — `nn.Sequential(Linear(d, 4d), GELU, Linear(4d, d))`, 33,088 params per block at d=64 — is what this candidate replaces, in the same slot `FineGrainedMoE` already occupies.
+- Base: comp101 + perblock readout (candidate 101); controls are the perblock means (seq-64 8.265, seq-256 6.956) from candidates 113–115.
+
+## Result (fill in only after running it)

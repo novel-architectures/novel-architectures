@@ -1,0 +1,23 @@
+{
+  "model": "load77",
+  "candidate": 77,
+  "stage": "smoke",
+  "task": "mqar",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "params": 98116,
+  "heldout_accuracy": 0.9134114583333334,
+  "k0_accuracy_8_pairs": 0.9134114583333334,
+  "k0_reference_accuracy_8_pairs": 0.9134114583333334,
+  "k0_reproduces_base": true,
+  "k3_accuracy_8_pairs": 0.9134114583333334,
+  "k3_inner_loss_mean": 0.12891919993691975,
+  "k3_adapter_norm_mean": 1.9974278984591365e-05,
+  "k3_adapter_norm_gt_1e-3": false,
+  "k3_seconds": 1.5,
+  "base_eval_seconds_3_batches": 0.1,
+  "wall_ratio_k3_vs_base": 13.36,
+  "smoke_pass": false
+}

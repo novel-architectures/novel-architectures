@@ -1,0 +1,19 @@
+{
+  "model": "atlas_maps",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.0005,
+  "params": 87622,
+  "final_train_loss": 3.9336074352264405,
+  "eval_loss": 3.92108416557312,
+  "heldout_accuracy": 0.06484375,
+  "seconds": 270.7,
+  "device": "cuda",
+  "cuda": true,
+  "ns_resid": 0.0,
+  "gamma_mean": 0.9730856919288635
+}

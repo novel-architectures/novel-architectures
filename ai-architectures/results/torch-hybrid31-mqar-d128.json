@@ -1,0 +1,14 @@
+{
+  "model": "hybrid31",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "params": 661574,
+  "final_train_loss": 3.0012156772613525,
+  "eval_loss": 2.9754595041275023,
+  "heldout_accuracy": 0.1328125,
+  "seconds": 1060.9
+}

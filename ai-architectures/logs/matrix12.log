@@ -1,0 +1,37 @@
+=== transformer mqar16 2000 ===
+{"model": "transformer", "task": "mqar16", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 3.080312910079956, "eval_loss": 3.0628906965255736, "heldout_accuracy": 0.226953125, "seconds": 364.6}
+=== transformer multihop 2000 ===
+{"model": "transformer", "task": "multihop", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 3.272245316505432, "eval_loss": 3.2624851942062376, "heldout_accuracy": 0.09375, "seconds": 213.5, "heldout_accuracy_shuffled": 0.09296875}
+=== transformer modadd 2000 ===
+{"model": "transformer", "task": "modadd", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 112738, "final_train_loss": 0.9658396899700165, "eval_loss": 2.2405174016952514, "heldout_accuracy": 0.5578125, "seconds": 66.4}
+=== trm_attn mqar16 2000 ===
+{"model": "trm_attn", "task": "mqar16", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 3.4153876161575316, "eval_loss": 3.4040812253952026, "heldout_accuracy": 0.14296875, "seconds": 596.6, "z_delta": 1.2865288257598877}
+=== trm_attn multihop 2000 ===
+{"model": "trm_attn", "task": "multihop", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 3.1605266427993772, "eval_loss": 3.170383930206299, "heldout_accuracy": 0.108984375, "seconds": 288.4, "heldout_accuracy_shuffled": 0.10234375, "z_delta": 1.3940058946609497}
+=== trm_attn modadd 2000 ===
+{"model": "trm_attn", "task": "modadd", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 112738, "final_train_loss": 1.429983308315277, "eval_loss": 3.5450714588165284, "heldout_accuracy": 0.39375, "seconds": 87.4, "z_delta": 2.1713504791259766}
+=== trm_attn switch 2000 seed2 ===
+{"model": "trm_attn", "task": "switch", "steps": 2000, "batch": 64, "seed": 2, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 0.9080700755119324, "eval_loss": 0.878702825307846, "heldout_accuracy": 0.8220703125, "seconds": 322.5, "z_delta": 0.9742043018341064}
+=== armt mqar16 2000 ===
+{"model": "armt", "task": "mqar16", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 124996, "final_train_loss": 3.7421251726150513, "eval_loss": 3.740495729446411, "heldout_accuracy": 0.0828125, "seconds": 1011.1, "write_beta": 0.01450843270868063}
+=== armt mqar 2000 ===
+{"model": "armt", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 124996, "final_train_loss": 2.904127097129822, "eval_loss": 2.8640629291534423, "heldout_accuracy": 0.232421875, "seconds": 527.8, "write_beta": 0.0743866041302681}
+=== armt multihop 2000 ===
+{"model": "armt", "task": "multihop", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 124996, "final_train_loss": 1.5134953904151915, "eval_loss": 1.5521059393882752, "heldout_accuracy": 0.643359375, "seconds": 432.1, "heldout_accuracy_shuffled": 0.342578125, "write_beta": 0.04924864321947098}
+=== memreasoner multihop 2000 ===
+{"model": "memreasoner", "task": "multihop", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 89536, "final_train_loss": 2.5811398363113405, "eval_loss": 2.5566544055938722, "heldout_accuracy": 0.16171875, "seconds": 150.7, "heldout_accuracy_shuffled": 0.16171875, "hop_entropy": [0.115061916410923, 0.012106887996196747]}
+=== memreasoner mqar 2000 ===
+{"model": "memreasoner", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 89536, "final_train_loss": 2.705533537864685, "eval_loss": 2.6776065587997437, "heldout_accuracy": 0.17890625, "seconds": 170.2, "hop_entropy": [0.19162815809249878, 0.026275428012013435]}
+=== memreasoner switch 2000 ===
+{"model": "memreasoner", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 89536, "final_train_loss": 3.083304286003113, "eval_loss": 3.090421271324158, "heldout_accuracy": 0.11953125, "seconds": 162.0, "hop_entropy": [0.22236475348472595, 0.03206312283873558]}
+=== memreasoner charlm 1500 ===
+{"model": "memreasoner", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 89665, "final_train_loss": 1.2104832911491394, "eval_loss": 1.2825691461563111, "heldout_accuracy": 0.61600341796875, "seconds": 486.0, "val_perplexity": 3.6058918986992916, "hop_entropy": [1.3768364191055298, 0.7016695141792297]}
+=== hrm parity 1000 ===
+{"model": "hrm", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 100354, "final_train_loss": 0.6936258780956268, "eval_loss": 0.6942041039466857, "heldout_accuracy": 0.4859375, "seconds": 614.3, "slow_delta": 71.30033588409424, "fast_delta": 23.02906388706631}
+=== hrm switch 2000 ===
+{"model": "hrm", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 1.486921203136444, "eval_loss": 1.4739428400993346, "heldout_accuracy": 0.408984375, "seconds": 1051.1, "slow_delta": 27.788769880930584, "fast_delta": 8.798933294084337}
+=== hrm modadd 2000 ===
+{"model": "hrm", "task": "modadd", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 112738, "final_train_loss": 1.1997693467140198, "eval_loss": 2.5872931718826293, "heldout_accuracy": 0.5546875, "seconds": 309.2, "slow_delta": 51.09471400578817, "fast_delta": 17.16079013877445}
+=== hrm mqar 2000 ===
+=== RESUME after runtime restart killed matrix12 during hrm mqar ===
+=== hrm mqar 2000 ===

@@ -1,0 +1,23 @@
+{
+  "model": "rmc_div",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "params": 114834,
+  "final_train_loss": 2.271598930358887,
+  "seconds": 1070.1,
+  "heldout_accuracy": 0.1802734375,
+  "eval_loss": 2.267479157447815,
+  "slot_entropy": 1.5704957284033298,
+  "slot_cosine": -4.4504342753270976e-05,
+  "gate_i": 3.264175916929679e-05,
+  "gate_f": 0.999959135428071,
+  "slot_norm": 1.4334513619542122,
+  "div_lambda": 1.0,
+  "mean_div_loss": 0.04587348400566674,
+  "mean_grad_norm": 6.422258086601893,
+  "max_grad_norm": 8953.6767578125
+}

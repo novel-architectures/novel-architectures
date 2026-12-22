@@ -1,0 +1,27 @@
+{
+  "model": "lol",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "device": "cpu",
+  "params": 93539,
+  "final_train_loss": 0.20533759266138077,
+  "eval_loss": 0.18470167070627214,
+  "heldout_accuracy": 0.94130859375,
+  "seconds": 438.8,
+  "top_orders": [
+    [
+      [
+        1,
+        0,
+        3
+      ],
+      1.0
+    ]
+  ],
+  "router_entropy": 1.0000202655792236
+}

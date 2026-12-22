@@ -1,0 +1,30 @@
+=== trm mqar 2000 seed1 ===
+{"model": "trm", "task": "mqar", "steps": 2000, "batch": 64, "seed": 1, "d": 64, "chunk": 16, "params": 58368, "final_train_loss": 1.898068506717682, "eval_loss": 1.837616002559662, "heldout_accuracy": 0.562109375, "seconds": 250.5, "z_delta": 1.1569993495941162}
+=== trm copy 1500 seed1 ===
+{"model": "trm", "task": "copy", "steps": 1500, "batch": 64, "seed": 1, "d": 64, "chunk": 16, "params": 52176, "final_train_loss": 0.3440112590789795, "eval_loss": 0.3426636040210724, "heldout_accuracy": 0.88193359375, "seconds": 428.3, "z_delta": 1.2332160472869873}
+=== trm mqar 6000 ===
+=== trm mqar 6000 ===
+{"model": "trm", "task": "mqar", "steps": 6000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 58368, "final_train_loss": 0.8454483807086944, "eval_loss": 0.8530504405498505, "heldout_accuracy": 0.794921875, "seconds": 716.9, "z_delta": 1.3416880369186401}
+=== trm mqar 2000 d128 ===
+{"model": "trm", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 214976, "final_train_loss": 0.7248988282680512, "eval_loss": 0.7007257044315338, "heldout_accuracy": 0.8236328125, "seconds": 500.8, "z_delta": 1.3601211309432983}
+=== trm copy 1500 d128 ===
+{"model": "trm", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 202640, "final_train_loss": 0.057563614025712015, "eval_loss": 0.060250204801559445, "heldout_accuracy": 0.97724609375, "seconds": 914.0, "z_delta": 1.9142816066741943}
+=== trm switch 2000 seed1 ===
+{"model": "trm", "task": "switch", "steps": 2000, "batch": 64, "seed": 1, "d": 64, "chunk": 16, "params": 58368, "final_train_loss": 2.2151741933822633, "eval_loss": 2.167915391921997, "heldout_accuracy": 0.3111328125, "seconds": 249.4, "z_delta": 1.223066806793213}
+=== trm_ttt mqar 2000 ===
+{"model": "trm_ttt", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 99905, "final_train_loss": 1.261925709247589, "eval_loss": 1.2405319929122924, "heldout_accuracy": 0.694921875, "seconds": 311.9, "z_delta": 1.813032865524292}
+=== trm_ttt copy 1500 ===
+{"model": "trm_ttt", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 93713, "final_train_loss": 0.24044364124536513, "eval_loss": 0.24738549441099167, "heldout_accuracy": 0.9146484375, "seconds": 518.5, "z_delta": 1.3911774158477783}
+=== trm_ttt charlm 1500 ===
+{"model": "trm_ttt", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 100034, "final_train_loss": 1.2522018146514893, "eval_loss": 1.350817656517029, "heldout_accuracy": 0.58538818359375, "seconds": 1066.9, "val_perplexity": 3.8605808696370314, "z_delta": 0.9301065802574158}
+=== trm_ttt switch 2000 ===
+{"model": "trm_ttt", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 99905, "final_train_loss": 2.02520236492157, "eval_loss": 1.9901471734046936, "heldout_accuracy": 0.350390625, "seconds": 320.2, "z_delta": 1.803577184677124}
+=== trm_attn mqar 2000 ===
+{"model": "trm_attn", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 0.5735357087850571, "eval_loss": 0.5602345257997513, "heldout_accuracy": 0.865234375, "seconds": 303.6, "z_delta": 1.0717506408691406}
+=== trm_attn copy 1500 ===
+{"model": "trm_attn", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 102160, "final_train_loss": 0.08533662430942059, "eval_loss": 0.09249181672930717, "heldout_accuracy": 0.96611328125, "seconds": 550.2, "z_delta": 0.8623619675636292}
+=== trm_attn charlm 1500 ===
+{"model": "trm_attn", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108481, "final_train_loss": 1.922244257926941, "eval_loss": 2.0447759866714477, "heldout_accuracy": 0.39735107421875, "seconds": 1110.7, "val_perplexity": 7.727427297296621, "z_delta": 0.8995542526245117}
+=== trm_attn switch 2000 ===
+{"model": "trm_attn", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 1.4522782588005065, "eval_loss": 1.4487943172454834, "heldout_accuracy": 0.421484375, "seconds": 321.0, "z_delta": 0.9274826645851135}
+=== MATRIX9 RESUME DONE ===

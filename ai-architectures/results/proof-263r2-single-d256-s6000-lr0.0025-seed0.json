@@ -1,0 +1,117 @@
+{
+  "candidate": "263-rung2-6000",
+  "val_ppl_at3000_midrun": 3.810972122697673,
+  "kind": "headline",
+  "arm": "single",
+  "task": "charlm",
+  "steps": 6000,
+  "steps_executed": 6000,
+  "schedule_steps": 6000,
+  "batch": 32,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.0025,
+  "warmup_steps": 100,
+  "lm_data": "wikitext2",
+  "params": 1874688,
+  "d": 256,
+  "H": 4,
+  "dk": 32,
+  "dv": 64,
+  "chunk": 16,
+  "val_eval_loss": 1.292320454120636,
+  "val_perplexity": 3.641226058237775,
+  "val_accuracy": 0.61912841796875,
+  "test_eval_loss": 1.3257824659347535,
+  "test_perplexity": 3.7651302888853952,
+  "test_accuracy": 0.61119384765625,
+  "val_bucket_ce": [
+    1.3205398440361023,
+    1.2953342199325562,
+    1.2648560523986816,
+    1.2885517954826355
+  ],
+  "final_train_loss": 1.2158444786071778,
+  "train_val_gap": 0.07647597551345808,
+  "clip_fraction": 0.006333333333333333,
+  "skipped_steps": 0,
+  "grad_norm_mean": 0.25828040605286756,
+  "grad_norm_max": 3.8634822368621826,
+  "train_seconds": 267.0,
+  "s_per_step": 0.0445,
+  "chars_seen": 49152000,
+  "device": "Tesla T4",
+  "gate_mean_per_block": [
+    0.3400412440299988,
+    0.41479555070400237,
+    0.45696190893650057,
+    0.47159708142280576,
+    0.4958792835474014,
+    0.5971142232418061
+  ],
+  "gate_sat_per_block": [
+    0.5954644680023193,
+    0.5007706165313721,
+    0.5769129753112793,
+    0.6128570079803467,
+    0.651631498336792,
+    0.7180617332458497
+  ],
+  "branch_ratio_per_block": [
+    5.021098613739014,
+    1.092797577381134,
+    0.8222609758377075,
+    0.6722226023674012,
+    0.5965427339076996,
+    0.5812071979045867
+  ],
+  "stream_rms_per_block": [
+    0.49135921001434324,
+    0.7032042622566224,
+    0.8852588653564453,
+    1.0441221714019775,
+    1.2228169798851014,
+    1.4978210091590882
+  ],
+  "beta_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "beta_std_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "alpha_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "state_fro_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "resid_ratio_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "emb_rms": 0.08641845732927322
+}

@@ -1,0 +1,14 @@
+{
+  "model": "ttt_fastweight",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 91458,
+  "final_train_loss": 3.565075492858887,
+  "eval_loss": 3.564515209197998,
+  "heldout_accuracy": 0.0822265625,
+  "seconds": 165.7
+}

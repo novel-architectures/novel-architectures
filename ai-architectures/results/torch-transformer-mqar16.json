@@ -1,0 +1,14 @@
+{
+  "model": "transformer",
+  "task": "mqar16",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 108352,
+  "final_train_loss": 3.080312910079956,
+  "eval_loss": 3.0628906965255736,
+  "heldout_accuracy": 0.226953125,
+  "seconds": 364.6
+}

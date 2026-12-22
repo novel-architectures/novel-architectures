@@ -1,0 +1,16 @@
+{
+  "model": "armt",
+  "task": "charlm",
+  "steps": 30,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 125125,
+  "final_train_loss": 3.2200719277064005,
+  "eval_loss": 2.855278491973877,
+  "heldout_accuracy": 0.26158447265625,
+  "seconds": 47.6,
+  "val_perplexity": 17.379276522793155,
+  "write_beta": 0.09818923473358154
+}

@@ -1,0 +1,49 @@
+{
+  "model": "act_trm_attn",
+  "task": "switch",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_max": 8,
+  "ponder_tau": 0.01,
+  "params": 108417,
+  "final_train_loss": 4.12083664894104,
+  "seconds": 21.6,
+  "heldout_accuracy": 0.0365234375,
+  "eval_loss": 4.0894874095916744,
+  "mean_ponder": 2.0725775957107544,
+  "halt_frac_step1": 0.1123197115957737,
+  "z_delta": 1.7563826322555542,
+  "mean_ponder_train": 2.2716210770606993,
+  "late_ponder_train": 2.0801007747650146,
+  "ponder_traj": [
+    4.19,
+    2.1,
+    2.03,
+    2.08
+  ],
+  "halt1_traj": [
+    0.0,
+    0.016,
+    0.379,
+    0.139
+  ],
+  "z_delta_traj": [
+    0.8219,
+    2.5358,
+    2.5634,
+    1.8812
+  ],
+  "ponder_pre_switch": 2.0567613363265993,
+  "ponder_post_switch": 2.0602317810058595,
+  "ponder_switch_gap": 0.003470444679260165,
+  "ablation_fixed_r3": 0.0384765625,
+  "ablation_fixed_r3_ponder": 3.0,
+  "falsifier_stability": "OK",
+  "falsifier_switch": "KILL",
+  "falsifier_mechanism": "FAIL-FLAT-PONDER",
+  "ablation_switch_gap_pts": -0.2,
+  "falsifier_ablation": "FAIL-ABLATION-MATCHES",
+  "smoke_pass": true
+}

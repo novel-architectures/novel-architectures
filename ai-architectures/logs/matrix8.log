@@ -1,0 +1,157 @@
+=== omega mqar 2000 ===
+{"model": "omega", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 91458, "final_train_loss": 3.80196918964386, "eval_loss": 3.770421051979065, "heldout_accuracy": 0.074609375, "seconds": 485.2}
+=== omega copy 1500 ===
+{"model": "omega", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 85266, "final_train_loss": 2.698302512168884, "eval_loss": 2.6865771055221557, "heldout_accuracy": 0.12587890625, "seconds": 981.5}
+=== omega charlm 1500 ===
+{"model": "omega", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 91587, "final_train_loss": 2.052304708957672, "eval_loss": 2.1836625576019286, "heldout_accuracy": 0.35994873046875, "seconds": 1967.2, "val_perplexity": 8.878765771089435}
+=== omega switch 2000 ===
+{"model": "omega", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 91458, "final_train_loss": 3.913075575828552, "eval_loss": 3.919057846069336, "heldout_accuracy": 0.05546875, "seconds": 510.9}
+=== pkm mqar 2000 ===
+{"model": "pkm", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 212480, "final_train_loss": 2.094348783493042, "eval_loss": 2.0846696376800535, "heldout_accuracy": 0.46328125, "seconds": 210.5, "slot_usage": 0.2236328125, "top1_share": 0.19896364212036133}
+=== pkm copy 1500 ===
+{"model": "pkm", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 206288, "final_train_loss": 0.6351042342185974, "eval_loss": 0.6515048325061799, "heldout_accuracy": 0.7767578125, "seconds": 308.5, "slot_usage": 0.210693359375, "top1_share": 0.2721777558326721}
+=== pkm charlm 1500 ===
+{"model": "pkm", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 212609, "final_train_loss": 2.2279303789138796, "eval_loss": 2.3217520236968996, "heldout_accuracy": 0.316455078125, "seconds": 620.1, "val_perplexity": 10.19351795527324, "slot_usage": 0.3037109375, "top1_share": 0.27681636810302734}
+=== pkm switch 2000 ===
+{"model": "pkm", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 212480, "final_train_loss": 2.4266008806228636, "eval_loss": 2.4680850982666014, "heldout_accuracy": 0.2443359375, "seconds": 202.8, "slot_usage": 0.17529296875, "top1_share": 0.2502386271953583}
+=== nsa mqar 2000 ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 154, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr, d=args.d, chunk=args.chunk, eval_r=args.eval_r, seed=args.seed)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 58, in run
+    logits = model(x)
+             ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 708, in forward
+    h = layer(h)
+        ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 50, in forward
+    x = x + self.mixer(self.ln1(x))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 293, in forward
+    pos = sel * blk + torch.arange(blk, device=x.device)  # (B,H,T,16)
+          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (2) must match the size of tensor b (8) at non-singleton dimension 3
+=== nsa copy 1500 ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 154, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr, d=args.d, chunk=args.chunk, eval_r=args.eval_r, seed=args.seed)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 58, in run
+    logits = model(x)
+             ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 708, in forward
+    h = layer(h)
+        ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 50, in forward
+    x = x + self.mixer(self.ln1(x))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 293, in forward
+    pos = sel * blk + torch.arange(blk, device=x.device)  # (B,H,T,16)
+          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (2) must match the size of tensor b (8) at non-singleton dimension 3
+=== nsa charlm 1500 ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 154, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr, d=args.d, chunk=args.chunk, eval_r=args.eval_r, seed=args.seed)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 58, in run
+    logits = model(x)
+             ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 708, in forward
+    h = layer(h)
+        ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 50, in forward
+    x = x + self.mixer(self.ln1(x))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 293, in forward
+    pos = sel * blk + torch.arange(blk, device=x.device)  # (B,H,T,16)
+          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (2) must match the size of tensor b (8) at non-singleton dimension 3
+=== nsa switch 2000 ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 154, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr, d=args.d, chunk=args.chunk, eval_r=args.eval_r, seed=args.seed)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 58, in run
+    logits = model(x)
+             ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 708, in forward
+    h = layer(h)
+        ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 50, in forward
+    x = x + self.mixer(self.ln1(x))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 293, in forward
+    pos = sel * blk + torch.arange(blk, device=x.device)  # (B,H,T,16)
+          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (2) must match the size of tensor b (8) at non-singleton dimension 3
+=== MATRIX8 DONE ===

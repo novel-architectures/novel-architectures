@@ -1,0 +1,16 @@
+{
+  "model": "rlt",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 91714,
+  "final_train_loss": 1.5739877867698668,
+  "eval_loss": 1.747389018535614,
+  "heldout_accuracy": 0.48397216796875,
+  "seconds": 684.1,
+  "val_perplexity": 5.739597113231596,
+  "feedback_scale": 0.4261760115623474
+}

@@ -1,0 +1,52 @@
+{
+  "model": "200-ier0-p16",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_pairs": 16,
+  "n_queries": 16,
+  "distinct": false,
+  "ier_model": "ier0",
+  "ier_n_steps": 0,
+  "ier_read_mode": "successor",
+  "ier_tau": [
+    37.33918380737305,
+    26.715681076049805
+  ],
+  "ier_gamma": [
+    0.5,
+    0.5
+  ],
+  "params": 99780,
+  "resumed_from": null,
+  "final_train_loss": 1.911194086074829,
+  "eval_loss": 1.9326489567756653,
+  "heldout_accuracy": 0.58671875,
+  "eval_loss_noisy": 2.09365473985672,
+  "heldout_accuracy_noisy": 0.53271484375,
+  "diag_clean": {
+    "read_movement": 0.0,
+    "energy_grad_norm": 0.10838420152150743,
+    "gap_before": 4.550067475932918,
+    "gap_after": 4.550067475932918,
+    "gap_n": 18250,
+    "frac_no_correct_in_store": 0.10888671875,
+    "mode_collapse": 0.323828125,
+    "n_queries_diag": 20480,
+    "distinct_queried_frac": 0.5970703125
+  },
+  "diag_noisy": {
+    "read_movement": 0.0,
+    "energy_grad_norm": 0.09388788883061908,
+    "gap_before": 3.4691276490720986,
+    "gap_after": 3.4691276490720986,
+    "gap_n": 18250,
+    "frac_no_correct_in_store": 0.10888671875,
+    "mode_collapse": 0.257861328125,
+    "n_queries_diag": 20480,
+    "distinct_queried_frac": 0.5970703125
+  },
+  "seconds": 877.5
+}

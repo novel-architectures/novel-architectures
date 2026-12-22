@@ -1,0 +1,28 @@
+{
+  "model": "32d-c1-comp101",
+  "task": "mqar_distinct",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_pairs": 32,
+  "n_queries": 32,
+  "distinct": true,
+  "key_vocab": 64,
+  "val_vocab": 64,
+  "lattice": true,
+  "causal_ttt": true,
+  "params": 327465,
+  "final_train_loss": 0.0010359458561288192,
+  "eval_loss": 0.0005429610260762274,
+  "heldout_accuracy": 0.999951171875,
+  "seconds": 3320.4,
+  "lattice_gate_means": [
+    0.4505,
+    0.6287,
+    0.7352,
+    0.0,
+    0.0
+  ],
+  "ttt_recon_loss": 0.6913
+}

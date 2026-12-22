@@ -1,0 +1,17 @@
+{
+  "chunk_summary": true,
+  "result_name": "verify-204-equiv-chunk1.json",
+  "steps_total": 200,
+  "stop_after_step": 100,
+  "stopped_at_step": 100,
+  "resumed_from": null,
+  "steps_executed": 101,
+  "cumulative_steps_executed": 101,
+  "checkpoint_prefix": "hnet2-charlm-d128-hgrn2-enc-bounds-loop-unshared-loop-enc1-enc1-vector-mlstm-pass2-decloop-unshared-seed7-seq64",
+  "checkpoint_file": "hnet2-charlm-d128-hgrn2-enc-bounds-loop-unshared-loop-enc1-enc1-vector-mlstm-pass2-decloop-unshared-seed7-seq64-step100.pt",
+  "params": 3346640,
+  "val_perplexity": 11.884580789602367,
+  "final_train_loss": 2.57144597530365,
+  "seconds": 281.0,
+  "steady_s_per_step": 2.424
+}

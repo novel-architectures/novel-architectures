@@ -1,0 +1,15 @@
+{
+  "model": "rlt",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 91585,
+  "final_train_loss": 3.191251311302185,
+  "eval_loss": 3.1572214365005493,
+  "heldout_accuracy": 0.1224609375,
+  "seconds": 186.7,
+  "feedback_scale": 0.7432081699371338
+}

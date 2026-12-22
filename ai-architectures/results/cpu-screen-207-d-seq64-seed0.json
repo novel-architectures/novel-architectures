@@ -1,0 +1,40 @@
+{
+  "candidate": 207,
+  "arm": "random",
+  "task": "charlm",
+  "steps": 800,
+  "steps_executed": 800,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "random two-stream 8L d64 MLP256 tied head",
+  "params": 506752,
+  "val_eval_loss": 3.1933902978897093,
+  "val_perplexity": 24.370912192327413,
+  "val_accuracy": 0.191015625,
+  "test_eval_loss": 3.131524348258972,
+  "test_perplexity": 22.90887404226027,
+  "test_accuracy": 0.1896484375,
+  "val_bucket_ce": [
+    3.199527883529663,
+    3.1481775999069215,
+    3.2382067680358886,
+    3.1876492738723754
+  ],
+  "val_random_order_perplexity": 24.3333717450067,
+  "mix_fraction": {
+    "identity": 0.0,
+    "random": 1.0,
+    "reverse": 0.0
+  },
+  "final_train_loss": 3.152443332672119,
+  "clip_fraction": 0.02625,
+  "grad_norm_mean": 0.449656175673008,
+  "grad_norm_max": 5.32705545425415,
+  "train_seconds": 36.6,
+  "s_per_step": 0.0457,
+  "chars_seen": 409600
+}

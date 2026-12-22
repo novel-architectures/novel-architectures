@@ -1,0 +1,56 @@
+# Candidate 42 — Locality-Sensitive Hash Memory
+
+## Name
+Locality-Sensitive Hash Memory (LSH memory — retrieval by hash bucket instead of a global softmax over all stored items; the recall side's next fresh mechanism after 39's tradeoff and 41's failed composition)
+
+## Core mechanism (in plain words)
+Every candidate that has tried recall so far retrieves the same way: a softmax over everything stored — all positions (attention), the whole stack (39), the whole phase field (37), all keys (35). That is exactly what collapses when the pair count grows: 39's MQAR pair sweep falls 91.6% at 4 pairs to 16.9% at 64, 37's falls 58.8% to 4.3%, DeltaNet's the same shape. The softmax saturates, the keys collapse late (39's MQAR run: late key spread 0.0), and the read stops discriminating.
+
+This candidate changes the retrieval mechanism itself: hash the key into a bucket, and retrieve only from that bucket. Each key is projected through a small set of fixed random hyperplanes into a bucket id (4 bits, 16 buckets); a write appends (key, value, position) to that bucket; a read hashes the query the same way and attends only over the bucket's contents. The retrieval set is bounded — about pairs/buckets items, roughly 4 at 64 pairs with 16 buckets — no matter how long the sequence gets, so the softmax inside a bucket stays sharp at exactly the pair counts where every previous candidate collapsed. Collisions are the only failure mode, and they are measurable: two different keys landing in the same bucket just share a read, they don't poison the whole retrieval.
+
+Two variants, in order: (1) fixed hash — the hyperplanes are frozen random normals, the hash is a pure function of the key, nothing to learn, so a failure is a mechanism failure, not a training failure; (2) learned hash — the projection is trained, only if the fixed hash works but leaves accuracy on the table (learned hyperplanes can rotate to separate the keys the task actually uses). Variant 1 first; variant 2 only if variant 1 passes its smoke test and the bucket diagnostics show fixable collisions.
+
+The read output is a weighted sum of the bucket's values (query-key softmax inside the bucket, temperature 1.0), concatenated to the trunk hidden state exactly as 39's stack read is. An empty bucket reads as a zero vector. Values carry a small positional embedding, since the hash itself has no notion of order — without it, reversed copy has nothing to work with at all.
+
+## Why it could beat a transformer
+- It attacks the exact failure every recall candidate has shown: capacity collapse with pair count. If the mechanism works, the pair sweep should stay flat where 37, 39 and DeltaNet all fall off a cliff — MQAR > flat 46.7% with 64-pair accuracy still above 40% would be the first recall result in this run that doesn't degrade with load, and the first one whose falsifier is a scaling curve rather than a single number.
+- The hash is cheap and the state is small: 16 buckets x capacity 8, same ~100k-param budget as the other candidates, no new training machinery. The bucket diagnostics (occupancy, hit rate) tell you immediately whether the mechanism is doing anything, before the headline numbers land — if the buckets are uniform and the target is in the queried bucket, the read is real; if everything lands in one bucket, it has degenerated to flat attention and the kill writes itself.
+- It is genuinely a different mechanism from everything tried: not recurrence (TRM/TTT), not a delta rule (DeltaNet/GDN), not a stack (36/39/41), not sorted keys (35), not phase interference (37), not a DNC (15, running). If it works it gives the run a third clean mechanism win alongside 39's stack and 40's register — and unlike 41, it is a mechanism to compose later, not a composition attempt now.
+- The failure mode is diagnostic, not mysterious: a collapsed hash shows up as one bucket holding everything, a bad hash as a low bucket hit rate. Either way the numbers say why, which is more than 34's flat fail ever did.
+
+## What it would fail at
+- Hash collapse: if the learned key projections drift so that most keys hash to one or two buckets, the read degenerates to a global softmax over everything in that bucket and the pair sweep collapses exactly like 39's. The occupancy diagnostic is the guard — if one bucket holds >50% of writes, the mechanism is dead even if the headline MQAR looks passable at 8 pairs.
+- Bucket overflow eviction: capacity 8 per bucket means a hot bucket evicts its oldest item FIFO; if the target was evicted before the query arrives, the read can never find it. At 64 pairs with 16 buckets the mean load is 4, so overflow should be rare — but a skewed hash makes it common, and the eviction count in the JSON shows it.
+- Order loss: the hash has no position, so reversed copy — 36's stack win at 99.1%, 39's 84.1% — will be weak here. The positional embedding on values is a partial fix, not a real one. Do not gate on rcopy; report it as a known cost of the mechanism, the mirror image of 39's tradeoff (recall bought, reversal paid for).
+- Fixed-hash collisions: with frozen random hyperplanes, two keys the task needs to distinguish may collide by luck of the draw. If the bucket hit rate is low at 8 pairs with uniform occupancy, the hash itself is the problem, not the training — variant 2 (learned hash) is the answer to that, and if variant 2 also fails the mechanism is dead, not the seed.
+
+## What would falsify it (a test that could kill it)
+- Joint headline (mandatory): MQAR 2000 > flat transformer 46.7% AND the MQAR pair sweep at 4/8/16/32/64 pairs holds >=40% at 64 pairs. Both halves must hold. If MQAR beats flat but the sweep collapses below 40% at 64 pairs, it is 39 again with a different mechanism — killed as a recall candidate, same verdict as 37. If MQAR never beats flat, killed outright.
+- Bucket hit rate (mandatory diagnostic): the target key must be in the same bucket as the query (top-1 bucket hit) >=80% at 8 pairs. If the headline passes but the hit rate is low, the model is solving MQAR some other way (trunk memorisation, not the hash) and the mechanism claim is dead — the falsifier is about the hash working, not just the number.
+- Occupancy (mandatory diagnostic): no bucket may hold >50% of writes over a run; mean load must stay within 2x of uniform (4 per bucket at 64 pairs / 16 buckets). A collapsed hash kills the mechanism claim even if the headline passes.
+- Read-entropy check (mandatory, report it): mean read entropy inside the bucket, and the same ablation as 39 — replace the bucket read with zeros. The read must be load-bearing (ablation drops MQAR to near chance); if it isn't, the hash is decoration.
+- Copy / parity / switch / charlm (secondary, standard chain if the headline passes): copy 1500, parity 1000, switch 2000, charlm 1500. Do not kill on rcopy — the mechanism is expected to be weak there by design — but report it, and report parity (expected chance; a hash is not a counter).
+- Learned-hash variant (only if fixed-hash passes smoke but fails the headline on collisions): retrain with the projection learned. If the learned variant passes where the fixed one failed, the verdict is "hash works, needs learned projections" — a pass with a caveat, reported as such. If both fail, kill it.
+
+## Prototype plan
+- New architecture file, small: lsh.py + train_lsh.py in prototypes/torch_lab/, reusing the tasks.py harness and the flat-transformer trunk (d=64, same LR/optimizer as the baselines so the comparison is clean):
+  - Hash: key projection W_h (d -> 4 bits), fixed random normal, frozen; bucket id = bits of sign(W_h . key). 16 buckets, capacity 8, FIFO eviction within a bucket on overflow. Learned variant: W_h trained, same shape.
+  - Write: at each step, append (key, value + small positional embedding, position) to bucket hash(key). Keys come from the trunk hidden state through the same key projection 39 uses.
+  - Read: hash the query the same way, softmax over the bucket's items (query . key, temperature 1.0), weighted value sum, concatenated to the trunk hidden state. Empty bucket reads zero.
+  - Task heads: same per-task heads as 39/40, no head allowed to bypass the bucket read for retrieval tasks.
+- Tasks, steps, LR: MQAR 2000 + pair sweep (4/8/16/32/64), copy 1500, parity 1000, switch 2000, charlm 1500; AdamW, same LR as the flat transformer baseline. Headline first (MQAR + sweep), standard chain after if it passes.
+- Smoke test: copy 200 steps. Criteria: finite loss, above chance (6.25%), bucket occupancy roughly uniform (no bucket >50%), top-1 bucket hit rate >0.5. If occupancy collapses in the smoke test, the fixed hash is already dead and the prototype needs the learned variant before the headline run (report it — it weakens the clean claim).
+- Diagnostics: log bucket occupancy histogram, top-1 bucket hit rate, eviction count, read entropy inside the bucket, and the read-zero ablation numbers in the result JSON. A model that passes the headline with uniform buckets and a high hit rate is a different result from one that passes with a collapsed hash, and the numbers tell them apart.
+- Cost control: one small projection, no new parameters beyond the trunk + hash (~100k params, same order as 39/40). Local CPU throughout; no Kaggle needed. Build the prototype while the DNC chain runs on Kaggle; train after the CPU queue clears (nothing heavy is running locally right now — 41's chain is done).
+
+## Sources
+- Candidate 39 (Content-Addressed Stack Memory), ai-architectures/candidates/39-content-addressed-stack.md: TRADEOFF — MQAR 80.7% beats flat 46.7%, rcopy 84.1% misses the >=90% gate; pair sweep collapses 91.6/80.7/60.5/31.2/16.9% at 4/8/16/32/64 pairs; late key spread 0.0 in the MQAR run — the collapse this candidate is designed to avoid. Pop rate 0.0006 in smoke, stack saturates ~29/32.
+- Candidate 37 (Holographic Phase Memory), ai-architectures/candidates/37-holographic-phase-memory.md: KILLED as a recall candidate — MQAR 47.7% nominally beats flat, pair sweep collapses 58.8/47.7/28.1/11.9/4.3%; same failure shape, different mechanism.
+- Candidate 35 (Sorted-Key Memory), ai-architectures/candidates/35-sorted-key-memory.md: KILLED — MQAR 5.9%/7.4% (two independent runs), keys collapse late (0.338), pair sweep inverted. The key-collapse diagnostic borrowed here is 35's.
+- Candidate 41 (Stack + Register Composition), ai-architectures/candidates/41-stack-register-composition.md: KILLED 2026-11-16 — parity 100% at 16/32/64, rcopy 27.2%, MQAR 20.7%; read entropy collapsed 1.89 -> 0.37, stack depth 38.2 -> 11.4 — joint training doesn't compose at this scale. Cosmo's direction after the kill: fresh mechanism next, not another composition attempt; recall is the open hole. This candidate is that fresh mechanism.
+- DeltaNet pair sweep, ai-architectures/results/final-report.md: the original collapse shape this falsifier is written against.
+- Candidate 36 (Stack + Counter Machine), ai-architectures/candidates/36-stack-counter-machine.md: WEAKENED PASS — rcopy 99.1% vs flat 71.1% is the stack's win and the number 42 is expected to lose on; the tradeoff is stated up front, not discovered afterwards.
+- TRM+attn (candidate 19) and the flat transformer are the baselines — MQAR 85.3–86.5% vs 46.7%, ai-architectures/results/.
+
+## Result (fill in only after running it)
+

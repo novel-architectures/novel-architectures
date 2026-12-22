@@ -1,0 +1,60 @@
+{
+  "model": "shopf",
+  "task": "copy",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "key_dim": 16,
+  "val_dim": 16,
+  "top_k": 2,
+  "beta_fixed": null,
+  "train_len": null,
+  "params": 83218,
+  "final_train_loss": 1.2871614003181457,
+  "seconds": 50.3,
+  "mean_read_entropy": 0.5400493562920019,
+  "late_read_entropy": 0.5020547005697154,
+  "read_entropy_traj": [
+    0.605,
+    0.547,
+    0.507,
+    0.502
+  ],
+  "key_spread_traj": [
+    0.31,
+    0.326,
+    0.354,
+    0.337
+  ],
+  "mean_key_spread": 0.3316992111504078,
+  "late_key_spread": 0.33699487149715424,
+  "support_traj": [
+    1.98,
+    1.98,
+    1.98,
+    1.98
+  ],
+  "mean_support": 1.984375,
+  "late_support": 1.984375,
+  "beta_traj": [
+    1.0,
+    0.967,
+    0.976,
+    0.98
+  ],
+  "late_beta": 0.9800835847854614,
+  "heldout_accuracy": 0.6271484375,
+  "eval_loss": 1.2882007122039796,
+  "key_spread": 0.3416470065712929,
+  "read_support": 1.984375,
+  "read_entropy": 0.5119904881634284,
+  "beta": 0.9843303263187408,
+  "ablation_read": 0.06572265625,
+  "accuracy_dense": 0.63173828125,
+  "falsifier_stability": "OK",
+  "falsifier_key_spread": "OK",
+  "smoke_pass": false,
+  "smoke_support_ok": true,
+  "smoke_sparse_ge_dense": false
+}

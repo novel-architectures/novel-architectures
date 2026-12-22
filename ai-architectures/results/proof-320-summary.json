@@ -1,0 +1,583 @@
+{
+  "candidate": "320",
+  "steps": 8000,
+  "chosen_lr_per_arm": {
+    "plain": 0.0025,
+    "ternwide": 0.00125
+  },
+  "probes": {
+    "plain": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.640196560495428,
+        "steps": 400,
+        "clip": 0.225,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.598813047061449,
+        "steps": 400,
+        "clip": 0.1375,
+        "skipped": 0
+      }
+    ],
+    "ternwide": [
+      {
+        "lr": 0.00125,
+        "val_ppl": 4.383184602275621,
+        "steps": 400,
+        "clip": 0.3825,
+        "skipped": 0
+      },
+      {
+        "lr": 0.0025,
+        "val_ppl": 4.433703812883671,
+        "steps": 400,
+        "clip": 0.2475,
+        "skipped": 0
+      },
+      {
+        "lr": 0.000625,
+        "val_ppl": 4.500397431021977,
+        "steps": 400,
+        "clip": 0.8375,
+        "skipped": 0
+      }
+    ]
+  },
+  "headline_attempts": {
+    "plain": [
+      {
+        "lr": 0.0025,
+        "ok": true
+      }
+    ],
+    "ternwide": [
+      {
+        "lr": 0.00125,
+        "ok": true
+      }
+    ]
+  },
+  "meta": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "install_s": 5.3,
+    "install_rc": 0,
+    "fla_version": "0.6.2",
+    "triton": "3.6.0",
+    "fla_tril_precision_env": "ieee(default)"
+  },
+  "verify": {
+    "mechanism": "320 critic 8k tuned plain wd0.01 cosine vs tuned ternwide wd0.01 WSD, tail-avg primary both arms, 64-batch eval, unstaged decider",
+    "n_blocks": {
+      "plain": 6,
+      "ternwide": 6
+    },
+    "heads": {
+      "plain": 4,
+      "ternwide": 9
+    },
+    "stored_bytes": {
+      "plain": 3753282,
+      "ternwide": 3487536
+    },
+    "state_floats_per_head": {
+      "plain": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 4,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      },
+      "ternwide": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 9,
+        "total_floats_all_heads_layers": 110592,
+        "state_bytes_fp32": 442368,
+        "state_bytes_bf16": 221184,
+        "state_bytes_int8": 110592
+      }
+    },
+    "sched_plain_8000": {
+      "0": 0.01,
+      "100": 1.0,
+      "7200": 0.122581,
+      "8000": 0.1
+    },
+    "sched_ternwide_8000": {
+      "0": 0.01,
+      "100": 1.0,
+      "7200": 1.0,
+      "8000": 0.0
+    },
+    "wd_groups_ok": true,
+    "tail_snaps": [
+      6400,
+      6600,
+      6800,
+      7000,
+      7200,
+      7400,
+      7600,
+      7800,
+      8000
+    ],
+    "eval_batches": 64,
+    "equiv_fla_bf16_vs_old_fp32": {
+      "256_sigmoid": {
+        "out_max_abs": 0.006457865238189697,
+        "out_rel": 0.005007829517126083,
+        "grad_rel": [
+          0.0047383070923388,
+          0.004779213573783636,
+          0.004413186572492123,
+          0.004453635308891535,
+          0.005183358211070299
+        ]
+      },
+      "130_sigmoid": {
+        "out_max_abs": 0.004735708236694336,
+        "out_rel": 0.004944914486259222,
+        "grad_rel": [
+          0.004707281943410635,
+          0.004715138114988804,
+          0.004528419114649296,
+          0.004443304613232613,
+          0.005125836003571749
+        ]
+      }
+    },
+    "init_reproducible_per_arm": true,
+    "leak_plain": 0.0,
+    "rf_plain": [
+      0.7997575402259827,
+      0.039277587085962296,
+      0.010956615209579468
+    ],
+    "eval_smoke_plain": 1186.7192542457544,
+    "leak_ternwide": 0.0,
+    "rf_ternwide": [
+      0.8512629270553589,
+      0.031153634190559387,
+      0.014690160751342773
+    ],
+    "eval_smoke_ternwide": 1350.982914318608,
+    "leaky_worst": 2.5982980728149414,
+    "recall_sanity_untrained_plain": {
+      "recall_acc": 0.0,
+      "recall_ce": 7.104265213012695,
+      "chance_acc": 0.0008673026886383347,
+      "n_pairs": 16,
+      "n_queries_per_seq": 8,
+      "n_seq": 64,
+      "query_lag": "~160-190"
+    },
+    "latency_plain": {
+      "infer_batch1_ms_per_fwd": 16.32610559463501,
+      "infer_batch32_ms_per_fwd": 60.40470600128174
+    },
+    "recall_sanity_untrained_ternwide": {
+      "recall_acc": 0.0,
+      "recall_ce": 7.340381145477295,
+      "chance_acc": 0.0008673026886383347,
+      "n_pairs": 16,
+      "n_queries_per_seq": 8,
+      "n_seq": 64,
+      "query_lag": "~160-190"
+    },
+    "latency_ternwide": {
+      "infer_batch1_ms_per_fwd": 21.6264009475708,
+      "infer_batch32_ms_per_fwd": 145.04281282424927
+    }
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "plain": 0.11155638694763184,
+      "ternwide": 0.2918925722440084
+    },
+    "projected_total_s": 8220.01188993454,
+    "projected_hours": 2.283336636092928
+  },
+  "means": {
+    "plain": {
+      "val_ppl": 3.4057931185294397,
+      "tail_val_ppl": 3.379262886648821,
+      "tail_test_ppl": 3.479862952922288,
+      "per_seed_tail_val": [
+        3.375712483806136,
+        3.382813289491506
+      ],
+      "val_ppl10": 3.3636305318046746,
+      "post_train_leak": [
+        0.0,
+        0.0
+      ],
+      "test_ppl": 3.5119530744142837,
+      "per_seed_val": [
+        3.4007992033340018,
+        3.4107870337248776
+      ],
+      "per_seed_test": [
+        3.5053953432435185,
+        3.5185108055850485
+      ],
+      "lr": 0.0025,
+      "steps_executed": [
+        8000,
+        8000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16",
+      "val_ppl_at4000_midrun": [
+        3.5621411906150904,
+        3.5672013384976204
+      ],
+      "params": 1876641,
+      "d": 255,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 4,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      },
+      "clip_fraction": [
+        0.006875,
+        0.006875
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.1104,
+        0.1103
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.6334459015633911,
+      "alpha_mean": 0.6737453434616327,
+      "delta_out_rms": 0.8440683036266515,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "stored_bytes": 3753282.0,
+      "heads": 4,
+      "ternary": false,
+      "recall_probe_tail": [
+        {
+          "recall_acc": 0.0,
+          "recall_ce": 12.594444274902344,
+          "chance_acc": 0.0008673026886383347,
+          "n_pairs": 16,
+          "n_queries_per_seq": 8,
+          "n_seq": 64,
+          "query_lag": "~160-190"
+        },
+        {
+          "recall_acc": 0.001953125,
+          "recall_ce": 12.269173622131348,
+          "chance_acc": 0.0008673026886383347,
+          "n_pairs": 16,
+          "n_queries_per_seq": 8,
+          "n_seq": 64,
+          "query_lag": "~160-190"
+        }
+      ],
+      "latent_rms_per_block": [
+        [
+          0.09763789176940918,
+          0.11160211265087128,
+          0.12106653302907944,
+          0.13308116793632507,
+          0.1331096738576889,
+          0.1355155110359192
+        ],
+        [
+          0.09555802494287491,
+          0.11071530729532242,
+          0.12111781537532806,
+          0.12598736584186554,
+          0.1308959722518921,
+          0.13649050891399384
+        ]
+      ]
+    },
+    "ternwide": {
+      "val_ppl": 3.251717486658089,
+      "tail_val_ppl": 3.248487469454464,
+      "tail_test_ppl": 3.3376752254438977,
+      "per_seed_tail_val": [
+        3.24315749088396,
+        3.253817448024968
+      ],
+      "val_ppl10": 3.2151547269400016,
+      "post_train_leak": [
+        0.0,
+        0.0
+      ],
+      "test_ppl": 3.3414983842241925,
+      "per_seed_val": [
+        3.2466660533685494,
+        3.2567689199476284
+      ],
+      "per_seed_test": [
+        3.3467555810420735,
+        3.336241187406311
+      ],
+      "lr": 0.00125,
+      "steps_executed": [
+        8000,
+        8000
+      ],
+      "early_killed": false,
+      "scan": "fla_bf16+ternary_ste",
+      "val_ppl_at4000_midrun": [
+        3.5127646116633775,
+        3.507264875502737
+      ],
+      "params": 8697240,
+      "d": 576,
+      "state_floats_per_head": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 9,
+        "total_floats_all_heads_layers": 110592,
+        "state_bytes_fp32": 442368,
+        "state_bytes_bf16": 221184,
+        "state_bytes_int8": 110592
+      },
+      "clip_fraction": [
+        0.019125,
+        0.018875
+      ],
+      "skipped_steps": [
+        0,
+        0
+      ],
+      "s_per_step": [
+        0.2928,
+        0.2927
+      ],
+      "mlp_ratio": null,
+      "beta_mean": 0.6370869064703584,
+      "alpha_mean": 0.6958711710758507,
+      "delta_out_rms": 0.8877232964538659,
+      "mlp_ratio_per_block": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "stored_bytes": 3487536.0,
+      "heads": 9,
+      "ternary": true,
+      "recall_probe_tail": [
+        {
+          "recall_acc": 0.001953125,
+          "recall_ce": 12.676576614379883,
+          "chance_acc": 0.0008673026886383347,
+          "n_pairs": 16,
+          "n_queries_per_seq": 8,
+          "n_seq": 64,
+          "query_lag": "~160-190"
+        },
+        {
+          "recall_acc": 0.0,
+          "recall_ce": 11.538163185119629,
+          "chance_acc": 0.0008673026886383347,
+          "n_pairs": 16,
+          "n_queries_per_seq": 8,
+          "n_seq": 64,
+          "query_lag": "~160-190"
+        }
+      ],
+      "latent_rms_per_block": [
+        [
+          0.08938586711883545,
+          0.10036812722682953,
+          0.10713805258274078,
+          0.11168050765991211,
+          0.11441618949174881,
+          0.11800175160169601
+        ],
+        [
+          0.09058671444654465,
+          0.09989123046398163,
+          0.10792755335569382,
+          0.11226138472557068,
+          0.11539246886968613,
+          0.1169426366686821
+        ]
+      ]
+    }
+  },
+  "early_kill": {
+    "gate": "none (early-kill OFF, mandatory under WSD)",
+    "early_killed": false
+  },
+  "gap_plain_minus_ternwide_tail64": 0.1307754171943567,
+  "gap_raw64_secondary": 0.15407563187135054,
+  "per_seed_gap_tail64": [
+    0.13255499292217587,
+    0.12899584146653797
+  ],
+  "pass_band_gap_gt": 0.05,
+  "kill_era_gap_lt": 0.02,
+  "primary_metric": "tail_avg_val64",
+  "audit": {
+    "plain": {
+      "stored_bytes": 3753282,
+      "params": 1876641,
+      "state": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 4,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      },
+      "macs_per_token_est": 1872975,
+      "latency": {
+        "infer_batch1_ms_per_fwd": 16.32610559463501,
+        "infer_batch32_ms_per_fwd": 60.40470600128174
+      },
+      "train_s_per_step_timing": 0.11155638694763184
+    },
+    "ternwide": {
+      "stored_bytes": 3487536,
+      "params": 8697240,
+      "state": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 9,
+        "total_floats_all_heads_layers": 110592,
+        "state_bytes_fp32": 442368,
+        "state_bytes_bf16": 221184,
+        "state_bytes_int8": 110592
+      },
+      "macs_per_token_est": 8688960,
+      "latency": {
+        "infer_batch1_ms_per_fwd": 21.6264009475708,
+        "infer_batch32_ms_per_fwd": 145.04281282424927
+      },
+      "train_s_per_step_timing": 0.2918925722440084
+    },
+    "state_floats_ratio_tern_over_plain": 2.25,
+    "stored_bytes_ratio_tern_over_plain": 0.9291963673393047
+  },
+  "stored_bytes": {
+    "plain": 3753282,
+    "ternwide": 3487536
+  },
+  "plain263_reference_3000": 3.5083,
+  "historical_refs": {
+    "plain_fla_val": 3.5083,
+    "plain_old_scan_val": 3.5152,
+    "dp2_308_val": 3.4879,
+    "full309_val": 3.5354,
+    "hybrid64_311_val": 3.5072,
+    "mlp3_312_val": 3.5665,
+    "mlp6narrow_312_val": 3.4594,
+    "hier4_313_val": 3.7297,
+    "ternwide_314_val": 3.3976,
+    "fpwide_314_val": 3.3142,
+    "swiglu6_317_val": 3.4372,
+    "gelu6_317_val": 3.4525,
+    "ternwsd_318_val10": 3.3667,
+    "ternbase_318_val10": 3.3806,
+    "plain_319_tail64": 3.5306,
+    "plain_319_raw10": 3.5061
+  },
+  "spec": "320 critic 8k tuned plain wd0.01 cosine vs tuned ternwide wd0.01 WSD tail-avg primary 64-batch eval; PASS gap>0.05, KILL-ERA gap<0.02, WEAK between; unstaged decider, no early-kill.",
+  "verdict": "PASS",
+  "total_seconds": 7030.7
+}

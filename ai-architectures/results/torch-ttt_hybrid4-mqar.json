@@ -1,0 +1,14 @@
+{
+  "model": "ttt_hybrid4",
+  "task": "mqar",
+  "steps": 6000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 182979,
+  "final_train_loss": 2.5583380174636843,
+  "eval_loss": 2.5461543560028077,
+  "heldout_accuracy": 0.13828125,
+  "seconds": 890.9
+}

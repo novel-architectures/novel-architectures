@@ -1,0 +1,20 @@
+{
+  "model": "march",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "resumed_from": null,
+  "params": 100102,
+  "final_train_loss": 3.5597601413726805,
+  "eval_loss": 3.5766305208206175,
+  "heldout_accuracy": 0.0865234375,
+  "seconds": 896.2,
+  "ponder_tau": 0.0,
+  "mean_ponder_train": null,
+  "anchor_count": 3,
+  "null_rate": 0.9556390510665046,
+  "route_entropy": 0.1935891823636161
+}

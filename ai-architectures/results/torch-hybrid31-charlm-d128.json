@@ -1,0 +1,15 @@
+{
+  "model": "hybrid31",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "params": 661831,
+  "final_train_loss": 1.6064668154716493,
+  "eval_loss": 1.7855949997901917,
+  "heldout_accuracy": 0.47261962890625,
+  "seconds": 4244.2,
+  "val_perplexity": 5.963126951529688
+}

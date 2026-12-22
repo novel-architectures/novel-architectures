@@ -1,0 +1,57 @@
+{
+  "model": "diffusion",
+  "task": "parity",
+  "steps": 1000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "T": 16,
+  "remask": false,
+  "params": 121154,
+  "final_train_loss": 0.6932200479507447,
+  "heldout_accuracy": 0.5140625,
+  "seconds": 151.9,
+  "evals_by_T": {
+    "4": {
+      "heldout_accuracy": 0.5140625,
+      "mean_steps_to_full_unmask": 1.0,
+      "mean_final_remask_rate": 0.0,
+      "all_converged": true,
+      "per_step_confidence": [
+        0.504
+      ],
+      "per_step_remask_rate": [
+        0.0
+      ]
+    },
+    "16": {
+      "heldout_accuracy": 0.5140625,
+      "mean_steps_to_full_unmask": 1.0,
+      "mean_final_remask_rate": 0.0,
+      "all_converged": true,
+      "per_step_confidence": [
+        0.504
+      ],
+      "per_step_remask_rate": [
+        0.0
+      ]
+    },
+    "32": {
+      "heldout_accuracy": 0.5140625,
+      "mean_steps_to_full_unmask": 1.0,
+      "mean_final_remask_rate": 0.0,
+      "all_converged": true,
+      "per_step_confidence": [
+        0.504
+      ],
+      "per_step_remask_rate": [
+        0.0
+      ]
+    }
+  },
+  "converged": true,
+  "steps_to_full_unmask": 1.0,
+  "final_remask_rate": 0.0,
+  "falsifier_parity": "FAIL-global-consistency-story-wrong-at-toy-scale",
+  "falsifier_stability": "OK"
+}

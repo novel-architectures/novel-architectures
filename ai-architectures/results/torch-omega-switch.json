@@ -1,0 +1,14 @@
+{
+  "model": "omega",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 91458,
+  "final_train_loss": 3.913075575828552,
+  "eval_loss": 3.919057846069336,
+  "heldout_accuracy": 0.05546875,
+  "seconds": 510.9
+}

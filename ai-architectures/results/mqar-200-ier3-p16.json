@@ -1,0 +1,52 @@
+{
+  "model": "200-ier3-p16",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_pairs": 16,
+  "n_queries": 16,
+  "distinct": false,
+  "ier_model": "ier3",
+  "ier_n_steps": 3,
+  "ier_read_mode": "successor",
+  "ier_tau": [
+    44.56651306152344,
+    72.3739242553711
+  ],
+  "ier_gamma": [
+    0.31040194630622864,
+    0.1745477318763733
+  ],
+  "params": 99780,
+  "resumed_from": null,
+  "final_train_loss": 1.8804059386253358,
+  "eval_loss": 1.88322411775589,
+  "heldout_accuracy": 0.5421875,
+  "eval_loss_noisy": 2.0795616626739504,
+  "heldout_accuracy_noisy": 0.5033203125,
+  "diag_clean": {
+    "read_movement": 5.11559237773763,
+    "energy_grad_norm": 0.2784303892528442,
+    "gap_before": 0.9631174865095583,
+    "gap_after": 2.1518708004886156,
+    "gap_n": 18250,
+    "frac_no_correct_in_store": 0.10888671875,
+    "mode_collapse": 0.50576171875,
+    "n_queries_diag": 20480,
+    "distinct_queried_frac": 0.5970703125
+  },
+  "diag_noisy": {
+    "read_movement": 5.158845208864659,
+    "energy_grad_norm": 0.2822147505303292,
+    "gap_before": 0.43138745514334065,
+    "gap_after": 1.254634735551599,
+    "gap_n": 18250,
+    "frac_no_correct_in_store": 0.10888671875,
+    "mode_collapse": 0.43408203125,
+    "n_queries_diag": 20480,
+    "distinct_queried_frac": 0.5970703125
+  },
+  "seconds": 1622.3
+}

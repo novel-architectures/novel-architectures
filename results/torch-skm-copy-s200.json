@@ -1,0 +1,27 @@
+{
+  "model": "skm",
+  "task": "copy",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_slots": 64,
+  "evict": "farthest",
+  "flat_ablation": false,
+  "params": 77200,
+  "final_train_loss": 2.7011730337142943,
+  "eval_loss": 2.7007980346679688,
+  "heldout_accuracy": 0.12099609375,
+  "seconds": 102.9,
+  "key_std": 0.7241925112903118,
+  "early_key_std": 0.44603751599788666,
+  "late_key_std": 0.7708460092544556,
+  "key_std_traj": [
+    0.446,
+    0.924,
+    0.756,
+    0.771
+  ],
+  "mean_buffer_fill": 64.0,
+  "falsifier_stability": "OK"
+}

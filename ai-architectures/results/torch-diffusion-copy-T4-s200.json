@@ -1,0 +1,38 @@
+{
+  "model": "diffusion",
+  "task": "copy",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "T": 4,
+  "remask": false,
+  "params": 123856,
+  "final_train_loss": 1.3819317865371703,
+  "heldout_accuracy": 0.10625,
+  "seconds": 23.8,
+  "evals_by_T": {
+    "4": {
+      "heldout_accuracy": 0.10625,
+      "mean_steps_to_full_unmask": 4.0,
+      "mean_final_remask_rate": 0.0,
+      "all_converged": true,
+      "per_step_confidence": [
+        0.075,
+        0.078,
+        0.08,
+        0.08
+      ],
+      "per_step_remask_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "converged": true,
+  "steps_to_full_unmask": 4.0,
+  "final_remask_rate": 0.0,
+  "falsifier_stability": "OK"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Q-proof-204-lr-stability",
+  "schedule_steps": 16000,
+  "stop_after_step": 2000,
+  "legs": [
+    {
+      "leg_lr": 0.0035,
+      "result_name": "proof-204-lrstab-169c-d256-s16000-stop2000-lr3p5e-3-seed0.json",
+      "steps_total_schedule": 16000,
+      "stop_after_step": 2000,
+      "params_expected": 11063504,
+      "stable": true,
+      "diverged_at_step": null,
+      "steps_reached": 2000,
+      "steps_executed": 2001,
+      "final_train_loss": 1.3558151030540466,
+      "val_perplexity": 3.9704894803028297,
+      "test_perplexity": 4.120534901916857,
+      "params": 11063504,
+      "seconds": 9717.0,
+      "error": null,
+      "cumulative_steps_executed": 2001,
+      "eval_loss": 1.3788893818855286,
+      "backbone_params": 3717290,
+      "steady_s_per_step": 4.807,
+      "mean_super_chunks": 14.225,
+      "mean_chunk_length": 4.345795440673828
+    },
+    {
+      "leg_lr": 0.0025,
+      "result_name": "proof-204-lrstab-169c-d256-s16000-stop2000-lr2p5e-3-seed0.json",
+      "steps_total_schedule": 16000,
+      "stop_after_step": 2000,
+      "params_expected": 11063504,
+      "stable": true,
+      "diverged_at_step": null,
+      "steps_reached": 2000,
+      "steps_executed": 2001,
+      "final_train_loss": 1.3007399153709411,
+      "val_perplexity": 3.8199884255548073,
+      "test_perplexity": 3.934221444943143,
+      "params": 11063504,
+      "seconds": 9759.0,
+      "error": null,
+      "cumulative_steps_executed": 2001,
+      "eval_loss": 1.340247392654419,
+      "backbone_params": 3717290,
+      "steady_s_per_step": 4.827,
+      "mean_super_chunks": 13.275,
+      "mean_chunk_length": 4.318041229248047
+    }
+  ]
+}

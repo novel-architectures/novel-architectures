@@ -1,0 +1,1 @@
+{"code_file":"run_amp_fp16_wt2.py","dataset_sources":["charlesblob/arch-lab"],"enable_gpu":true,"enable_internet":false,"id":"charlesblob/arch-amp-fp16-wt2-d128","is_private":true,"kernel_type":"script","language":"python","title":"arch-amp-fp16-wt2-d128"}

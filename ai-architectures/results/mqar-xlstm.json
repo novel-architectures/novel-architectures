@@ -1,0 +1,26 @@
+{
+  "model": "xlstm",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_pairs": 8,
+  "n_queries": 8,
+  "lattice": true,
+  "causal_ttt": true,
+  "params": 330540,
+  "final_train_loss": 0.1306966269016266,
+  "eval_loss": 0.11595042422413826,
+  "heldout_accuracy": 0.9509765625,
+  "seconds": 1108.9,
+  "lattice_gate_means": [
+    0.4368,
+    0.4895,
+    0.6886,
+    0.0,
+    0.0
+  ],
+  "xlstm_gate_mean": 0.4037,
+  "xlstm_denom_mean": 6.6327
+}

@@ -1,0 +1,198 @@
+{
+  "candidate": "311",
+  "val_ppl_at1500_midrun": null,
+  "kind": "lrprobe",
+  "arm": "swa64",
+  "task": "charlm",
+  "steps": 600,
+  "steps_executed": 600,
+  "early_killed": false,
+  "diverged": false,
+  "schedule_steps": 3000,
+  "batch": 32,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.00125,
+  "warmup_steps": 100,
+  "lm_data": "wikitext2",
+  "params": 1876641,
+  "d": 255,
+  "H": 4,
+  "dk": 32,
+  "dv": 64,
+  "mixer_kinds": [
+    [
+      "swa",
+      64
+    ],
+    [
+      "swa",
+      64
+    ],
+    [
+      "swa",
+      64
+    ],
+    [
+      "swa",
+      64
+    ],
+    [
+      "swa",
+      64
+    ],
+    [
+      "swa",
+      64
+    ]
+  ],
+  "chunk": 16,
+  "scan": "6xswa64_rope_fp32softmax",
+  "state_floats_per_head": {
+    "per_layer_per_head": [
+      6144,
+      6144,
+      6144,
+      6144,
+      6144,
+      6144
+    ],
+    "avg_per_head": 6144.0,
+    "max_per_head": 6144
+  },
+  "val_eval_loss": 1.4666242957115174,
+  "val_perplexity": 4.334578162077329,
+  "val_accuracy": 0.5723876953125,
+  "test_eval_loss": 1.4970600247383117,
+  "test_perplexity": 4.468532365011399,
+  "test_accuracy": 0.56571044921875,
+  "val_bucket_ce": [
+    1.5076796293258667,
+    1.4657634615898132,
+    1.4461031913757325,
+    1.446950900554657
+  ],
+  "final_train_loss": 1.4727886343002319,
+  "train_val_gap": -0.0061643385887144575,
+  "clip_fraction": 0.09,
+  "skipped_steps": 0,
+  "grad_norm_mean": 0.8015960784256458,
+  "grad_norm_max": 6.964501857757568,
+  "train_seconds": 46.0,
+  "s_per_step": 0.0767,
+  "chars_seen": 4915200,
+  "device": "Tesla T4",
+  "gate_mean_per_block": [
+    0.23341328799724578,
+    0.24484119713306426,
+    0.2570288598537445,
+    0.2567108303308487,
+    0.26085956692695617,
+    0.2887241244316101
+  ],
+  "gate_sat_per_block": [
+    0.30576095581054685,
+    0.22974605560302735,
+    0.18819952011108398,
+    0.20476226806640624,
+    0.2338808536529541,
+    0.19247612953186036
+  ],
+  "branch_ratio_per_block": [
+    9.8057692527771,
+    0.5484337091445923,
+    0.45587635338306426,
+    0.4463568240404129,
+    0.4747543543577194,
+    0.6233492910861969
+  ],
+  "stream_rms_per_block": [
+    0.5157020270824433,
+    0.5937647581100464,
+    0.6700151205062866,
+    0.7540586709976196,
+    0.8646234393119812,
+    1.1658674001693725
+  ],
+  "beta_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "beta_std_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "beta_max_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "beta_frac_gt1_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "gamma_mean_per_block": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612
+  ],
+  "alpha_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "state_fro_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "attn_dist_per_block": [
+    2.3092025756835937,
+    3.5816952705383303,
+    5.976781368255615,
+    2.872508668899536,
+    1.6726868629455567,
+    4.066493892669678
+  ],
+  "key_cos_abs_per_block": [
+    0.7055521070957184,
+    0.6832940995693206,
+    0.5597954094409943,
+    0.7046018362045288,
+    0.7390407085418701,
+    0.6042595982551575
+  ],
+  "delta_out_rms_per_block": [
+    1.5008832216262817,
+    0.8293328046798706,
+    0.8221895098686218,
+    0.9128457963466644,
+    1.0384034156799316,
+    1.070477294921875
+  ],
+  "emb_rms": 0.03993391618132591
+}

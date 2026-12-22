@@ -1,0 +1,1 @@
+arch-transformer-wt2-d1984  # Matrix 31 B1, pushed Nov 21 ~10:30 EST, kernel v1, expected result results/torch-transformer-charlm-d1984-wt2.json

@@ -1,0 +1,19 @@
+{
+  "model": "act_trm_attn",
+  "task": "mqar",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "params": 108417,
+  "final_train_loss": 3.9082495546340943,
+  "eval_loss": 3.888572406768799,
+  "heldout_accuracy": 0.06875,
+  "seconds": 54.1,
+  "ponder_tau": 0.01,
+  "mean_ponder_train": 2.3397483229637146,
+  "halt_frac_step1": 0.09818750023841857,
+  "z_delta": 0.990113377571106
+}

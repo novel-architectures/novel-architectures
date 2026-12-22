@@ -1,0 +1,70 @@
+{
+  "candidate": 206,
+  "arm": "sparse",
+  "task": "charlm",
+  "steps": 100,
+  "steps_executed": 100,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "sparse 5L d64 MLP512 k32 tied head",
+  "params": 505344,
+  "val_eval_loss": 3.0047496795654296,
+  "val_perplexity": 20.18116370598655,
+  "val_accuracy": 0.203564453125,
+  "test_eval_loss": 3.019615960121155,
+  "test_perplexity": 20.483423721919504,
+  "test_accuracy": 0.2046875,
+  "val_bucket_ce": [
+    3.0348495960235597,
+    2.9967451810836794,
+    3.0036772966384886,
+    2.9837266206741333
+  ],
+  "final_train_loss": 3.087879958152771,
+  "clip_fraction": 0.17,
+  "grad_norm_mean": 0.627252361625433,
+  "grad_norm_max": 2.723555088043213,
+  "mechanism_failure": false,
+  "dead_fraction_at_step100": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.001953125
+  ],
+  "diagnostics": {
+    "dead_fraction_cumulative_per_layer": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dead_fraction_cumulative_max": 0.0,
+    "dead_fraction_batch_per_layer": [
+      0.7890625,
+      0.78515625,
+      0.814453125,
+      0.826171875,
+      0.830078125
+    ],
+    "max_abs_preact_per_layer": [
+      7.596078395843506,
+      5.85994291305542,
+      4.57394552230835,
+      4.339110374450684,
+      4.493682384490967
+    ],
+    "firing_overlap_mean": 0.6512578248977661,
+    "firing_overlap_same_char": 0.8614241242408752,
+    "firing_overlap_diff_char": 0.6354049921035767,
+    "random_overlap_chance": 0.0625
+  },
+  "train_seconds": 40.9,
+  "s_per_step": 0.4088,
+  "chars_seen": 204800
+}

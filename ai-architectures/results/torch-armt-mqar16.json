@@ -1,0 +1,15 @@
+{
+  "model": "armt",
+  "task": "mqar16",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 124996,
+  "final_train_loss": 3.7421251726150513,
+  "eval_loss": 3.740495729446411,
+  "heldout_accuracy": 0.0828125,
+  "seconds": 1011.1,
+  "write_beta": 0.01450843270868063
+}

@@ -1,0 +1,15 @@
+{
+  "model": "trm_attn",
+  "task": "modadd",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 112738,
+  "final_train_loss": 1.429983308315277,
+  "eval_loss": 3.5450714588165284,
+  "heldout_accuracy": 0.39375,
+  "seconds": 87.4,
+  "z_delta": 2.1713504791259766
+}

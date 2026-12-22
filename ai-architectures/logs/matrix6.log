@@ -1,0 +1,35 @@
+=== transformer mqar 2000 d128 ===
+{"model": "transformer", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 413248, "final_train_loss": 1.2956015658378601, "eval_loss": 1.2729957938194274, "heldout_accuracy": 0.648828125, "seconds": 351.0}
+=== ttt_hybrid mqar 2000 d128 ===
+{"model": "ttt_hybrid", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 363585, "final_train_loss": 2.8505935287475586, "eval_loss": 2.8527085304260256, "heldout_accuracy": 0.1390625, "seconds": 320.6}
+=== hybrid31 mqar 2000 d128 lr5e-4 ===
+{"model": "hybrid31", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 661574, "final_train_loss": 3.0012156772613525, "eval_loss": 2.9754595041275023, "heldout_accuracy": 0.1328125, "seconds": 1060.9}
+=== deltanet mqar 2000 d128 lr5e-4 ===
+{"model": "deltanet", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 314436, "final_train_loss": 3.371732439994812, "eval_loss": 3.328012776374817, "heldout_accuracy": 0.13125, "seconds": 604.9}
+=== MATRIX6 BATCH1 DONE ===
+=== transformer charlm 1500 d128 ===
+=== transformer charlm 1500 d128 (retry) ===
+{"model": "transformer", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 413505, "final_train_loss": 1.904604525566101, "eval_loss": 2.050398278236389, "heldout_accuracy": 0.39549560546875, "seconds": 1218.0, "val_perplexity": 7.770995508435442}
+=== RETRY1 DONE ===
+=== ttt_hybrid charlm 1500 d128 ===
+{"model": "ttt_hybrid", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 363842, "final_train_loss": 1.0596955442428588, "eval_loss": 1.1781725764274598, "heldout_accuracy": 0.6300048828125, "seconds": 1089.3, "val_perplexity": 3.248432513402669}
+=== BATCH2B DONE ===
+=== hybrid31 charlm 1500 d128 lr5e-4 ===
+{"model": "hybrid31", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 128, "chunk": 16, "params": 661831, "final_train_loss": 1.6064668154716493, "eval_loss": 1.7855949997901917, "heldout_accuracy": 0.47261962890625, "seconds": 4244.2, "val_perplexity": 5.963126951529688}
+=== BATCH3 DONE ===
+=== ttt_hybrid mqar 6000 ===
+{"model": "ttt_hybrid", "task": "mqar", "steps": 6000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 99905, "final_train_loss": 2.6071359634399416, "eval_loss": 2.5957433223724364, "heldout_accuracy": 0.14609375, "seconds": 498.5}
+=== ttt_hybrid4 mqar 6000 ===
+{"model": "ttt_hybrid4", "task": "mqar", "steps": 6000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 182979, "final_train_loss": 2.5583380174636843, "eval_loss": 2.5461543560028077, "heldout_accuracy": 0.13828125, "seconds": 890.9}
+=== bounded_surprise mqar 6000 lr5e-4 ===
+{"model": "bounded_surprise", "task": "mqar", "steps": 6000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 95816, "final_train_loss": 3.310622897148132, "eval_loss": 3.286519241333008, "heldout_accuracy": 0.1248046875, "seconds": 1563.9}
+=== BATCH4 DONE ===
+=== ttt chunk8 charlm 1500 ===
+{"model": "ttt_fastweight", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 8, "params": 91587, "final_train_loss": 1.3132535243034362, "eval_loss": 1.398438858985901, "heldout_accuracy": 0.5420166015625, "seconds": 566.8, "val_perplexity": 4.0488741668737}
+=== ttt chunk32 charlm 1500 ===
+{"model": "ttt_fastweight", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 32, "params": 91587, "final_train_loss": 1.9277046346664428, "eval_loss": 2.0004777312278748, "heldout_accuracy": 0.36414794921875, "seconds": 427.7, "val_perplexity": 7.392586925099436}
+=== ttt chunk8 mqar 2000 ===
+{"model": "ttt_fastweight", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 8, "params": 91458, "final_train_loss": 3.4610356855392457, "eval_loss": 3.4272099494934083, "heldout_accuracy": 0.1208984375, "seconds": 186.6}
+=== ttt chunk32 mqar 2000 ===
+{"model": "ttt_fastweight", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 32, "params": 91458, "final_train_loss": 3.691939506530762, "eval_loss": 3.6859376668930053, "heldout_accuracy": 0.0611328125, "seconds": 148.2}
+=== BATCH5 DONE ===

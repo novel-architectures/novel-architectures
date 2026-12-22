@@ -1,0 +1,52 @@
+{
+  "model": "reset",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_pairs": 8,
+  "n_queries": 8,
+  "lattice": true,
+  "causal_ttt": true,
+  "params": 368745,
+  "final_train_loss": 0.1298626872897148,
+  "eval_loss": 0.11970808282494545,
+  "heldout_accuracy": 0.948828125,
+  "seconds": 984.2,
+  "lattice_gate_means": [
+    0.4375,
+    0.4322,
+    0.4864,
+    0.0,
+    0.0
+  ],
+  "lattice_b10": [
+    [
+      0.4375,
+      0.258,
+      0.1426
+    ],
+    [
+      0.4322,
+      0.2978,
+      0.2231
+    ],
+    [
+      0.4864,
+      0.4421,
+      0.4343
+    ],
+    [
+      0.0,
+      null,
+      null
+    ],
+    [
+      0.0,
+      null,
+      null
+    ]
+  ],
+  "ttt_recon_loss": 0.5746
+}

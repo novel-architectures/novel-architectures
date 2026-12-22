@@ -1,0 +1,18 @@
+{
+  "model": "gdn2",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.0005,
+  "chunk": 16,
+  "params": 97874,
+  "final_train_loss": 1.7152376675605774,
+  "eval_loss": 1.7066115140914917,
+  "heldout_accuracy": 0.39658203125,
+  "seconds": 1050.9,
+  "gate_corr": 0.13788080215454102,
+  "erase_mean": 0.10682044923305511,
+  "write_mean": 0.1294698417186737
+}

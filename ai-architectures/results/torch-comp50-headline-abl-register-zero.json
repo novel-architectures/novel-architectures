@@ -1,0 +1,21 @@
+{
+  "model": "comp50",
+  "checkpoint": "/home/hatch/workspace/c50work/comp50-headline.pt",
+  "ablation": "register-zero",
+  "batch": 64,
+  "seconds": 2.3,
+  "parity_by_len": {
+    "16": 0.51875,
+    "32": 0.4859375,
+    "64": 0.484375
+  },
+  "heldout_accuracy_rcopy": 0.22978515625,
+  "eval_loss_rcopy": 2.148312783241272,
+  "heldout_accuracy_mqar": 0.296875,
+  "eval_loss_mqar": 2.595242476463318,
+  "heldout_accuracy": {
+    "parity": 0.51875,
+    "rcopy": 0.22978515625,
+    "mqar": 0.296875
+  }
+}

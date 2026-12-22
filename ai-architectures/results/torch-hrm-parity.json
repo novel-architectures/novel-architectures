@@ -1,0 +1,16 @@
+{
+  "model": "hrm",
+  "task": "parity",
+  "steps": 1000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 100354,
+  "final_train_loss": 0.6936258780956268,
+  "eval_loss": 0.6942041039466857,
+  "heldout_accuracy": 0.4859375,
+  "seconds": 614.3,
+  "slow_delta": 71.30033588409424,
+  "fast_delta": 23.02906388706631
+}

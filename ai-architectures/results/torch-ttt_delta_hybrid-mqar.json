@@ -1,0 +1,14 @@
+{
+  "model": "ttt_delta_hybrid",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 183237,
+  "final_train_loss": 2.7522137928009034,
+  "eval_loss": 2.7154940366744995,
+  "heldout_accuracy": 0.219921875,
+  "seconds": 631.0
+}

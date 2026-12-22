@@ -1,0 +1,20 @@
+{
+  "model": "sleep_replay",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 91587,
+  "final_train_loss": 1.6248398160934447,
+  "eval_loss": 1.7023318529129028,
+  "heldout_accuracy": 0.43262939453125,
+  "seconds": 65.9,
+  "device": "cuda",
+  "cuda": true,
+  "val_perplexity": 5.486726725870773,
+  "sleep_gain": 0.5976409912109375,
+  "slow_norm": 0.8142465949058533
+}

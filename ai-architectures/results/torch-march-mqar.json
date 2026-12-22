@@ -1,0 +1,20 @@
+{
+  "model": "march",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "resumed_from": null,
+  "params": 100102,
+  "final_train_loss": 3.4184450054168702,
+  "eval_loss": 3.4302029609680176,
+  "heldout_accuracy": 0.119140625,
+  "seconds": 961.5,
+  "ponder_tau": 0.0,
+  "mean_ponder_train": null,
+  "anchor_count": 3,
+  "null_rate": 0.8525562040946063,
+  "route_entropy": 0.44508812708013196
+}

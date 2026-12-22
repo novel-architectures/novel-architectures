@@ -1,0 +1,13 @@
+{
+  "code_file": "run_trm_ttt_wt103_s1.py",
+  "dataset_sources": [
+    "charlesblob/arch-lab"
+  ],
+  "enable_gpu": true,
+  "enable_internet": false,
+  "id": "charlesblob/arch-trm-ttt-wt103-d128-s1",
+  "is_private": true,
+  "kernel_type": "script",
+  "language": "python",
+  "title": "arch-trm-ttt-wt103-d128-s1"
+}

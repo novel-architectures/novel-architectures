@@ -1,0 +1,76 @@
+{
+  "model": "load74",
+  "task": "copy",
+  "steps": 60,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "key_dim": 16,
+  "val_dim": 16,
+  "top_k": 8,
+  "beta_fixed": null,
+  "alpha_init": 0.5,
+  "lambda_contrastive": 0.0,
+  "hops": 1,
+  "whiten": "on",
+  "device": "cpu",
+  "train_pairs": null,
+  "train_pairs_list": null,
+  "lambda_orth": 0.0,
+  "orth_fro_start": 2.680415630340576,
+  "orth_fro_end": 2.666167736053467,
+  "mean_orth_loss": null,
+  "train_len": null,
+  "params": 91924,
+  "final_train_loss": 1.6650018978118897,
+  "seconds": 40.2,
+  "resumed_from": null,
+  "mean_contrastive_loss": null,
+  "late_contrastive_loss": null,
+  "mean_read_entropy": 1.244625225357595,
+  "late_read_entropy": 1.2656407854228746,
+  "read_entropy_traj": [
+    1.224,
+    1.266
+  ],
+  "key_spread_traj": [
+    0.292,
+    0.315
+  ],
+  "mean_key_spread": 0.30327942222356796,
+  "late_key_spread": 0.31502819061279297,
+  "support_traj": [
+    7.56,
+    7.56
+  ],
+  "mean_support": 7.5625,
+  "late_support": 7.5625,
+  "beta_traj": [
+    1.0,
+    0.96
+  ],
+  "late_beta": 0.9603339433670044,
+  "alpha_traj": [
+    0.5,
+    0.476
+  ],
+  "late_alpha": 0.4757273346185684,
+  "beta_eff_traj": [
+    3.312,
+    3.073
+  ],
+  "late_beta_eff": 3.073265329003334,
+  "heldout_accuracy": 0.5484375,
+  "eval_loss": 1.461692202091217,
+  "key_spread": 0.32491412609815595,
+  "read_support": 7.5625,
+  "expected_support": 7.5625,
+  "read_entropy": 1.2779705892724451,
+  "beta": 0.9588131308555603,
+  "alpha": 0.4747951477766037,
+  "beta_eff": 3.064264666289091,
+  "ablation_read": 0.06142578125,
+  "accuracy_dense": 0.54853515625,
+  "falsifier_stability": "OK",
+  "falsifier_key_spread": "OK"
+}

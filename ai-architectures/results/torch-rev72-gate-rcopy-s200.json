@@ -1,0 +1,38 @@
+{
+  "model": "rev72",
+  "candidate": 72,
+  "stage": "gate",
+  "stage_task": "rcopy",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "vocab": 16,
+  "params": 52047,
+  "seconds": 12.5,
+  "final_train_loss_rcopy": 2.1978689336776736,
+  "heldout_accuracy_rcopy": 0.24970703125,
+  "eval_loss_rcopy": 2.1697611808776855,
+  "antidiag_mass": 0.07467579171061516,
+  "antidiag_mass_other_input_positions": 0.04049116335809231,
+  "bias_argmax_s": 63,
+  "bias_at_63": 0.3295438289642334,
+  "bias_mean_abs": 0.15326647460460663,
+  "bias_top5_s": [
+    63,
+    31,
+    35,
+    32,
+    33
+  ],
+  "bias_top5_values": [
+    0.33,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "smoke_pass": true,
+  "smoke_rcopy_gt_chance": true,
+  "smoke_mass_gt_chance": true
+}

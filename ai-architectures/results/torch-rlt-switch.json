@@ -1,0 +1,15 @@
+{
+  "model": "rlt",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 91585,
+  "final_train_loss": 3.287455859184265,
+  "eval_loss": 3.2628673315048218,
+  "heldout_accuracy": 0.1103515625,
+  "seconds": 202.9,
+  "feedback_scale": 0.7815529108047485
+}

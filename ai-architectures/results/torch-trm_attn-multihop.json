@@ -1,0 +1,16 @@
+{
+  "model": "trm_attn",
+  "task": "multihop",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 108352,
+  "final_train_loss": 3.1605266427993772,
+  "eval_loss": 3.170383930206299,
+  "heldout_accuracy": 0.108984375,
+  "seconds": 288.4,
+  "heldout_accuracy_shuffled": 0.10234375,
+  "z_delta": 1.3940058946609497
+}

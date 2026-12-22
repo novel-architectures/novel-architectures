@@ -1,0 +1,19 @@
+{
+  "model": "memreasoner",
+  "task": "multihop",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 89536,
+  "final_train_loss": 2.5811398363113405,
+  "eval_loss": 2.5566544055938722,
+  "heldout_accuracy": 0.16171875,
+  "seconds": 150.7,
+  "heldout_accuracy_shuffled": 0.16171875,
+  "hop_entropy": [
+    0.115061916410923,
+    0.012106887996196747
+  ]
+}

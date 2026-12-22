@@ -1,0 +1,18 @@
+{
+  "model": "memreasoner",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 89536,
+  "final_train_loss": 3.083304286003113,
+  "eval_loss": 3.090421271324158,
+  "heldout_accuracy": 0.11953125,
+  "seconds": 162.0,
+  "hop_entropy": [
+    0.22236475348472595,
+    0.03206312283873558
+  ]
+}

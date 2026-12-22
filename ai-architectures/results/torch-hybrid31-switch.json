@@ -1,0 +1,14 @@
+{
+  "model": "hybrid31",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 183366,
+  "final_train_loss": 3.499614772796631,
+  "eval_loss": 3.5258700847625732,
+  "heldout_accuracy": 0.0833984375,
+  "seconds": 813.2
+}

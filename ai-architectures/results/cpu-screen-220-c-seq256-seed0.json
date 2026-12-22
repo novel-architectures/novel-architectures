@@ -1,0 +1,88 @@
+{
+  "candidate": 220,
+  "arm": "uniform",
+  "task": "charlm",
+  "steps": 200,
+  "steps_executed": 200,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "uniform dynamic-kernel conv K=4 k2 dil1 6L d116 GELU proj tied head",
+  "params": 868284,
+  "val_eval_loss": 2.0754624605178833,
+  "val_perplexity": 7.968230599133931,
+  "val_accuracy": 0.404345703125,
+  "test_eval_loss": 2.0997619152069094,
+  "test_perplexity": 8.1642259031224,
+  "test_accuracy": 0.39755859375,
+  "val_bucket_ce": [
+    2.115398621559143,
+    2.063650369644165,
+    2.043617010116577,
+    2.079184114933014
+  ],
+  "alpha_entropy_per_block": [
+    1.3862944841384888,
+    1.3862944841384888,
+    1.3862944841384888,
+    1.3862944841384888,
+    1.3862944841384888,
+    1.3862944841384888
+  ],
+  "alpha_usage_per_block": [
+    [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ]
+  ],
+  "alpha_max_per_block": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "final_train_loss": 2.109629511833191,
+  "clip_fraction": 0.085,
+  "grad_norm_mean": 0.6756792324781418,
+  "grad_norm_max": 5.084089279174805,
+  "train_seconds": 18.1,
+  "s_per_step": 0.0904,
+  "chars_seen": 409600
+}

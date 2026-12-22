@@ -1,0 +1,21 @@
+{
+  "model": "dnc_n16",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.0005,
+  "params": 42120,
+  "final_train_loss": 3.6087824630737306,
+  "eval_loss": 3.582885718345642,
+  "heldout_accuracy": 0.106640625,
+  "seconds": 417.4,
+  "device": "cuda",
+  "cuda": true,
+  "read_entropy": 2.525846395492554,
+  "alloc_gate": 0.9611277484893799,
+  "free_gate": 0.05014763802289963,
+  "linkage_use": 0.029801244963891804
+}

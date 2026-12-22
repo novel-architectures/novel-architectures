@@ -1,0 +1,5 @@
+=== deltanet mqar 6000 lr5e-4 ===
+{"model": "deltanet", "task": "mqar", "steps": 6000, "batch": 64, "seed": 0, "d": 64, "params": 91716, "final_train_loss": 3.308988289833069, "eval_loss": 3.2992648839950562, "heldout_accuracy": 0.1298828125, "seconds": 1525.9}
+=== transformer mqar 6000 ===
+{"model": "transformer", "task": "mqar", "steps": 6000, "batch": 64, "seed": 0, "d": 64, "params": 108352, "final_train_loss": 1.598901970386505, "eval_loss": 1.5713620901107788, "heldout_accuracy": 0.581640625, "seconds": 509.4}
+=== MATRIX4 DONE ===

@@ -1,0 +1,13 @@
+{
+  "model": "transformer",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "params": 102160,
+  "final_train_loss": 0.5461391586065293,
+  "eval_loss": 0.5640257060527801,
+  "heldout_accuracy": 0.803125,
+  "seconds": 289.7
+}

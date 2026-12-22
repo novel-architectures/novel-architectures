@@ -1,0 +1,15 @@
+{
+  "model": "omega",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 91587,
+  "final_train_loss": 2.052304708957672,
+  "eval_loss": 2.1836625576019286,
+  "heldout_accuracy": 0.35994873046875,
+  "seconds": 1967.2,
+  "val_perplexity": 8.878765771089435
+}

@@ -1,0 +1,23 @@
+{
+  "chunk": 1,
+  "of": 4,
+  "lr": 0.0025,
+  "result_name": "proof-204-169c-d256-s16000-lr2p5e-3-seed0-chunk1.json",
+  "steps_total": 16000,
+  "stop_after_step": 4000,
+  "stopped_at_step": 4000,
+  "resumed_from": null,
+  "steps_executed": 4001,
+  "cumulative_steps_executed": 4001,
+  "checkpoint_file": "hnet2-charlm-d256-hgrn2-enc-bounds-loop-unshared-loop-enc1-enc1-vector-mlstm-pass2-decloop-unshared-seq256-step4000.pt",
+  "checkpoint_sha256": "9bcad43c945bda93243a45339601b1bdbdb8537f9cecdeba521ed2dbf4f7ce16",
+  "checkpoint_bytes": 133379443,
+  "params": 11063504,
+  "backbone_params": 3717290,
+  "val_perplexity": 3.5918474746041804,
+  "test_perplexity": 3.7000866908398873,
+  "final_train_loss": 1.2222531580924987,
+  "seconds": 19153.8,
+  "steady_s_per_step": 4.763,
+  "mean_super_chunks": 13.4125
+}

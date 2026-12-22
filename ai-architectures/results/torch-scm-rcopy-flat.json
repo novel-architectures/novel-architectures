@@ -1,0 +1,1 @@
+{"model": "transformer", "task": "rcopy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "params": 102160, "final_train_loss": 0.825260922908783, "eval_loss": 0.8198402523994446, "heldout_accuracy": 0.7109375, "seconds": 59.6, "note": "flat-transformer baseline for SCM reversed copy", "source": "kaggle kernel andyrew09/scm-headline-chain stdout (no file written by kernel)"}

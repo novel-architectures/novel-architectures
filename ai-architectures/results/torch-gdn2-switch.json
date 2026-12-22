@@ -1,0 +1,18 @@
+{
+  "model": "gdn2",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.0005,
+  "chunk": 16,
+  "params": 104066,
+  "final_train_loss": 3.5371958732604982,
+  "eval_loss": 3.553487515449524,
+  "heldout_accuracy": 0.0802734375,
+  "seconds": 561.3,
+  "gate_corr": -0.022604871541261673,
+  "erase_mean": 0.05246875435113907,
+  "write_mean": 0.21052727103233337
+}

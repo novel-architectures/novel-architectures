@@ -1,0 +1,13 @@
+{
+  "code_file": "run_comp85_wt2.py",
+  "dataset_sources": [
+    "charlesblob/arch-lab"
+  ],
+  "enable_gpu": true,
+  "enable_internet": false,
+  "id": "charlesblob/arch-comp85-wt2-d1536",
+  "is_private": true,
+  "kernel_type": "script",
+  "language": "python",
+  "title": "arch-comp85-wt2-d1536"
+}

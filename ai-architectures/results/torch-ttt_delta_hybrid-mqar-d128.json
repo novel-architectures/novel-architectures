@@ -1,0 +1,17 @@
+{
+  "model": "ttt_delta_hybrid",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 661317,
+  "final_train_loss": NaN,
+  "eval_loss": NaN,
+  "heldout_accuracy": 0.01796875,
+  "seconds": 119.1,
+  "device": "cuda",
+  "cuda": true
+}

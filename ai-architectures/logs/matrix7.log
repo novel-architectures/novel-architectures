@@ -1,0 +1,31 @@
+=== rlt parity 1000 ===
+{"model": "rlt", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 83587, "final_train_loss": 0.6936775147914886, "eval_loss": 0.6941880822181702, "heldout_accuracy": 0.4859375, "seconds": 1027.7, "feedback_scale": 0.13760535418987274}
+=== trm parity 1000 ===
+{"model": "trm", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 50370, "final_train_loss": 0.6934261178970337, "eval_loss": 0.6944242238998413, "heldout_accuracy": 0.4828125, "seconds": 639.7, "z_delta": 1.646410346031189}
+=== rlt parity-gen train16 ===
+{"model": "rlt", "task": "parity-length-generalisation", "train_len": 16, "steps": 1500, "lr": 0.002, "params": 83587, "accuracy_by_length": {"16": 0.5188, "24": 0.5203, "32": 0.4859, "48": 0.475, "64": 0.4844}, "seconds": 107.6}
+=== trm parity-gen train16 ===
+{"model": "trm", "task": "parity-length-generalisation", "train_len": 16, "steps": 1500, "lr": 0.002, "params": 50370, "accuracy_by_length": {"16": 0.4953, "24": 0.5031, "32": 0.4828, "48": 0.4969, "64": 0.5}, "seconds": 130.5}
+=== trm parity 1000 eval_r6 ===
+{"model": "trm", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 50370, "final_train_loss": 0.6934261178970337, "eval_loss": 0.6945850551128387, "heldout_accuracy": 0.4828125, "seconds": 149.2, "z_delta": 1.622799277305603}
+=== trm parity 1000 eval_r1 ===
+{"model": "trm", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 50370, "final_train_loss": 0.6934261178970337, "eval_loss": 0.6940644681453705, "heldout_accuracy": 0.4828125, "seconds": 149.9, "z_delta": 1.7776747941970825}
+=== rlt mqar 2000 ===
+{"model": "rlt", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 91585, "final_train_loss": 3.191251311302185, "eval_loss": 3.1572214365005493, "heldout_accuracy": 0.1224609375, "seconds": 186.7, "feedback_scale": 0.7432081699371338}
+=== trm mqar 2000 ===
+{"model": "trm", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 58368, "final_train_loss": 1.8194348907470703, "eval_loss": 1.8433090209960938, "heldout_accuracy": 0.5669921875, "seconds": 233.3, "z_delta": 1.1430213451385498}
+=== rlt copy 1500 ===
+{"model": "rlt", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 85393, "final_train_loss": 0.7898842203617096, "eval_loss": 0.7905878245830535, "heldout_accuracy": 0.7294921875, "seconds": 327.5, "feedback_scale": 0.9530000686645508}
+=== trm copy 1500 ===
+{"model": "trm", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 52176, "final_train_loss": 0.4676312357187271, "eval_loss": 0.4742693692445755, "heldout_accuracy": 0.8404296875, "seconds": 398.4, "z_delta": 1.1301900148391724}
+=== rlt switch 2000 ===
+{"model": "rlt", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 91585, "final_train_loss": 3.287455859184265, "eval_loss": 3.2628673315048218, "heldout_accuracy": 0.1103515625, "seconds": 202.9, "feedback_scale": 0.7815529108047485}
+=== trm switch 2000 ===
+{"model": "trm", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 58368, "final_train_loss": 2.243187623023987, "eval_loss": 2.212351417541504, "heldout_accuracy": 0.3146484375, "seconds": 247.6, "z_delta": 1.1788487434387207}
+=== trm switch 2000 eval_r6 ===
+{"model": "trm", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 58368, "final_train_loss": 2.243187623023987, "eval_loss": 3.1810196161270143, "heldout_accuracy": 0.159765625, "seconds": 241.2, "z_delta": 0.9342052936553955}
+=== rlt charlm 1500 ===
+{"model": "rlt", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 91714, "final_train_loss": 1.5739877867698668, "eval_loss": 1.747389018535614, "heldout_accuracy": 0.48397216796875, "seconds": 684.1, "val_perplexity": 5.739597113231596, "feedback_scale": 0.4261760115623474}
+=== trm charlm 1500 ===
+{"model": "trm", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 58497, "final_train_loss": 2.2196871042251587, "eval_loss": 2.2958025217056273, "heldout_accuracy": 0.32418212890625, "seconds": 836.7, "val_perplexity": 9.932403784328692, "z_delta": 1.0427709817886353}
+=== MATRIX7 DONE ===

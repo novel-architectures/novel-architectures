@@ -1,0 +1,14 @@
+{
+  "model": "omega",
+  "task": "mqar",
+  "steps": 30,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 91458,
+  "final_train_loss": 4.279432487487793,
+  "eval_loss": 4.242354488372802,
+  "heldout_accuracy": 0.0185546875,
+  "seconds": 467.8
+}

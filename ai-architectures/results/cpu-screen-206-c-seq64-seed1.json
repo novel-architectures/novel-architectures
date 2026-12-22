@@ -1,0 +1,64 @@
+{
+  "candidate": 206,
+  "arm": "wide-dense",
+  "task": "charlm",
+  "steps": 800,
+  "steps_executed": 800,
+  "batch": 8,
+  "seed": 1,
+  "seq_len": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "wide-dense 5L d64 MLP512 k32 tied head",
+  "params": 505344,
+  "val_eval_loss": 2.651149272918701,
+  "val_perplexity": 14.170314849790154,
+  "val_accuracy": 0.275,
+  "test_eval_loss": 2.596693682670593,
+  "test_perplexity": 13.41929615458322,
+  "test_accuracy": 0.28359375,
+  "val_bucket_ce": [
+    2.7010496616363526,
+    2.568427085876465,
+    2.700644326210022,
+    2.634476089477539
+  ],
+  "final_train_loss": 2.6149314498901366,
+  "clip_fraction": 0.03375,
+  "grad_norm_mean": 0.5302430406957864,
+  "grad_norm_max": 2.7427380084991455,
+  "mechanism_failure": false,
+  "dead_fraction_at_step100": null,
+  "diagnostics": {
+    "dead_fraction_cumulative_per_layer": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dead_fraction_cumulative_max": 0.0,
+    "dead_fraction_batch_per_layer": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_abs_preact_per_layer": [
+      11.015538215637207,
+      8.285306930541992,
+      7.294922351837158,
+      7.6881327629089355,
+      8.688433647155762
+    ],
+    "firing_overlap_mean": 1.0,
+    "firing_overlap_same_char": 1.0,
+    "firing_overlap_diff_char": 1.0,
+    "random_overlap_chance": 0.0625
+  },
+  "train_seconds": 17.5,
+  "s_per_step": 0.0219,
+  "chars_seen": 409600
+}

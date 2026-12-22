@@ -1,0 +1,21 @@
+{
+  "model": "comp44",
+  "checkpoint": "/home/hatch/workspace/c44work/comp44-control.pt",
+  "ablation": "stack-zero",
+  "batch": 64,
+  "seconds": 1.7,
+  "parity_by_len": {
+    "16": 1.0,
+    "32": 1.0,
+    "64": 1.0
+  },
+  "heldout_accuracy_rcopy": 0.20068359375,
+  "eval_loss_rcopy": 3.171781635284424,
+  "heldout_accuracy_mqar": 0.2345703125,
+  "eval_loss_mqar": 3.1170758485794066,
+  "heldout_accuracy": {
+    "parity": 1.0,
+    "rcopy": 0.20068359375,
+    "mqar": 0.2345703125
+  }
+}

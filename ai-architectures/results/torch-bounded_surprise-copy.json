@@ -1,0 +1,14 @@
+{
+  "model": "bounded_surprise",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 89624,
+  "final_train_loss": NaN,
+  "eval_loss": NaN,
+  "heldout_accuracy": 0.0671875,
+  "seconds": 1012.4
+}

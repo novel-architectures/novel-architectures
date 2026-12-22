@@ -1,0 +1,130 @@
+{
+  "candidate": "312",
+  "val_ppl_at1500_midrun": null,
+  "kind": "lrprobe",
+  "arm": "linmlp3",
+  "task": "charlm",
+  "steps": 600,
+  "steps_executed": 600,
+  "early_killed": false,
+  "diverged": false,
+  "schedule_steps": 3000,
+  "batch": 32,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.0025,
+  "warmup_steps": 100,
+  "lm_data": "wikitext2",
+  "params": 1876641,
+  "d": 260,
+  "H": 4,
+  "dk": 32,
+  "dv": 64,
+  "n_blocks": 3,
+  "mlp_h": 491,
+  "chunk": 16,
+  "scan": "fla_bf16+gelu_mlp+lin_mlp",
+  "state_floats_per_head": {
+    "per_layer_per_head": [
+      2048,
+      2048,
+      2048
+    ],
+    "avg_per_head": 2048,
+    "total_per_head_all_layers": 6144,
+    "n_blocks": 3
+  },
+  "val_eval_loss": 1.593058443069458,
+  "val_perplexity": 4.918769723665726,
+  "val_accuracy": 0.5364501953125,
+  "test_eval_loss": 1.6265198111534118,
+  "test_perplexity": 5.086143143178932,
+  "test_accuracy": 0.529052734375,
+  "val_bucket_ce": [
+    1.6228516101837158,
+    1.5946262717247008,
+    1.5713607549667359,
+    1.5833953261375426
+  ],
+  "final_train_loss": 1.6134495306015015,
+  "train_val_gap": -0.02039108753204344,
+  "clip_fraction": 0.135,
+  "skipped_steps": 0,
+  "grad_norm_mean": 0.7946062870820363,
+  "grad_norm_max": 3.806222438812256,
+  "train_seconds": 42.7,
+  "s_per_step": 0.0711,
+  "chars_seen": 4915200,
+  "device": "Tesla T4",
+  "gate_mean_per_block": [
+    0.29244270026683805,
+    0.42926588356494905,
+    0.3954684644937515
+  ],
+  "gate_sat_per_block": [
+    0.42867584228515626,
+    0.6278343677520752,
+    0.625089693069458
+  ],
+  "branch_ratio_per_block": [
+    1.8042826771736145,
+    0.7832900822162628,
+    0.7556589245796204
+  ],
+  "stream_rms_per_block": [
+    0.1140925407409668,
+    3.519338870048523,
+    5.134312152862549
+  ],
+  "beta_mean_per_block": [
+    0.40861221253871916,
+    0.7784646272659301,
+    0.6994161427021026
+  ],
+  "beta_std_per_block": [
+    0.24976272583007814,
+    0.3181138545274734,
+    0.3833939641714096
+  ],
+  "beta_max_per_block": [
+    0.9551984071731567,
+    0.9999991178512573,
+    0.9999994397163391
+  ],
+  "beta_frac_gt1_per_block": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "gamma_mean_per_block": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612
+  ],
+  "alpha_mean_per_block": [
+    0.539677482843399,
+    0.7106749236583709,
+    0.6894071638584137
+  ],
+  "state_fro_per_block": [
+    null,
+    null,
+    null
+  ],
+  "mlp_ratio_per_block": [
+    22.40541934967041,
+    0.11889143362641334,
+    0.40459018647670747
+  ],
+  "key_cos_abs_per_block": [
+    0.4604056477546692,
+    0.38085607886314393,
+    0.4254438251256943
+  ],
+  "delta_out_rms_per_block": [
+    0.18185901045799255,
+    1.9429399967193604,
+    2.3053452253341673
+  ],
+  "emb_rms": 0.046645183116197586
+}

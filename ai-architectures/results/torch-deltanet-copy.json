@@ -1,0 +1,13 @@
+{
+  "model": "deltanet",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "params": 85524,
+  "final_train_loss": 1.4853326964378357,
+  "eval_loss": 1.4815673828125,
+  "heldout_accuracy": 0.474609375,
+  "seconds": 949.1
+}

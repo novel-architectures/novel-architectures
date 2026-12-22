@@ -1,0 +1,16 @@
+{
+  "model": "pkm",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 212480,
+  "final_train_loss": 2.4266008806228636,
+  "eval_loss": 2.4680850982666014,
+  "heldout_accuracy": 0.2443359375,
+  "seconds": 202.8,
+  "slot_usage": 0.17529296875,
+  "top1_share": 0.2502386271953583
+}

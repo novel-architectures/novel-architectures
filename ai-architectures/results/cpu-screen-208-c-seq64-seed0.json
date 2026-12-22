@@ -1,0 +1,51 @@
+{
+  "candidate": 208,
+  "arm": "convonly",
+  "task": "charlm",
+  "steps": 800,
+  "steps_executed": 800,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 64,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "convonly QRNN 6L d140 k2 tied head",
+  "params": 872340,
+  "val_eval_loss": 1.8061369419097901,
+  "val_perplexity": 6.086887953957896,
+  "val_accuracy": 0.4919921875,
+  "test_eval_loss": 1.781372034549713,
+  "test_perplexity": 5.937997970440311,
+  "test_accuracy": 0.4828125,
+  "val_bucket_ce": [
+    1.8782378435134888,
+    1.7684735536575318,
+    1.7844285726547242,
+    1.7934078454971314
+  ],
+  "mean_f_per_layer": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "horizon_per_layer": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "h_abs_max": 1.0,
+  "final_train_loss": 1.7698820948600769,
+  "clip_fraction": 0.03625,
+  "grad_norm_mean": 0.6823607442528009,
+  "grad_norm_max": 20.92633819580078,
+  "train_seconds": 19.9,
+  "s_per_step": 0.0249,
+  "chars_seen": 409600
+}

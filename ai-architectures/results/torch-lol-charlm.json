@@ -1,0 +1,36 @@
+{
+  "model": "lol",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "device": "cuda",
+  "params": 99860,
+  "final_train_loss": 1.5438128089904786,
+  "eval_loss": 1.6425421595573426,
+  "heldout_accuracy": 0.515576171875,
+  "seconds": 61.9,
+  "val_perplexity": 5.16829144763989,
+  "top_orders": [
+    [
+      [
+        2,
+        3,
+        0
+      ],
+      0.938
+    ],
+    [
+      [
+        3,
+        2,
+        0
+      ],
+      0.062
+    ]
+  ],
+  "router_entropy": 1.015466332435608
+}

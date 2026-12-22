@@ -1,0 +1,102 @@
+{
+  "model": "comp68",
+  "candidate": 80,
+  "stage": "gate",
+  "dagger": "DAgger free-running supervision (Ross et al. 2011)",
+  "stage_task": "rcopy",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "k_bits": 6,
+  "params": 176744,
+  "seconds": 64.1,
+  "resumed_from": null,
+  "final_train_loss_rcopy": 0.24603208884596825,
+  "frozen_grad_max_abs": 0.0,
+  "action_entropy_trajectory": {
+    "0": 1.0375,
+    "200": 0.2957
+  },
+  "entropy_at_step_600": null,
+  "teacher_forcing": {
+    "p_tf": "linear 1.0 -> 0 over steps 0-600",
+    "w_act": "cosine 1.0 -> 0 over steps 0-1200",
+    "entropy_floor": "0.5 * max(0, 0.5 - H) while tau > 0.5"
+  },
+  "final_train_loss_total": 0.6724424123764038,
+  "final_train_loss_act": 0.44994467437267305,
+  "final_train_loss_ent_floor": 0.0,
+  "floor_active_frac": 0.6111111111111112,
+  "floor_eligible_steps": 108,
+  "mean_tf_rate": 0.834122314453125,
+  "heldout_accuracy_rcopy": 0.4662109375,
+  "eval_loss_rcopy": 1.6327890038490296,
+  "layer0_push_rate": 0.2684,
+  "layer0_pop_rate": 0.2362,
+  "layer0_noop_rate": 0.4954,
+  "layer0_mean_depth": 4.6881,
+  "layer0_action_entropy": 0.2995,
+  "layer1_push_rate": 0.2419,
+  "layer1_pop_rate": 0.2606,
+  "layer1_noop_rate": 0.4975,
+  "layer1_mean_depth": 0.7677,
+  "layer1_action_entropy": 0.0504,
+  "phase_input_push_rate": 0.5463,
+  "phase_input_pop_rate": 0.4462,
+  "phase_filler_cue_push_rate": 0.0068,
+  "phase_filler_cue_pop_rate": 0.041,
+  "phase_output_push_rate": 0.5136,
+  "phase_output_pop_rate": 0.4165,
+  "mean_stack_depth": 4.6881,
+  "stack_action_entropy": 0.2995,
+  "stack_push_rate": 0.2684,
+  "stack_pop_rate": 0.2362,
+  "gold_input_push_rate": 0.5463,
+  "gold_mid_noop_rate": 0.9535,
+  "gold_output_pop_rate": 0.444,
+  "disagreement_traj": {
+    "0": 0.4637
+  },
+  "probe_traj": {
+    "0": 0.9741,
+    "200": 0.4012
+  },
+  "buffer_size": [
+    4096,
+    4096
+  ],
+  "buffer_phase_shares": [
+    {
+      "input": 0.25,
+      "filler": 0.515625,
+      "output": 0.234375
+    },
+    {
+      "input": 0.25,
+      "filler": 0.515625,
+      "output": 0.234375
+    }
+  ],
+  "buffer_used_steps": 199,
+  "gate_bar": "FAIL",
+  "gate_legs": {
+    "rcopy_ge_90": false,
+    "pop_ge_10": true,
+    "depth_ge_2": true,
+    "probe_le_0.30": false,
+    "gold_output_pop_ge_0.40": true
+  },
+  "disagreement_600_800": null,
+  "disagreement_nontrivial": false,
+  "buffer_output_share": 0.234375,
+  "smoke_pass": true,
+  "smoke_rcopy_gt_6.3pct": true,
+  "smoke_pop_gt_0.6pct": true,
+  "smoke_entropy_at_200_ge_0.5": false,
+  "smoke_entropy_at_200": 0.2957,
+  "smoke_buffer_nonempty": true,
+  "smoke_buffer_size": 8192,
+  "smoke_disagreement_at_0": 0.4637,
+  "smoke_disagreement_high": true
+}

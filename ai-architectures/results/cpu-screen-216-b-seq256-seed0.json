@@ -1,0 +1,49 @@
+{
+  "candidate": 216,
+  "arm": "conformer",
+  "task": "charlm",
+  "steps": 200,
+  "steps_executed": 200,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "conformer conv+SWA-conformer 6L d168 convk2w225/SWAw16 tied head",
+  "params": 878331,
+  "val_eval_loss": 2.1160546779632567,
+  "val_perplexity": 8.298333221614701,
+  "val_accuracy": 0.393701171875,
+  "test_eval_loss": 2.138178253173828,
+  "test_perplexity": 8.483967900604014,
+  "test_accuracy": 0.385009765625,
+  "val_bucket_ce": [
+    2.14638032913208,
+    2.109788751602173,
+    2.096216094493866,
+    2.111833620071411
+  ],
+  "attn_entropy_per_block": [
+    0.3407605290412903,
+    0.4859251379966736,
+    0.3663807809352875
+  ],
+  "attn_mean_lag_per_block": [
+    7.170358657836914,
+    7.11264181137085,
+    7.161508560180664
+  ],
+  "attn_max_logit_per_block": [
+    180.3059539794922,
+    104.41741943359375,
+    138.34042358398438
+  ],
+  "final_train_loss": 2.1506106662750244,
+  "clip_fraction": 0.115,
+  "grad_norm_mean": 0.7946215835213661,
+  "grad_norm_max": 6.801089286804199,
+  "train_seconds": 31.3,
+  "s_per_step": 0.1565,
+  "chars_seen": 409600
+}

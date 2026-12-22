@@ -1,0 +1,19 @@
+{
+  "model": "sleep_replay",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 91458,
+  "final_train_loss": 3.179454035758972,
+  "eval_loss": 3.1502150535583495,
+  "heldout_accuracy": 0.1451171875,
+  "seconds": 28.7,
+  "device": "cuda",
+  "cuda": true,
+  "sleep_gain": -17.617980241775513,
+  "slow_norm": 1.1546008586883545
+}

@@ -1,0 +1,34 @@
+=== ttt_hybrid mqar 2000 ===
+{"model": "ttt_hybrid", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 99905, "final_train_loss": 3.027318811416626, "eval_loss": 3.008370614051819, "heldout_accuracy": 0.135546875, "seconds": 189.0}
+=== ttt_hybrid copy 1500 ===
+{"model": "ttt_hybrid", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 93713, "final_train_loss": 2.2011161041259766, "eval_loss": 2.196723484992981, "heldout_accuracy": 0.19931640625, "seconds": 268.9}
+=== ttt_hybrid charlm 1500 ===
+{"model": "ttt_hybrid", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 100034, "final_train_loss": 1.3343487215042114, "eval_loss": 1.4250635623931884, "heldout_accuracy": 0.5666015625, "seconds": 534.7, "val_perplexity": 4.15812213455045}
+=== ttt_hybrid4 mqar 2000 ===
+{"model": "ttt_hybrid4", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 182979, "final_train_loss": 3.048761649131775, "eval_loss": 3.0339191913604737, "heldout_accuracy": 0.1453125, "seconds": 305.9}
+=== ttt_hybrid4 charlm 1500 ===
+{"model": "ttt_hybrid4", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 183108, "final_train_loss": 1.1572869515419006, "eval_loss": 1.256118357181549, "heldout_accuracy": 0.60372314453125, "seconds": 957.4, "val_perplexity": 3.5117635850649296}
+=== ttt_delta_hybrid mqar 2000 ===
+{"model": "ttt_delta_hybrid", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 183237, "final_train_loss": 2.7522137928009034, "eval_loss": 2.7154940366744995, "heldout_accuracy": 0.219921875, "seconds": 631.0}
+=== ttt_delta_hybrid charlm 1500 ===
+{"model": "ttt_delta_hybrid", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 183366, "final_train_loss": 1.0164185404777526, "eval_loss": 1.1840493202209472, "heldout_accuracy": 0.6465087890625, "seconds": 2434.9, "val_perplexity": 3.2675789231832706}
+=== bounded_surprise mqar 2000 lr5e-4 ===
+{"model": "bounded_surprise", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 95816, "final_train_loss": 3.516769461631775, "eval_loss": 3.4988067150115967, "heldout_accuracy": 0.1158203125, "seconds": 549.1}
+=== bounded_surprise copy 1500 lr5e-4 ===
+{"model": "bounded_surprise", "task": "copy", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 89624, "final_train_loss": NaN, "eval_loss": NaN, "heldout_accuracy": 0.0671875, "seconds": 1012.4}
+=== bounded_surprise charlm 1500 lr5e-4 ===
+{"model": "bounded_surprise", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 95945, "final_train_loss": NaN, "eval_loss": NaN, "heldout_accuracy": 0.03966064453125, "seconds": 2016.7, "val_perplexity": NaN}
+=== switch transformer 2000 ===
+{"model": "transformer", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 108352, "final_train_loss": 2.0633139204978943, "eval_loss": 2.07127161026001, "heldout_accuracy": 0.4857421875, "seconds": 171.0}
+=== switch deltanet 2000 lr5e-4 ===
+{"model": "deltanet", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 91716, "final_train_loss": 3.5853463315963747, "eval_loss": 3.600833296775818, "heldout_accuracy": 0.07890625, "seconds": 505.0}
+=== switch ttt_fastweight 2000 ===
+{"model": "ttt_fastweight", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 91458, "final_train_loss": 3.565075492858887, "eval_loss": 3.564515209197998, "heldout_accuracy": 0.0822265625, "seconds": 165.7}
+=== switch ttt_hybrid 2000 ===
+{"model": "ttt_hybrid", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 99905, "final_train_loss": 3.4393263721466063, "eval_loss": 3.4606411933898924, "heldout_accuracy": 0.08984375, "seconds": 166.9}
+=== SWITCH BATCH B DONE ===
+=== switch hybrid31 2000 lr5e-4 ===
+{"model": "hybrid31", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 183366, "final_train_loss": 3.499614772796631, "eval_loss": 3.5258700847625732, "heldout_accuracy": 0.0833984375, "seconds": 813.2}
+=== switch bounded_surprise 2000 lr5e-4 ===
+{"model": "bounded_surprise", "task": "switch", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "chunk": 16, "params": 95816, "final_train_loss": 3.833283281326294, "eval_loss": 3.8354820728302004, "heldout_accuracy": 0.0615234375, "seconds": 535.1}
+=== SWITCH BATCH C DONE ===

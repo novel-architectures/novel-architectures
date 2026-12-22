@@ -1,0 +1,18 @@
+{
+  "model": "trm_attn",
+  "task": "mqar",
+  "steps": 6000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "params": 108352,
+  "final_train_loss": 0.21241005808115004,
+  "eval_loss": 0.22433375120162963,
+  "heldout_accuracy": 0.906640625,
+  "seconds": 938.8,
+  "ponder_tau": 0.0,
+  "mean_ponder_train": null,
+  "z_delta": 1.4205241203308105
+}

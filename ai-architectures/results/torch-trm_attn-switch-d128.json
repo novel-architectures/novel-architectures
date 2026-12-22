@@ -1,0 +1,18 @@
+{
+  "model": "trm_attn",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 128,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 413248,
+  "final_train_loss": 0.4411914908885956,
+  "eval_loss": 0.42663907408714297,
+  "heldout_accuracy": 0.889453125,
+  "seconds": 20.5,
+  "device": "cuda",
+  "cuda": true,
+  "z_delta": 1.2775366306304932
+}

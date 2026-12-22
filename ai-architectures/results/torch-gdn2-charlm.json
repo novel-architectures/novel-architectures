@@ -1,0 +1,19 @@
+{
+  "model": "gdn2",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.0005,
+  "chunk": 16,
+  "params": 104195,
+  "final_train_loss": 1.8486648535728454,
+  "eval_loss": 1.961472487449646,
+  "heldout_accuracy": 0.42451171875,
+  "seconds": 2980.0,
+  "val_perplexity": 7.1097884353889835,
+  "gate_corr": 0.08800805360078812,
+  "erase_mean": 0.12194118648767471,
+  "write_mean": 0.38118016719818115
+}

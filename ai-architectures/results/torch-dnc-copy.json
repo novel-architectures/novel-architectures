@@ -1,0 +1,21 @@
+{
+  "model": "dnc",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.0005,
+  "params": 35928,
+  "final_train_loss": 2.550124225616455,
+  "eval_loss": 2.5449015378952025,
+  "heldout_accuracy": 0.16162109375,
+  "seconds": 794.5,
+  "device": "cuda",
+  "cuda": true,
+  "read_entropy": 3.290504854172468,
+  "alloc_gate": 0.2494209937285632,
+  "free_gate": 0.10780595586402342,
+  "linkage_use": 0.399820058606565
+}

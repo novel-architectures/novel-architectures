@@ -1,0 +1,83 @@
+{
+  "model": "knn",
+  "task": "mqar",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "k": 4,
+  "tau": 1.0,
+  "train_len": null,
+  "params": 112577,
+  "final_train_loss": 1.0192978060245514,
+  "seconds": 10.4,
+  "lambda_traj": [
+    0.5,
+    0.524,
+    0.541,
+    0.551
+  ],
+  "mean_lambda": 0.5289696156978607,
+  "late_lambda": 0.5506231188774109,
+  "vote_entropy_traj": [
+    0.723,
+    0.713,
+    0.698,
+    0.694
+  ],
+  "mean_vote_entropy": 0.7070332169532776,
+  "late_vote_entropy": 0.6939870715141296,
+  "key_spread_traj": [
+    0.056,
+    0.309,
+    0.213,
+    0.164
+  ],
+  "mean_key_spread": 0.1857748106122017,
+  "late_key_spread": 0.16427713632583618,
+  "hit_rate_traj": [
+    1.0,
+    1.0,
+    0.98,
+    0.992
+  ],
+  "mean_hit_rate": 0.9931640625,
+  "late_hit_rate": 0.9921875,
+  "heldout_accuracy": 0.625390625,
+  "eval_loss": 1.0258194029331207,
+  "key_spread": 0.15467685014009475,
+  "lambda": 0.554104745388031,
+  "vote_entropy": 0.6923653423786164,
+  "nn_dist": 4.806047487258911,
+  "kth_dist": 8.949040794372559,
+  "hit_rate": 0.9892578125,
+  "ablation_lambda0": 0.010546875,
+  "ablation_lambda0_hit_rate": 0.9892578125,
+  "mqar_pair_sweep": {
+    "4": 0.666796875,
+    "8": 0.625390625,
+    "16": 0.56171875,
+    "32": 0.455810546875,
+    "64": 0.3213623046875
+  },
+  "mqar_pair_sweep_hit_rate": {
+    "4": 0.999609375,
+    "8": 0.9892578125,
+    "16": 0.9787109375,
+    "32": 0.93642578125,
+    "64": 0.83564453125
+  },
+  "falsifier_stability": "OK",
+  "falsifier_key_spread": "OK",
+  "falsifier_mqar": "PASS-ABOVE-TRANSFORMER",
+  "falsifier_pair_sweep": "KILL-COLLAPSES-LIKE-39",
+  "falsifier_hit_rate": "PASS-HIT-RATE",
+  "falsifier_lambda": "PASS-LAMBDA-OPEN",
+  "falsifier_vote_ablation": "OK-MEMORY-USED",
+  "falsifier_distance_scale": "OK",
+  "smoke_pass": true,
+  "smoke_acc_above_chance": true,
+  "smoke_hit_rate_ok": true,
+  "smoke_lambda_ok": true,
+  "smoke_entropy_ok": true
+}

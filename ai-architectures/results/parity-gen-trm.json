@@ -1,0 +1,16 @@
+{
+  "model": "trm",
+  "task": "parity-length-generalisation",
+  "train_len": 16,
+  "steps": 1500,
+  "lr": 0.002,
+  "params": 50370,
+  "accuracy_by_length": {
+    "16": 0.4953,
+    "24": 0.5031,
+    "32": 0.4828,
+    "48": 0.4969,
+    "64": 0.5
+  },
+  "seconds": 130.5
+}

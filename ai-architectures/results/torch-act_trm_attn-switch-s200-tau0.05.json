@@ -1,0 +1,22 @@
+{
+  "model": "act_trm_attn",
+  "task": "switch",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "params": 108417,
+  "final_train_loss": 4.140000505447388,
+  "eval_loss": 4.026185059547425,
+  "heldout_accuracy": 0.040625,
+  "seconds": 29.4,
+  "ponder_tau": 0.05,
+  "mean_ponder_train": 2.107621772289276,
+  "ponder_pre_switch": 2.0193302631378174,
+  "ponder_post_switch": 2.020978403091431,
+  "halt_frac_step1": 0.3212740391492844,
+  "ablation_switch_fixed_r3": 0.0251953125,
+  "z_delta": 1.0829704999923706
+}

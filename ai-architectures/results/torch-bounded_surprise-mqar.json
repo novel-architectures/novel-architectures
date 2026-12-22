@@ -1,0 +1,14 @@
+{
+  "model": "bounded_surprise",
+  "task": "mqar",
+  "steps": 6000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 95816,
+  "final_train_loss": 3.310622897148132,
+  "eval_loss": 3.286519241333008,
+  "heldout_accuracy": 0.1248046875,
+  "seconds": 1563.9
+}

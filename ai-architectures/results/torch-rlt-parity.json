@@ -1,0 +1,15 @@
+{
+  "model": "rlt",
+  "task": "parity",
+  "steps": 1000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 83587,
+  "final_train_loss": 0.6936775147914886,
+  "eval_loss": 0.6941880822181702,
+  "heldout_accuracy": 0.4859375,
+  "seconds": 1027.7,
+  "feedback_scale": 0.13760535418987274
+}

@@ -1,0 +1,18 @@
+{
+  "model": "memreasoner",
+  "task": "mqar",
+  "steps": 30,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 89536,
+  "final_train_loss": 4.252371120452881,
+  "eval_loss": 4.199828052520752,
+  "heldout_accuracy": 0.0150390625,
+  "seconds": 2.6,
+  "hop_entropy": [
+    0.26557162404060364,
+    0.2634469270706177
+  ]
+}

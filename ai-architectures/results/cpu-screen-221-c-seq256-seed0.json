@@ -1,0 +1,58 @@
+{
+  "candidate": 221,
+  "arm": "fixed",
+  "task": "charlm",
+  "steps": 200,
+  "steps_executed": 200,
+  "batch": 8,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.005,
+  "warmup_steps": 10,
+  "lm_data": "wikitext2",
+  "config": "fixed adaptive-RF dual-branch k2 dil1+dil8 gated 6L d152 GELU proj tied head",
+  "params": 874158,
+  "val_eval_loss": 2.070825219154358,
+  "val_perplexity": 7.9313655327730155,
+  "val_accuracy": 0.40107421875,
+  "test_eval_loss": 2.0958617448806764,
+  "test_perplexity": 8.132446045232216,
+  "test_accuracy": 0.393359375,
+  "val_bucket_ce": [
+    2.1120449542999267,
+    2.064641332626343,
+    2.0396082520484926,
+    2.067006540298462
+  ],
+  "gate_mean_per_block": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "gate_sat_per_block": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "branch_rms_ratio_per_block": [
+    0.7190958261489868,
+    0.7440614104270935,
+    0.7553117871284485,
+    0.7805752158164978,
+    0.7930924296379089,
+    0.7720091342926025
+  ],
+  "final_train_loss": 2.103899292945862,
+  "clip_fraction": 0.09,
+  "grad_norm_mean": 0.6881298199295998,
+  "grad_norm_max": 3.23014497756958,
+  "train_seconds": 17.3,
+  "s_per_step": 0.0867,
+  "chars_seen": 409600
+}

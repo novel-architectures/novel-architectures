@@ -1,0 +1,27 @@
+{
+  "model": "lol_fixed",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "device": "cuda",
+  "params": 99731,
+  "final_train_loss": 3.373951597213745,
+  "eval_loss": 3.388461685180664,
+  "heldout_accuracy": 0.1197265625,
+  "seconds": 74.1,
+  "top_orders": [
+    [
+      [
+        0,
+        1,
+        2
+      ],
+      1.0
+    ]
+  ],
+  "router_entropy": 1.3743305206298828
+}

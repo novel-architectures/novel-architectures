@@ -1,0 +1,15 @@
+{
+  "model": "trm",
+  "task": "parity",
+  "steps": 30,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 50370,
+  "final_train_loss": 0.7059206167856852,
+  "eval_loss": 0.6935433626174927,
+  "heldout_accuracy": 0.5140625,
+  "seconds": 5.8,
+  "z_delta": 1.016623854637146
+}

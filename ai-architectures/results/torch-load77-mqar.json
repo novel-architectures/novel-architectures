@@ -1,0 +1,75 @@
+{
+  "model": "load77",
+  "candidate": 77,
+  "stage": "headline",
+  "task": "mqar",
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "params": 98116,
+  "adapt": {
+    "rank": 4,
+    "lr": 0.05,
+    "inner_loss": "CE value-from-key on the row's own store pairs (store + sep + store keys, targets store values)",
+    "base": "58 hops=1 control, frozen (see base note in torch-load77-base-mqar.json)"
+  },
+  "bars": {
+    "mqar_ge": 0.9088,
+    "sweep64_ge": 0.617,
+    "sweep128_ge": 0.421
+  },
+  "k0_sweep": {
+    "4": 0.92421875,
+    "8": 0.9087890625,
+    "16": 0.86162109375,
+    "32": 0.713525390625,
+    "64": 0.616650390625,
+    "128": 0.34349365234375
+  },
+  "k0_adapter_norm": {
+    "4": 0.0,
+    "8": 0.0,
+    "16": 0.0,
+    "32": 0.0,
+    "64": 0.0,
+    "128": 0.0
+  },
+  "k0_mqar_8_pairs": 0.9087890625,
+  "k3_sweep": {
+    "4": 0.92421875,
+    "8": 0.9087890625,
+    "16": 0.8615234375,
+    "32": 0.7134765625,
+    "64": 0.6168701171875,
+    "128": 0.34344482421875
+  },
+  "k3_adapter_norm": {
+    "4": 1.1608672684815246e-05,
+    "8": 2.0812039474549236e-05,
+    "16": 3.3855843867058866e-05,
+    "32": 3.3127464485005474e-05,
+    "64": 3.025210044143023e-05,
+    "128": 6.647861810051836e-05
+  },
+  "k3_mqar_8_pairs": 0.9087890625,
+  "k1_acc_64_pairs": 0.6167724609375,
+  "k1_adapter_norm_64_pairs": 1.008672443276737e-05,
+  "k1_acc_128_pairs": 0.34344482421875,
+  "k1_adapter_norm_128_pairs": 2.2166784401633776e-05,
+  "k5_acc_64_pairs": 0.6168701171875,
+  "k5_adapter_norm_64_pairs": 5.0406912487233056e-05,
+  "k5_acc_128_pairs": 0.34337158203125,
+  "k5_adapter_norm_128_pairs": 0.00011074560970882885,
+  "random_pairs_k3_acc_64_pairs": 0.6166259765625,
+  "random_pairs_k3_adapter_norm_64_pairs": 6.082746731408406e-05,
+  "random_pairs_k3_acc_128_pairs": 0.3433349609375,
+  "random_pairs_k3_adapter_norm_128_pairs": 6.49890731438063e-05,
+  "seconds": 853.2,
+  "headline_mqar_k3": 0.9087890625,
+  "headline_sweep64_k3": 0.6168701171875,
+  "headline_sweep128_k3": 0.34344482421875,
+  "k0_reproduces_control": true,
+  "random_pair_flat_128": true,
+  "k_sweep_monotone": false,
+  "verdict": "KILL"
+}

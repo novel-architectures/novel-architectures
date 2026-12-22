@@ -1,0 +1,63 @@
+{
+  "model": "comp102",
+  "task": "charlm-hard-token-microfitting",
+  "base": "comp85 d=128 seed 0, 1500 steps, WT2, frozen",
+  "mode": "headline",
+  "K0_val_ppl": 2.000956636733976,
+  "K3_hard_val_ppl": 2.0009292653031467,
+  "verdict": "KILLED-on-diagnosis",
+  "evals": {
+    "hard_K0": {
+      "val_loss": 0.6936253845691681,
+      "val_ppl": 2.000956636733976,
+      "hard_ppl": 9.051756454500964,
+      "easy_ppl": 1.2098715932724726,
+      "mean_adapter_norm": 0.0,
+      "n_chunks": 640
+    },
+    "hard_K1": {
+      "val_loss": 0.693620765209198,
+      "val_ppl": 2.000947393616335,
+      "hard_ppl": 9.051576038561112,
+      "easy_ppl": 1.209872189414743,
+      "mean_adapter_norm": 2.816221967805177e-05,
+      "n_chunks": 640
+    },
+    "hard_K3": {
+      "val_loss": 0.6936117053031922,
+      "val_ppl": 2.0009292653031467,
+      "hard_ppl": 9.051218886032393,
+      "easy_ppl": 1.209873465833253,
+      "mean_adapter_norm": 8.395142504014075e-05,
+      "n_chunks": 640
+    },
+    "hard_K5": {
+      "val_loss": 0.6936027586460114,
+      "val_ppl": 2.000911363755047,
+      "hard_ppl": 9.050872321280824,
+      "easy_ppl": 1.209874504276424,
+      "mean_adapter_norm": 0.00013927736144978554,
+      "n_chunks": 640
+    },
+    "random_K3": {
+      "val_loss": 0.693621164560318,
+      "val_ppl": 2.000948192697077,
+      "hard_ppl": 9.051622652861331,
+      "easy_ppl": 1.2098707255013865,
+      "mean_adapter_norm": 4.675327581935562e-05,
+      "n_chunks": 640
+    },
+    "all_K3": {
+      "val_loss": 0.6936213910579682,
+      "val_ppl": 2.0009486459071923,
+      "hard_ppl": 9.05163106935779,
+      "easy_ppl": 1.2098707279051837,
+      "mean_adapter_norm": 2.1867418217880187e-05,
+      "n_chunks": 640
+    },
+    "eval_seconds": 72.8
+  },
+  "seconds": 3314.2,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu"
+}

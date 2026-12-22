@@ -1,0 +1,25 @@
+{
+  "model": "c1-comp101",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_pairs": 8,
+  "n_queries": 8,
+  "lattice": true,
+  "causal_ttt": true,
+  "params": 327465,
+  "final_train_loss": 0.12766207695007326,
+  "eval_loss": 0.1170195423066616,
+  "heldout_accuracy": 0.9494140625,
+  "seconds": 877.1,
+  "lattice_gate_means": [
+    0.4339,
+    0.498,
+    0.5002,
+    0.0,
+    0.0
+  ],
+  "ttt_recon_loss": 0.7666
+}

@@ -1,0 +1,7 @@
+=== hybrid31 mqar lr5e-4 ===
+{"model": "hybrid31", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "params": 183366, "final_train_loss": 3.2285091876983643, "eval_loss": 3.2334869146347045, "heldout_accuracy": 0.1296875, "seconds": 831.0}
+=== transformer charlm ===
+{"model": "transformer", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "params": 108481, "final_train_loss": 2.2020519542694093, "eval_loss": 2.2981624841690063, "heldout_accuracy": 0.3212158203125, "seconds": 564.8, "val_perplexity": 9.955871565079834}
+=== deltanet charlm lr5e-4 ===
+{"model": "deltanet", "task": "charlm", "steps": 1500, "batch": 64, "seed": 0, "d": 64, "params": 91845, "final_train_loss": 1.893345205783844, "eval_loss": 1.99417564868927, "heldout_accuracy": 0.4126708984375, "seconds": 1973.5, "val_perplexity": 7.346144727115173}
+=== hybrid31 charlm lr5e-4 ===

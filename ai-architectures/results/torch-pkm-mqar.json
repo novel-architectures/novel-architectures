@@ -1,0 +1,16 @@
+{
+  "model": "pkm",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 212480,
+  "final_train_loss": 2.094348783493042,
+  "eval_loss": 2.0846696376800535,
+  "heldout_accuracy": 0.46328125,
+  "seconds": 210.5,
+  "slot_usage": 0.2236328125,
+  "top1_share": 0.19896364212036133
+}

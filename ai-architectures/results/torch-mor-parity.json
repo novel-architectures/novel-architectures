@@ -1,0 +1,22 @@
+{
+  "model": "mor",
+  "task": "parity",
+  "steps": 1000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "params": 50435,
+  "final_train_loss": 0.6936351716518402,
+  "eval_loss": 0.6939291000366211,
+  "heldout_accuracy": 0.4859375,
+  "seconds": 163.9,
+  "z_delta": 1.1118545532226562,
+  "mean_depth": 1.9668560028076172,
+  "depth_hist": [
+    0.5165719985961914,
+    0.0,
+    0.483428031206131
+  ]
+}

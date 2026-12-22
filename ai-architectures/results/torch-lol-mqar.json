@@ -1,0 +1,43 @@
+{
+  "model": "lol",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "device": "cpu",
+  "params": 99731,
+  "final_train_loss": 3.0250475072860716,
+  "eval_loss": 3.015228343009949,
+  "heldout_accuracy": 0.1677734375,
+  "seconds": 218.2,
+  "top_orders": [
+    [
+      [
+        3,
+        0,
+        2
+      ],
+      0.906
+    ],
+    [
+      [
+        0,
+        3,
+        1
+      ],
+      0.047
+    ],
+    [
+      [
+        3,
+        0,
+        1
+      ],
+      0.031
+    ]
+  ],
+  "router_entropy": 0.762702226638794
+}

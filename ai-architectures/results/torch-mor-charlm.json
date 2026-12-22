@@ -1,0 +1,23 @@
+{
+  "model": "mor",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "chunk": 16,
+  "params": 58562,
+  "final_train_loss": 2.332700810432434,
+  "eval_loss": 2.421773314476013,
+  "heldout_accuracy": 0.28890380859375,
+  "seconds": 881.6,
+  "val_perplexity": 11.26581945257006,
+  "z_delta": 0.000404486374463886,
+  "mean_depth": 1.0015869140625,
+  "depth_hist": [
+    0.9991455078125,
+    0.0001220703125,
+    0.000732421875
+  ]
+}

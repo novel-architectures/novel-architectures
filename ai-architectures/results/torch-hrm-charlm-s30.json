@@ -1,0 +1,17 @@
+{
+  "model": "hrm",
+  "task": "charlm",
+  "steps": 30,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 108481,
+  "final_train_loss": 3.230775753657023,
+  "eval_loss": 2.9447959423065186,
+  "heldout_accuracy": 0.22572021484375,
+  "seconds": 112.6,
+  "val_perplexity": 19.00678351032103,
+  "slow_delta": 29.14362112681071,
+  "fast_delta": 9.448398656315273
+}

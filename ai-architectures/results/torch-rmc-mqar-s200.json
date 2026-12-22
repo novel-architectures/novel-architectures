@@ -1,0 +1,63 @@
+{
+  "model": "rmc",
+  "task": "mqar",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_slots": 8,
+  "n_heads": 2,
+  "train_len": null,
+  "params": 113088,
+  "final_train_loss": 4.059973769187927,
+  "seconds": 43.4,
+  "slot_attn_entropy_traj": [
+    2.193,
+    1.075,
+    1.085,
+    1.091
+  ],
+  "slot_cosine_traj": [
+    0.946,
+    0.998,
+    0.997,
+    0.996
+  ],
+  "input_gate_traj": [
+    0.495,
+    0.466,
+    0.459,
+    0.471
+  ],
+  "forget_gate_traj": [
+    0.503,
+    0.472,
+    0.465,
+    0.492
+  ],
+  "heldout_accuracy": 0.044921875,
+  "eval_loss": 4.053199386596679,
+  "slot_attn_entropy": 1.0431712799072266,
+  "slot_cosine": 0.9944501476287841,
+  "input_gate": 0.47631278038024905,
+  "forget_gate": 0.5049649100303649,
+  "ablation_no_interaction": 0.0482421875,
+  "ablation_no_interaction_slot_cosine": 0.9875072453022004,
+  "mqar_pair_sweep": {
+    "4": 0.075390625,
+    "8": 0.044921875,
+    "16": 0.03115234375,
+    "32": 0.02109375,
+    "64": 0.02060546875
+  },
+  "falsifier_stability": "OK",
+  "falsifier_slot_cosine": "KILL-SLOTS-COLLAPSED",
+  "falsifier_mqar": "KILL",
+  "falsifier_pair_sweep": "KILL-COLLAPSES-LIKE-39",
+  "falsifier_interaction_ablation": "KILL-DECORATION",
+  "falsifier_gates": "OK",
+  "smoke_pass": false,
+  "smoke_acc_above_chance": true,
+  "smoke_slot_diversity_ok": false,
+  "smoke_input_gate_ok": true
+}

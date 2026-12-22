@@ -1,0 +1,16 @@
+{
+  "model": "trm",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 58497,
+  "final_train_loss": 2.2196871042251587,
+  "eval_loss": 2.2958025217056273,
+  "heldout_accuracy": 0.32418212890625,
+  "seconds": 836.7,
+  "val_perplexity": 9.932403784328692,
+  "z_delta": 1.0427709817886353
+}

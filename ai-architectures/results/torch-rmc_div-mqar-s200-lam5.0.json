@@ -1,0 +1,79 @@
+{
+  "model": "rmc_div",
+  "task": "mqar",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "n_slots": 8,
+  "n_heads": 2,
+  "div_lambda": 5.0,
+  "train_len": null,
+  "params": 113088,
+  "final_train_loss": 4.054613099098206,
+  "seconds": 46.1,
+  "slot_attn_entropy_traj": [
+    2.193,
+    1.901,
+    1.605,
+    1.574
+  ],
+  "slot_cosine_traj": [
+    0.946,
+    0.033,
+    -0.002,
+    -0.0
+  ],
+  "input_gate_traj": [
+    0.495,
+    0.486,
+    0.474,
+    0.472
+  ],
+  "forget_gate_traj": [
+    0.503,
+    0.516,
+    0.522,
+    0.522
+  ],
+  "div_loss_traj": [
+    0.9257,
+    0.0404,
+    0.0006,
+    0.0004
+  ],
+  "slot_norm_traj": [
+    0.355,
+    0.834,
+    2.785,
+    3.129
+  ],
+  "heldout_accuracy": 0.0470703125,
+  "eval_loss": 4.045911884307861,
+  "slot_attn_entropy": 1.5713879256248473,
+  "slot_cosine": -8.770034834742545e-05,
+  "input_gate": 0.4718725614547729,
+  "forget_gate": 0.521798936843872,
+  "slot_norm": 2.97741588973999,
+  "div_loss": 0.2417826749951928,
+  "ablation_no_interaction": 0.0470703125,
+  "ablation_no_interaction_slot_cosine": 0.5106330246925354,
+  "mqar_pair_sweep": {
+    "4": 0.083203125,
+    "8": 0.0470703125,
+    "16": 0.03173828125,
+    "32": 0.02099609375,
+    "64": 0.020947265625
+  },
+  "falsifier_stability": "OK",
+  "falsifier_slot_cosine": "OK",
+  "falsifier_diversity": "PASS-DIVERSE",
+  "falsifier_mqar": "KILL",
+  "falsifier_pair_sweep": "KILL-COLLAPSES-LIKE-39",
+  "falsifier_interaction_ablation": "KILL-DECORATION",
+  "falsifier_gates": "OK",
+  "smoke_pass": true,
+  "smoke_acc_above_chance": true,
+  "smoke_cosine_below_46": true,
+  "smoke_input_gate_ok": true
+}

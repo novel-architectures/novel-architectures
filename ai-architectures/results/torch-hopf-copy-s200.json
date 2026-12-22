@@ -1,0 +1,130 @@
+{
+  "model": "hopf",
+  "task": "copy",
+  "steps": 200,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "key_dim": 16,
+  "val_dim": 16,
+  "n_iters": 4,
+  "beta_fixed": null,
+  "train_len": null,
+  "params": 83218,
+  "final_train_loss": 1.3351122260093689,
+  "seconds": 142.0,
+  "mean_read_entropy_step1": 2.000048992864322,
+  "late_read_entropy_step1": 1.8465455572586507,
+  "mean_read_entropy_stepT": 1.844016002047283,
+  "late_read_entropy_stepT": 1.5135274844433297,
+  "read_entropy_step1_traj": [
+    2.237,
+    2.051,
+    1.865,
+    1.847
+  ],
+  "read_entropy_stepT_traj": [
+    2.358,
+    1.949,
+    1.556,
+    1.514
+  ],
+  "key_spread_traj": [
+    0.332,
+    0.332,
+    0.299,
+    0.338
+  ],
+  "mean_key_spread": 0.3253713697195053,
+  "late_key_spread": 0.33839401602745056,
+  "energy_traj": [
+    [
+      -4.134,
+      -4.92,
+      -5.158,
+      -5.284,
+      -5.353
+    ],
+    [
+      -4.51,
+      -5.873,
+      -6.164,
+      -6.303,
+      -6.379
+    ],
+    [
+      -5.1,
+      -6.624,
+      -6.884,
+      -6.97,
+      -7.001
+    ],
+    [
+      -5.398,
+      -7.123,
+      -7.4,
+      -7.479,
+      -7.513
+    ]
+  ],
+  "delta_traj": [
+    [
+      0.7509,
+      0.3033,
+      0.1856,
+      0.1097
+    ],
+    [
+      0.9191,
+      0.3123,
+      0.1633,
+      0.0906
+    ],
+    [
+      1.0432,
+      0.3178,
+      0.1339,
+      0.0571
+    ],
+    [
+      1.136,
+      0.3257,
+      0.1155,
+      0.0492
+    ]
+  ],
+  "beta_traj": [
+    1.0,
+    1.014,
+    1.015,
+    1.01
+  ],
+  "late_beta": 1.0101903676986694,
+  "heldout_accuracy": 0.49228515625,
+  "eval_loss": 1.3302254319190978,
+  "key_spread": 0.33372217044234276,
+  "read_entropy_step1": 1.8429717448540033,
+  "read_entropy_stepT": 1.49458350627865,
+  "beta": 1.009903907775879,
+  "energy_traj_eval": [
+    -5.287,
+    -6.996,
+    -7.265,
+    -7.342,
+    -7.371
+  ],
+  "delta_traj_eval": [
+    1.1378,
+    0.3216,
+    0.1141,
+    0.0458
+  ],
+  "ablation_read": 0.06142578125,
+  "accuracy_n_iters_1": 0.48818359375,
+  "falsifier_stability": "OK",
+  "falsifier_key_spread": "OK",
+  "smoke_pass": true,
+  "smoke_energy_falling": true,
+  "smoke_sharpens": true,
+  "smoke_iter_helps": true
+}

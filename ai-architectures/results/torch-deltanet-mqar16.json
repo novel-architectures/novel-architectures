@@ -1,0 +1,17 @@
+{
+  "model": "deltanet",
+  "task": "mqar16",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.002,
+  "params": 91716,
+  "final_train_loss": 3.713978018760681,
+  "eval_loss": 3.7002170085906982,
+  "heldout_accuracy": 0.08740234375,
+  "seconds": 209.8,
+  "device": "cuda",
+  "cuda": true
+}

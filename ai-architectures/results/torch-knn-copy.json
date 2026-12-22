@@ -1,0 +1,19 @@
+{
+  "model": "knn",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "params": 106385,
+  "final_train_loss": 0.8592143380641937,
+  "seconds": 160.3,
+  "heldout_accuracy": 0.77236328125,
+  "eval_loss": 0.855753093957901,
+  "topk_hit_rate": 0.23173828125,
+  "lambda": 0.24581584334373474,
+  "vote_entropy": 0.5896288156509399,
+  "nn_dist": 0.7251514196395874,
+  "fourth_dist": 1.3627326488494873
+}

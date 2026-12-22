@@ -1,0 +1,14 @@
+{
+  "model": "transformer",
+  "task": "modadd",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 112738,
+  "final_train_loss": 0.9658396899700165,
+  "eval_loss": 2.2405174016952514,
+  "heldout_accuracy": 0.5578125,
+  "seconds": 66.4
+}

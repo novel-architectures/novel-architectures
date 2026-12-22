@@ -1,0 +1,16 @@
+{
+  "model": "armt",
+  "task": "multihop",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 1,
+  "d": 64,
+  "chunk": 16,
+  "params": 124996,
+  "final_train_loss": 2.2539623308181764,
+  "eval_loss": 2.213099789619446,
+  "heldout_accuracy": 0.447265625,
+  "seconds": 490.3,
+  "heldout_accuracy_shuffled": 0.238671875,
+  "write_beta": 0.03769293427467346
+}

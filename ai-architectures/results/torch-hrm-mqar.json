@@ -1,0 +1,16 @@
+{
+  "model": "hrm",
+  "task": "mqar",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 108352,
+  "final_train_loss": 0.6165310519933701,
+  "eval_loss": 0.6743191480636597,
+  "heldout_accuracy": 0.8484375,
+  "seconds": 1089.3,
+  "slow_delta": 33.78032684326172,
+  "fast_delta": 10.545764141612583
+}

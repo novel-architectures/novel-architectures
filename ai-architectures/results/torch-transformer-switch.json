@@ -1,0 +1,14 @@
+{
+  "model": "transformer",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 108352,
+  "final_train_loss": 2.0633139204978943,
+  "eval_loss": 2.07127161026001,
+  "heldout_accuracy": 0.4857421875,
+  "seconds": 171.0
+}

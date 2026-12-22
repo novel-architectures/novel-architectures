@@ -1,0 +1,2 @@
+step 0 loss_rcopy 4.276
+{"model": "comp63", "candidate": 63, "stage": 1, "stage_task": "rcopy", "steps": 200, "batch": 64, "seed": 0, "d": 64, "k_bits": 6, "params": 179864, "seconds": 60.1, "final_train_loss_rcopy": 2.776206707954407, "frozen_grad_max_abs": 0.0, "heldout_accuracy_rcopy": 0.0634765625, "eval_loss_rcopy": 2.7758836269378664, "mean_stack_depth": 3.9613836765289308, "stack_action_entropy": 0.18465754056626907, "stack_push_rate": 0.06587426078202696, "stack_pop_rate": 0.005297938630890366, "stage1_bar": "FAIL", "smoke_pass": false, "smoke_pop_ge_1pct": false}

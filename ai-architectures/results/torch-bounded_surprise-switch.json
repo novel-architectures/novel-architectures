@@ -1,0 +1,14 @@
+{
+  "model": "bounded_surprise",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "params": 95816,
+  "final_train_loss": 3.833283281326294,
+  "eval_loss": 3.8354820728302004,
+  "heldout_accuracy": 0.0615234375,
+  "seconds": 535.1
+}

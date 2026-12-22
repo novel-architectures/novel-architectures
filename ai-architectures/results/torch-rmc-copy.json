@@ -1,0 +1,18 @@
+{
+  "model": "rmc",
+  "task": "copy",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "params": 114834,
+  "final_train_loss": 1.4151363754272461,
+  "seconds": 878.6,
+  "heldout_accuracy": 0.5134765625,
+  "eval_loss": 1.406207835674286,
+  "slot_entropy": 1.591209071688354,
+  "slot_cosine": 0.9912653481587768,
+  "gate_i": 0.18402228319791902,
+  "gate_f": 0.9532584147527814
+}

@@ -1,0 +1,14 @@
+{
+  "model": "ttt_fastweight",
+  "task": "charlm",
+  "steps": 1500,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "params": 91587,
+  "final_train_loss": 1.6164993810653687,
+  "eval_loss": 1.6984986901283263,
+  "heldout_accuracy": 0.43280029296875,
+  "seconds": 498.6,
+  "val_perplexity": 5.465735466335731
+}

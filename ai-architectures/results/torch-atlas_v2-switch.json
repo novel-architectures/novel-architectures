@@ -1,0 +1,19 @@
+{
+  "model": "atlas_v2",
+  "task": "switch",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "chunk": 16,
+  "lr": 0.0005,
+  "params": 87622,
+  "final_train_loss": 3.9939634132385256,
+  "eval_loss": 3.9986828804016112,
+  "heldout_accuracy": 0.049609375,
+  "seconds": 471.5,
+  "device": "cuda",
+  "cuda": true,
+  "ns_resid": 5.56229829788208,
+  "gamma_mean": 0.9845607441205245
+}

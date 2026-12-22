@@ -1,0 +1,137 @@
+=== transformer mqar ===
+{"model": "transformer", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "params": 108352, "final_train_loss": 2.0810700941085813, "eval_loss": 2.0949867725372315, "heldout_accuracy": 0.4673828125, "seconds": 190.5}
+=== deltanet mqar ===
+{"model": "deltanet", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "params": 91712, "final_train_loss": NaN, "eval_loss": NaN, "heldout_accuracy": 0.01796875, "seconds": 522.2}
+=== hybrid31 mqar ===
+{"model": "hybrid31", "task": "mqar", "steps": 2000, "batch": 64, "seed": 0, "d": 64, "params": 183360, "final_train_loss": NaN, "eval_loss": NaN, "heldout_accuracy": 0.01796875, "seconds": 836.5}
+=== surprise_delta mqar ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 124, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 48, in run
+    model = build_model(model_name, vocab, d=d)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 400, in build_model
+    return SequenceModel(vocab, d, [surprise(), surprise()], "surprise_delta")
+                                    ^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 388, in surprise
+    return Block(d, SurpriseDeltaLayer(d))
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 126, in __init__
+    super().__init__(d, dk, dv)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 88, in __init__
+    nn.init.constant_(self.b_proj.bias, -2.0)
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/init.py", line 352, in constant_
+    return _no_grad_fill_(tensor, val)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/init.py", line 165, in _no_grad_fill_
+    return tensor.fill_(val)
+           ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'fill_'
+=== ttt_fastweight mqar ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 124, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 58, in run
+    logits = model(x)
+             ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 373, in forward
+    h = layer(h)
+        ^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 50, in forward
+    x = x + self.mixer(self.ln1(x))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 197, in forward
+    resid = torch.einsum("bck,bkd->bcv", kc, W) - vc
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/functional.py", line 372, in einsum
+    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: einsum(): output subscript v does not appear in the equation for any input operand
+=== transformer copy ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 124, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 57, in run
+    x, y, mask = get_batch(task, batch, seed=1000 + step)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/tasks.py", line 101, in get_batch
+    return batch_copy(batch, seed=seed, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/tasks.py", line 58, in batch_copy
+    y[:, out] = seq
+    ~^^^^^^^^
+RuntimeError: The expanded size of the tensor (15) must match the existing size (16) at non-singleton dimension 1.  Target sizes: [64, 15].  Tensor sizes: [64, 16]
+=== deltanet copy ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 124, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 48, in run
+    model = build_model(model_name, vocab, d=d)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 396, in build_model
+    return SequenceModel(vocab, d, [delta(), delta()], "deltanet")
+                                    ^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 385, in delta
+    return Block(d, DeltaLayer(d))
+                    ^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 88, in __init__
+    nn.init.constant_(self.b_proj.bias, -2.0)
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/init.py", line 352, in constant_
+    return _no_grad_fill_(tensor, val)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/init.py", line 165, in _no_grad_fill_
+    return tensor.fill_(val)
+           ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'fill_'
+=== surprise_delta copy ===
+Traceback (most recent call last):
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 124, in <module>
+    run(args.model, args.task, steps=args.steps, batch=args.batch, lr=args.lr)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/train.py", line 48, in run
+    model = build_model(model_name, vocab, d=d)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 400, in build_model
+    return SequenceModel(vocab, d, [surprise(), surprise()], "surprise_delta")
+                                    ^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 388, in surprise
+    return Block(d, SurpriseDeltaLayer(d))
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 126, in __init__
+    super().__init__(d, dk, dv)
+  File "/home/hatch/workspace/novel-ai-architecture/prototypes/torch_lab/models.py", line 88, in __init__
+    nn.init.constant_(self.b_proj.bias, -2.0)
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/init.py", line 352, in constant_
+    return _no_grad_fill_(tensor, val)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/novel-ai-architecture/venv/lib/python3.12/site-packages/torch/nn/init.py", line 165, in _no_grad_fill_
+    return tensor.fill_(val)
+           ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'fill_'
+=== transformer parity ===
+{"model": "transformer", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "params": 100354, "final_train_loss": 0.6936242651939392, "eval_loss": 0.6940871596336364, "heldout_accuracy": 0.4859375, "seconds": 124.5}
+=== deltanet parity ===
+{"model": "deltanet", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "params": 83718, "final_train_loss": 0.6933525383472443, "eval_loss": 0.6945300281047821, "heldout_accuracy": 0.4828125, "seconds": 336.9}
+=== surprise_delta parity ===
+{"model": "surprise_delta", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "params": 87818, "final_train_loss": NaN, "eval_loss": NaN, "heldout_accuracy": 0.4859375, "seconds": 347.3}
+=== ttt_fastweight parity ===
+{"model": "ttt_fastweight", "task": "parity", "steps": 1000, "batch": 64, "seed": 0, "d": 64, "params": 83460, "final_train_loss": 0.6934175574779511, "eval_loss": 0.6944656610488892, "heldout_accuracy": 0.4828125, "seconds": 115.6}
+=== ALL DONE ===

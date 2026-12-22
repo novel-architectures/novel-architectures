@@ -1,0 +1,22 @@
+{
+  "model": "rmc_comp",
+  "task": "multihop",
+  "steps": 2000,
+  "batch": 64,
+  "seed": 0,
+  "d": 64,
+  "lr": 0.002,
+  "params": 121538,
+  "final_train_loss": NaN,
+  "seconds": 414.5,
+  "heldout_accuracy": 0.01484375,
+  "eval_loss": NaN,
+  "slot_entropy": NaN,
+  "slot_cosine": NaN,
+  "gate_i": NaN,
+  "gate_f": NaN,
+  "slot_norm": NaN,
+  "mean_grad_norm": NaN,
+  "max_grad_norm": 0.7602828145027161,
+  "heldout_accuracy_shuffled": 0.01484375
+}

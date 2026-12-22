@@ -1,0 +1,54 @@
+{
+  "candidate": 226,
+  "chosen_lr": 0.0025,
+  "probes": [
+    {
+      "lr": 0.0025,
+      "val_ppl": 4.471694309210302
+    },
+    {
+      "lr": 0.005,
+      "val_ppl": 4.582661769268928
+    },
+    {
+      "lr": 0.01,
+      "val_ppl": 4.66223142773055
+    }
+  ],
+  "means": {
+    "primary": {
+      "val_ppl": 3.8258797151741986,
+      "test_ppl": 3.9480828727490813,
+      "per_seed_val": [
+        3.8261612764103297,
+        3.825598153938068
+      ]
+    },
+    "plain": {
+      "val_ppl": 3.8435330956335525,
+      "test_ppl": 3.9688066687108874,
+      "per_seed_val": [
+        3.8444231884159015,
+        3.8426430028512035
+      ]
+    },
+    "shuffled": {
+      "val_ppl": 3.8258797151741986,
+      "test_ppl": 3.9480828727490813,
+      "per_seed_val": [
+        3.8261612764103297,
+        3.825598153938068
+      ]
+    }
+  },
+  "bar_plain_minus_0p5": 3.3435330956335525,
+  "gap_plain_minus_primary": 0.01765338045935394,
+  "gap_shuffled_minus_primary": 0.0,
+  "permuted_coeff_diag": {
+    "primary_seed0_val_ppl": 3.8261612764103297,
+    "permuted_coeff_val_ppl": 3.8347227496158944,
+    "delta": 0.008561473205564774
+  },
+  "verdict": "PROOF KILLED",
+  "total_seconds": 1934.8
+}
