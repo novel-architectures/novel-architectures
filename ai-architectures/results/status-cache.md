@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4759 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4767 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
-- proof-337-ternstate384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- proof-337-stage1-summary.json: None steps=3000 acc=None
-- proof-337-lrprobe-ternstate384-lr0.0025-seed0.json: None steps=400 acc=None
-- proof-337-lrprobe-ternstate384-lr0.00125-seed0.json: None steps=400 acc=None
-- proof-337-entdeep384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- ckpt-337-ternstate384-seed0.json: None steps=None acc=None
-- ckpt-337-entdeep384-seed0.json: None steps=None acc=None
-- proof-336-stage1-summary.json: None steps=3000 acc=None
+- proof-338-stage1-summary.json: None steps=3000 acc=None
+- proof-338-silence384-d384-s3000-lr0.000625-seed0.json: charlm steps=3000 acc=None
+- proof-338-lrprobe-silence384-lr0.0025-seed0.json: None steps=400 acc=None
+- proof-338-lrprobe-silence384-lr0.00125-seed0.json: None steps=400 acc=None
+- proof-338-lrprobe-silence384-lr0.000625-seed0.json: None steps=400 acc=None
+- proof-338-entdeep384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
+- ckpt-338-silence384-seed0.json: None steps=None acc=None
+- ckpt-338-entdeep384-seed0.json: None steps=None acc=None
