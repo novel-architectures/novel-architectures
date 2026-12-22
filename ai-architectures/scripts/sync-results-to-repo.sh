@@ -128,6 +128,14 @@ fi
 
 if git status --porcelain | grep -q .; then
   git add ai-architectures
+  # Deletion guard (Dec 22, 2026): clone-reuse from a partial worktree staged
+  # 5661 deletions in a8579522. Sync never deletes; refuse mass deletions.
+  DELETED=$(git diff --cached --name-only --diff-filter=D | wc -l)
+  if [ "$DELETED" -gt 20 ]; then
+    echo "ABORT: sync would delete $DELETED files (partial clone?); not committing" >&2
+    git reset -q
+    exit 1
+  fi
   git commit -qm "Cosmo: sync results $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   git push -q
   echo "pushed $(git log -1 --oneline)"
