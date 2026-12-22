@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4798 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4809 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
-- proof-342-stage1-summary.json: None steps=3000 acc=None
-- proof-342-lrprobe-coag384-lr0.0025-seed0.json: None steps=400 acc=None
-- proof-342-lrprobe-coag384-lr0.00125-seed0.json: None steps=400 acc=None
-- proof-342-entdeep384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- proof-342-coag384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- ckpt-342-entdeep384-seed0.json: None steps=None acc=None
-- ckpt-342-coag384-seed0.json: None steps=None acc=None
-- proof-341-stage1-summary.json: None steps=3000 acc=None
+- proof-343-thermo128-seed0.json: None steps=None acc=None
+- proof-343-stage1-summary.json: None steps=2000 acc=None
+- proof-343-backprop128-seed0.json: None steps=None acc=None
+- proof-344-stage1-summary.json: None steps=3000 acc=None
+- proof-344-reserv384-d384-s3000-lr0.005-seed0.json: charlm steps=3000 acc=None
+- proof-344-lrprobe-reserv384-lr0.01-seed0.json: None steps=400 acc=None
+- proof-344-lrprobe-reserv384-lr0.005-seed0.json: None steps=400 acc=None
+- proof-344-lrprobe-reserv384-lr0.0025-seed0.json: None steps=400 acc=None

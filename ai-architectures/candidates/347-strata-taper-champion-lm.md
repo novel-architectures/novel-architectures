@@ -1,0 +1,18 @@
+# 347 STRATA TAPER (unequal MLP width through depth, exact champion budget)
+Trip 1 reserve (Dec 20), launched Dec 22 ~01:10 EST on Andrew Kaggle after 343 killed, parallel with 345 (Thomas Kaggle) and 346 (PC). Direction check owed after 346 does not idle the slot.
+
+Question: champion gives all 10 blocks the same SwiGLU h528. Is transformation work evenly spread through depth? Redistribute the same total MLP width as geological strata, two pre-registered directions, nothing else moves:
+- strataup384: h = [192,256,320,384,448,512,640,704,800,1024] (late blocks fat)
+- stratadown384: exact reverse [1024,800,704,640,512,448,384,320,256,192] (early blocks fat)
+- entdeep384 champion control: h528 uniform, lr 1.25e-3 inherited from 329, no re-probe.
+
+Ledger exact, byte-audited: sum(h)=5280 both candidates = 10x528 champion. Params identical 12,486,000 all arms (MLP params 3*d*sum(h) invariant; row-scale count invariant since total MLP rows 2*sum(h)+10*d invariant). Est coded identical 3,443,486B all arms; actual coded measured in-leg, charged coded-vs-coded. MACs/tok identical 12,423,552. State identical 122,880 floats. This is the purest allocation test in the run: params, bytes (est), MACs, state, depth, width, recipe all matched; only the depth-distribution of MLP width moves. Storage-matched claim class as champion (329).
+
+Protocol: stage1 seed0, 3000 steps, batch32 seq256, WSD warmup100, wd0.01, fp16 autocast + compile + FLA scan (house stack), tail-avg 64 (snaps 2400-3000), same batch stream all arms. Candidate lr probes {1.25,2.5}e-3 x400 + LEG-STRUCTURE extensions, winner inherited stage2 seed1. Leak (future-swap <1e-5), packed decoded-from-stream match, shuffled-scale, coder round-trip gates as 345. verify() asserts exact params/bytes/state, per-block h lists sum 5280, and scan equivalence. Checkpoints all arms ckpt-347-<arm>-seed0.json + latent .pt (config carries mlp_h_list).
+
+Bands locked BEFORE launch: PROMOTE best candidate gap0 > 0 vs in-leg entdeep384 tail64 (strict, because two candidate arms = selection bias, declared) AND leak + packed(decoded) + coded gates (saving >=8% of 2-bit counter AND actual coded <= 3,442,470 cap); stage2 PASS promoted direction 2-seed gap > +0.0235 (full control band, two-arm selection) AND abs <= 3.3504 AND gates both seeds; KILL both candidates gap0 < -0.02; between killed-by-band; no taper-shape/lr rescue sweep. Both directions reported whatever happens; the losing direction is data (sign of the depth gradient), not a rescue path.
+
+Why it could matter: 325 proved depth pays, 323 proved MLP allocation pays, but nobody has priced *where* in depth MLP width earns. If one direction separates, every future shape in the run gets a free depth-distribution rule at zero byte cost, and it compounds with depth at vessel scale. If both tie/kill, uniform allocation is confirmed optimal at this scale and the allocation lane closes cleanly, which the post-346 direction check needs to know.
+Scaling-potential lens (Thomas Dec 21, noted not focus): depth-distribution effects plausibly grow with depth; a toy-scale kill does not auto-close the axis at 50+ blocks, flag in verdict; bands honored at tested scale.
+Novelty honest: layer-wise width allocation is published in pruning/quantization literature; ours is the exact-budget two-direction taper test on the champion coded-byte chassis. G211 tapered hierarchy (screen scale, different trunk, -0.80/-1.11) is the warning precedent, named up front; this is MLP-only redistribution inside a uniform-width trunk, decoder/embedding untouched.
+Champion entdeep384 3.3269 stands storage-matched only. Spend $150.4/$200, free Kaggle only.
