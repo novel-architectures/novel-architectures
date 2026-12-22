@@ -1,0 +1,132 @@
+{
+  "candidate": "pc-noise-map",
+  "complete": false,
+  "rows": [
+    {
+      "group": "champ",
+      "arm": "entdeep384",
+      "seed": 2,
+      "lr": 0.00125,
+      "tail_val_ppl": 3.322158556260585,
+      "val_ppl": 3.3162408688666214,
+      "tail_test_ppl": 3.407392212103497,
+      "s_per_step": 0.1418,
+      "post_train_leak": 0.0,
+      "skipped_steps": 0
+    },
+    {
+      "group": "champ",
+      "arm": "entdeep384",
+      "seed": 3,
+      "lr": 0.00125,
+      "tail_val_ppl": 3.3309765270272873,
+      "val_ppl": 3.325519542364432,
+      "tail_test_ppl": 3.4147129572898858,
+      "s_per_step": 0.1205,
+      "post_train_leak": 0.0,
+      "skipped_steps": 0
+    },
+    {
+      "group": "champ",
+      "arm": "entdeep384",
+      "seed": 4,
+      "lr": 0.00125,
+      "tail_val_ppl": 3.321221929932916,
+      "val_ppl": 3.309428545213872,
+      "tail_test_ppl": 3.4108066012856506,
+      "s_per_step": 0.1441,
+      "post_train_leak": 0.0,
+      "skipped_steps": 0
+    },
+    {
+      "group": "champ",
+      "arm": "entdeep384",
+      "seed": 5,
+      "lr": 0.00125,
+      "tail_val_ppl": 3.337003176719444,
+      "val_ppl": 3.3322751868173635,
+      "tail_test_ppl": 3.412985045362298,
+      "s_per_step": 0.1167,
+      "post_train_leak": 0.0,
+      "skipped_steps": 0
+    },
+    {
+      "group": "champ",
+      "arm": "entdeep384",
+      "seed": 6,
+      "lr": 0.00125,
+      "tail_val_ppl": 3.3295457894386007,
+      "val_ppl": 3.3268614346111867,
+      "tail_test_ppl": 3.4138793125862428,
+      "s_per_step": 0.0688,
+      "post_train_leak": 0.0,
+      "skipped_steps": 0
+    },
+    {
+      "group": "champ",
+      "arm": "entdeep384",
+      "seed": 7,
+      "lr": 0.00125,
+      "tail_val_ppl": 3.3380635428337757,
+      "val_ppl": 3.3284533980106894,
+      "tail_test_ppl": 3.422595113501861,
+      "s_per_step": 0.061,
+      "post_train_leak": 0.0,
+      "skipped_steps": 0
+    },
+    {
+      "group": "champ",
+      "arm": "entdeep384",
+      "seed": 8,
+      "lr": 0.00125,
+      "tail_val_ppl": 3.3344877617308137,
+      "val_ppl": 3.328706145700835,
+      "tail_test_ppl": 3.419652507414928,
+      "s_per_step": 0.0658,
+      "post_train_leak": 0.0,
+      "skipped_steps": 0
+    },
+    {
+      "group": "champ",
+      "arm": "entdeep384",
+      "seed": 9,
+      "lr": 0.00125,
+      "tail_val_ppl": 3.3205895999198605,
+      "val_ppl": 3.3094842462163334,
+      "tail_test_ppl": 3.407556635301756,
+      "s_per_step": 0.0636,
+      "post_train_leak": 0.0,
+      "skipped_steps": 0
+    }
+  ],
+  "errors": {},
+  "champion_entdeep384_seeds2_9_tail64": {
+    "n": 8,
+    "mean": 3.3292558604829106,
+    "sd": 0.007151758620285006,
+    "min": 3.3205895999198605,
+    "max": 3.3380635428337757,
+    "vals": [
+      3.322158556260585,
+      3.3309765270272873,
+      3.321221929932916,
+      3.337003176719444,
+      3.3295457894386007,
+      3.3380635428337757,
+      3.3344877617308137,
+      3.3205895999198605
+    ]
+  },
+  "head12_seeds2_5_tail64": null,
+  "head12_paired_gaps": [],
+  "head12_gap_sd": null,
+  "champion_lr_variants": {
+    "0.000875": null,
+    "0.00175": null
+  },
+  "pre_registered_rule": "if head12 gap SD>0.01 PC stage1 becomes 2-seed default",
+  "rule_triggered": false,
+  "stack": "autocast_bf16_fla_scan_compile_reduce_overhead_pc",
+  "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+  "note": "QUEUE Q-pc-noise-map Dec22; champion now ghost384 but map measures entdeep384/head12 PC noise per locked queue spec; 18 arms x3000 steps"
+}
