@@ -1408,3 +1408,6 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-22 08:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-22 08:43 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-22 09:13 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-22 09:42 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-22 09:52 EST — driver tick: gate quiet, no leg actions, AWS $150.4/$200; hub CHANGED 4a3950f own Cosmo sync commit, comms diff empty, no Cosmortis message, seen recorded, alert cleared (clone-reuse skipped, execution-risk notice on clone output); housekeeping ok (autobot done, self-loop trainer none/kernel none/action ok, pacing weekly 100% additional 48% info only); daily audit already done 09:12 tick.
+2026-12-22 10:12 EST — gpu busy (None running, collector alive pid ?, ETA None, spend $150.4/$200), no action [arch-tick script gate]
