@@ -1,0 +1,27 @@
+{
+  "candidate": 345,
+  "kind": "teacher",
+  "stage": 2,
+  "arm": "teach512",
+  "params": 26273664,
+  "d": 512,
+  "heads": 8,
+  "n_blocks": 12,
+  "mlp_h": 704,
+  "quant": "none_plain_fp",
+  "lr": 0.000625,
+  "probe_ranked": [
+    [
+      4.083253370677674,
+      0.000625
+    ]
+  ],
+  "steps": 3000,
+  "tail_snaps": 0,
+  "tail_val_ppl": 3.198154957407685,
+  "tail_test_ppl": 3.2894407172921976,
+  "post_train_leak": 0.0,
+  "train_seconds": 1478.5,
+  "stored": false,
+  "note": "teacher trained in-leg, discarded after distillation, compute disclosed separate; student steps equal champion"
+}
