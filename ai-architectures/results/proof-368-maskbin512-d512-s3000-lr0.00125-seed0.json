@@ -1,0 +1,2194 @@
+{
+  "candidate": 368,
+  "kind": "headline",
+  "arm": "maskbin512",
+  "task": "charlm",
+  "stage": 1,
+  "steps": 3000,
+  "steps_executed": 3000,
+  "early_killed": false,
+  "diverged": false,
+  "schedule_steps": 3000,
+  "batch": 32,
+  "seed": 0,
+  "seq_len": 256,
+  "lr": 0.00125,
+  "warmup_steps": 100,
+  "schedule": "wsd",
+  "head_lr_frac": 1.0,
+  "head_wd": 0.01,
+  "wd": 0.01,
+  "lm_data": "wikitext2",
+  "params": 23775040,
+  "d": 512,
+  "H": 8,
+  "dk": 32,
+  "dv": 64,
+  "n_blocks": 10,
+  "mlp_h": 820,
+  "stride": 0,
+  "heads": 8,
+  "ternary": true,
+  "ternary_emb": false,
+  "stored_bytes": 3440480.0,
+  "stored_bytes_estimate_coded": 3440480,
+  "chunk": 64,
+  "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+  "stack": "autocast_bf16_fla_scan_pc_no_compile",
+  "code_rev": "unknown",
+  "dirty": false,
+  "primary_metric": "tail_val_ppl",
+  "state_floats_per_head": {
+    "per_layer_per_head": [
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048
+    ],
+    "avg_per_head": 2048,
+    "total_per_head_all_layers": 20480,
+    "n_blocks": 10,
+    "heads": 8,
+    "total_floats_all_heads_layers": 163840,
+    "state_bytes_fp32": 655360,
+    "state_bytes_bf16": 327680,
+    "state_bytes_int8": 163840
+  },
+  "val_eval_loss": 1.1945209708064795,
+  "val_perplexity": 3.3019756488586007,
+  "val_ppl10": 3.264925344223323,
+  "raw_val64": 3.3019756488586007,
+  "raw_val10": 3.264925344223323,
+  "val_accuracy": 0.6473808288574219,
+  "tail_val_perplexity": 3.339125489810987,
+  "tail_val_ppl10": 3.2971639795534062,
+  "tail_val64": 3.339125489810987,
+  "tail_val10": 3.2971639795534062,
+  "tail_test_perplexity": 3.421207590873416,
+  "tail_test_ppl10": 3.392437779173625,
+  "tail_snaps": 7,
+  "tail_snap_steps": [
+    2400,
+    2500,
+    2600,
+    2700,
+    2800,
+    2900,
+    3000
+  ],
+  "post_train_leak": 0.0,
+  "eval_batches": 64,
+  "verify_gates": {
+    "tail_snaps_ok": true,
+    "tail_snaps_expected": 7,
+    "post_train_leak_pass": true,
+    "post_train_leak_threshold": 1e-05,
+    "coder_roundtrip_exact": true,
+    "packed_match_pass": true,
+    "packed_match_delta": 1.964779283092355e-05,
+    "packed_match_threshold": 0.005,
+    "shuffled_scale_collapse_pass": false,
+    "shuffled_scale_delta": 0.04969325821772541,
+    "shuffled_scale_collapse_threshold": 0.2
+  },
+  "shuffled_scale_collapse_pass": false,
+  "shuffled_scale_delta": 0.04969325821772541,
+  "packed": {
+    "packed_val64": 3.339145137603818,
+    "packed_val10": 3.297210674530027,
+    "eager_ref_val64": 3.339125489810987,
+    "packed_codes_sha256": "5da3af8336c2daf894fbe1b4a33aaa9c6ed70b5e2eca88d63e3df281708c06ad",
+    "code_hist_neg_zero_pos": [
+      7870777,
+      7339580,
+      7870603
+    ],
+    "generated_code_hist_neg_zero_pos": null,
+    "entropy_coded": false,
+    "coder": "maskbin512: 1 sign bit/survivor packed per matrix +8B header, mask seed-regenerated bitwise, decode-from-stream packed eval",
+    "per_matrix_coded": [
+      {
+        "block": 0,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44841,
+          41680,
+          44551
+        ],
+        "survivors": 89392,
+        "mask_seed": 368000,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 0,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44726,
+          41680,
+          44666
+        ],
+        "survivors": 89392,
+        "mask_seed": 368001,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 0,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89429,
+          83360,
+          89355
+        ],
+        "survivors": 178784,
+        "mask_seed": 368002,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 0,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89252,
+          83360,
+          89532
+        ],
+        "survivors": 178784,
+        "mask_seed": 368003,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 0,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89286,
+          83360,
+          89498
+        ],
+        "survivors": 178784,
+        "mask_seed": 368004,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 0,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          142954,
+          133506,
+          143380
+        ],
+        "survivors": 286334,
+        "mask_seed": 368005,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 0,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143503,
+          133506,
+          142831
+        ],
+        "survivors": 286334,
+        "mask_seed": 368006,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 0,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          143293,
+          133506,
+          143041
+        ],
+        "survivors": 286334,
+        "mask_seed": 368007,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 1,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44781,
+          41680,
+          44611
+        ],
+        "survivors": 89392,
+        "mask_seed": 368100,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 1,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44924,
+          41680,
+          44468
+        ],
+        "survivors": 89392,
+        "mask_seed": 368101,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 1,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89611,
+          83360,
+          89173
+        ],
+        "survivors": 178784,
+        "mask_seed": 368102,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 1,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89429,
+          83360,
+          89355
+        ],
+        "survivors": 178784,
+        "mask_seed": 368103,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 1,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89486,
+          83360,
+          89298
+        ],
+        "survivors": 178784,
+        "mask_seed": 368104,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 1,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          142923,
+          133506,
+          143411
+        ],
+        "survivors": 286334,
+        "mask_seed": 368105,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 1,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143465,
+          133506,
+          142869
+        ],
+        "survivors": 286334,
+        "mask_seed": 368106,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 1,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          142814,
+          133506,
+          143520
+        ],
+        "survivors": 286334,
+        "mask_seed": 368107,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 2,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44646,
+          41680,
+          44746
+        ],
+        "survivors": 89392,
+        "mask_seed": 368200,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 2,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44529,
+          41680,
+          44863
+        ],
+        "survivors": 89392,
+        "mask_seed": 368201,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 2,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89512,
+          83360,
+          89272
+        ],
+        "survivors": 178784,
+        "mask_seed": 368202,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 2,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89231,
+          83360,
+          89553
+        ],
+        "survivors": 178784,
+        "mask_seed": 368203,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 2,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89754,
+          83360,
+          89030
+        ],
+        "survivors": 178784,
+        "mask_seed": 368204,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 2,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143101,
+          133506,
+          143233
+        ],
+        "survivors": 286334,
+        "mask_seed": 368205,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 2,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          142348,
+          133506,
+          143986
+        ],
+        "survivors": 286334,
+        "mask_seed": 368206,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 2,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          143343,
+          133506,
+          142991
+        ],
+        "survivors": 286334,
+        "mask_seed": 368207,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 3,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44854,
+          41680,
+          44538
+        ],
+        "survivors": 89392,
+        "mask_seed": 368300,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 3,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44557,
+          41680,
+          44835
+        ],
+        "survivors": 89392,
+        "mask_seed": 368301,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 3,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89586,
+          83360,
+          89198
+        ],
+        "survivors": 178784,
+        "mask_seed": 368302,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 3,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89494,
+          83360,
+          89290
+        ],
+        "survivors": 178784,
+        "mask_seed": 368303,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 3,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89402,
+          83360,
+          89382
+        ],
+        "survivors": 178784,
+        "mask_seed": 368304,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 3,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143063,
+          133506,
+          143271
+        ],
+        "survivors": 286334,
+        "mask_seed": 368305,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 3,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143412,
+          133506,
+          142922
+        ],
+        "survivors": 286334,
+        "mask_seed": 368306,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 3,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          142837,
+          133506,
+          143497
+        ],
+        "survivors": 286334,
+        "mask_seed": 368307,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 4,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44858,
+          41680,
+          44534
+        ],
+        "survivors": 89392,
+        "mask_seed": 368400,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 4,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44670,
+          41680,
+          44722
+        ],
+        "survivors": 89392,
+        "mask_seed": 368401,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 4,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89300,
+          83360,
+          89484
+        ],
+        "survivors": 178784,
+        "mask_seed": 368402,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 4,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89681,
+          83360,
+          89103
+        ],
+        "survivors": 178784,
+        "mask_seed": 368403,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 4,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89585,
+          83360,
+          89199
+        ],
+        "survivors": 178784,
+        "mask_seed": 368404,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 4,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143426,
+          133506,
+          142908
+        ],
+        "survivors": 286334,
+        "mask_seed": 368405,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 4,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          142496,
+          133506,
+          143838
+        ],
+        "survivors": 286334,
+        "mask_seed": 368406,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 4,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          143094,
+          133506,
+          143240
+        ],
+        "survivors": 286334,
+        "mask_seed": 368407,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 5,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44486,
+          41680,
+          44906
+        ],
+        "survivors": 89392,
+        "mask_seed": 368500,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 5,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44523,
+          41680,
+          44869
+        ],
+        "survivors": 89392,
+        "mask_seed": 368501,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 5,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89317,
+          83360,
+          89467
+        ],
+        "survivors": 178784,
+        "mask_seed": 368502,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 5,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89452,
+          83360,
+          89332
+        ],
+        "survivors": 178784,
+        "mask_seed": 368503,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 5,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89191,
+          83360,
+          89593
+        ],
+        "survivors": 178784,
+        "mask_seed": 368504,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 5,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          142856,
+          133506,
+          143478
+        ],
+        "survivors": 286334,
+        "mask_seed": 368505,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 5,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          142988,
+          133506,
+          143346
+        ],
+        "survivors": 286334,
+        "mask_seed": 368506,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 5,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          143398,
+          133506,
+          142936
+        ],
+        "survivors": 286334,
+        "mask_seed": 368507,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 6,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44585,
+          41680,
+          44807
+        ],
+        "survivors": 89392,
+        "mask_seed": 368600,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 6,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44820,
+          41680,
+          44572
+        ],
+        "survivors": 89392,
+        "mask_seed": 368601,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 6,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89396,
+          83360,
+          89388
+        ],
+        "survivors": 178784,
+        "mask_seed": 368602,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 6,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89674,
+          83360,
+          89110
+        ],
+        "survivors": 178784,
+        "mask_seed": 368603,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 6,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89378,
+          83360,
+          89406
+        ],
+        "survivors": 178784,
+        "mask_seed": 368604,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 6,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143095,
+          133506,
+          143239
+        ],
+        "survivors": 286334,
+        "mask_seed": 368605,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 6,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143303,
+          133506,
+          143031
+        ],
+        "survivors": 286334,
+        "mask_seed": 368606,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 6,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          142831,
+          133506,
+          143503
+        ],
+        "survivors": 286334,
+        "mask_seed": 368607,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 7,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44734,
+          41680,
+          44658
+        ],
+        "survivors": 89392,
+        "mask_seed": 368700,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 7,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44728,
+          41680,
+          44664
+        ],
+        "survivors": 89392,
+        "mask_seed": 368701,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 7,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89502,
+          83360,
+          89282
+        ],
+        "survivors": 178784,
+        "mask_seed": 368702,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 7,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89339,
+          83360,
+          89445
+        ],
+        "survivors": 178784,
+        "mask_seed": 368703,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 7,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89205,
+          83360,
+          89579
+        ],
+        "survivors": 178784,
+        "mask_seed": 368704,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 7,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143271,
+          133506,
+          143063
+        ],
+        "survivors": 286334,
+        "mask_seed": 368705,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 7,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143450,
+          133506,
+          142884
+        ],
+        "survivors": 286334,
+        "mask_seed": 368706,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 7,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          143488,
+          133506,
+          142846
+        ],
+        "survivors": 286334,
+        "mask_seed": 368707,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 8,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44667,
+          41680,
+          44725
+        ],
+        "survivors": 89392,
+        "mask_seed": 368800,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 8,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44742,
+          41680,
+          44650
+        ],
+        "survivors": 89392,
+        "mask_seed": 368801,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 8,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89445,
+          83360,
+          89339
+        ],
+        "survivors": 178784,
+        "mask_seed": 368802,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 8,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89172,
+          83360,
+          89612
+        ],
+        "survivors": 178784,
+        "mask_seed": 368803,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 8,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89369,
+          83360,
+          89415
+        ],
+        "survivors": 178784,
+        "mask_seed": 368804,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 8,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143444,
+          133506,
+          142890
+        ],
+        "survivors": 286334,
+        "mask_seed": 368805,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 8,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          142931,
+          133506,
+          143403
+        ],
+        "survivors": 286334,
+        "mask_seed": 368806,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 8,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          143031,
+          133506,
+          143303
+        ],
+        "survivors": 286334,
+        "mask_seed": 368807,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 9,
+        "mat": "Wq",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44560,
+          41680,
+          44832
+        ],
+        "survivors": 89392,
+        "mask_seed": 368900,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 9,
+        "mat": "Wk",
+        "shape": [
+          256,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          44763,
+          41680,
+          44629
+        ],
+        "survivors": 89392,
+        "mask_seed": 368901,
+        "stream_bytes": 11174,
+        "header_bytes": 8,
+        "coded_bytes": 11182
+      },
+      {
+        "block": 9,
+        "mat": "Wv",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89369,
+          83360,
+          89415
+        ],
+        "survivors": 178784,
+        "mask_seed": 368902,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 9,
+        "mat": "Wgate",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89401,
+          83360,
+          89383
+        ],
+        "survivors": 178784,
+        "mask_seed": 368903,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 9,
+        "mat": "Wo",
+        "shape": [
+          512,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          89481,
+          83360,
+          89303
+        ],
+        "survivors": 178784,
+        "mask_seed": 368904,
+        "stream_bytes": 22348,
+        "header_bytes": 8,
+        "coded_bytes": 22356
+      },
+      {
+        "block": 9,
+        "mat": "Wmup",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143347,
+          133506,
+          142987
+        ],
+        "survivors": 286334,
+        "mask_seed": 368905,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 9,
+        "mat": "Wmgate",
+        "shape": [
+          820,
+          512
+        ],
+        "hist_neg_zero_pos": [
+          143374,
+          133506,
+          142960
+        ],
+        "survivors": 286334,
+        "mask_seed": 368906,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      },
+      {
+        "block": 9,
+        "mat": "Wmdown",
+        "shape": [
+          512,
+          820
+        ],
+        "hist_neg_zero_pos": [
+          143175,
+          133506,
+          143159
+        ],
+        "survivors": 286334,
+        "mask_seed": 368907,
+        "stream_bytes": 35792,
+        "header_bytes": 8,
+        "coded_bytes": 35800
+      }
+    ],
+    "coded_code_bytes": 1968320,
+    "ledger_fixed_components": {
+      "scales_fp16": 84000,
+      "nonquant_fp16": 205440,
+      "embedding_bf16": 1180672,
+      "final_ln": 2048
+    },
+    "actual_coded_total_bytes": 3440480,
+    "twobit_counter_total_bytes": 7242400,
+    "coded_saving_bytes": 3801920,
+    "coded_saving_frac_of_twobit": 0.5249530542361648,
+    "coded_saving_frac_of_champion_stored": 1.1044163057339642,
+    "coder_roundtrip_exact": true,
+    "coder_encode_seconds": 0.0,
+    "coder_decode_seconds": 0.0,
+    "shuffled_scale_val64": 3.3888187480287124,
+    "packed_match_pass": true,
+    "packed_match_delta": 1.964779283092355e-05,
+    "shuffled_scale_collapse_pass": false,
+    "shuffled_scale_delta": 0.04969325821772541,
+    "shuffled_scale_collapse_threshold": 0.2
+  },
+  "checkpoint": {
+    "ckpt_json": "ckpt-368-maskbin512-seed0.json",
+    "ckpt_json_bytes": 4605686,
+    "ckpt_pt": "ckpt-368-maskbin512-seed0-latent-bf16.pt",
+    "ckpt_pt_bytes": 47609783,
+    "packed_codes_sha256": "5da3af8336c2daf894fbe1b4a33aaa9c6ed70b5e2eca88d63e3df281708c06ad",
+    "roundtrip_exact": true
+  },
+  "test_eval_loss": 1.217555943876505,
+  "test_perplexity": 3.3789193649939,
+  "test_ppl10": 3.3498224417080738,
+  "raw_test64": 3.3789193649939,
+  "raw_test10": 3.3498224417080738,
+  "test_accuracy": 0.6430187225341797,
+  "val_bucket_ce": [
+    1.2605686224997044,
+    1.1843061000108719,
+    1.1667467672377825,
+    1.166462367400527
+  ],
+  "final_train_loss": 1.1196577548980713,
+  "train_val_gap": 0.07486321590840816,
+  "clip_fraction": 0.076,
+  "skipped_steps": 0,
+  "scaler_final_scale": 1.0,
+  "scaler_scale_log": [
+    {
+      "step": 50,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 100,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 150,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 200,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 250,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 300,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 350,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 400,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 450,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 500,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 550,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 600,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 650,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 700,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 750,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 800,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 850,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 900,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 950,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1000,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1050,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1100,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1150,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1200,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1250,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1300,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1350,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1400,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1450,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1500,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1550,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1600,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1650,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1700,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1750,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1800,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1850,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1900,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 1950,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2000,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2050,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2100,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2150,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2200,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2250,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2300,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2350,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2400,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2450,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2500,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2550,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2600,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2650,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2700,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2750,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2800,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2850,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2900,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 2950,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    },
+    {
+      "step": 3000,
+      "scale": 1.0,
+      "skipped": 0,
+      "finite": true
+    }
+  ],
+  "grad_norm_mean": 0.5402195453643799,
+  "grad_norm_max": 8.029438018798828,
+  "train_seconds": 659.1,
+  "s_per_step": 0.2197,
+  "chars_seen": 24576000,
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "gate_mean_per_block": [
+    0.45130685716867447,
+    0.45138136157765985,
+    0.4593139044009149,
+    0.4500700430944562,
+    0.44159470591694117,
+    0.4683348103426397,
+    0.46263364143669605,
+    0.47391347168013453,
+    0.4241508049890399,
+    0.39225599355995655
+  ],
+  "gate_sat_per_block": [
+    0.10987672954797745,
+    0.06268993392586708,
+    0.06526710093021393,
+    0.08927272632718086,
+    0.08971715345978737,
+    0.1354057528078556,
+    0.12298526242375374,
+    0.1896529160439968,
+    0.22092554718255997,
+    0.3023419789969921
+  ],
+  "branch_ratio_per_block": [
+    6.912141054868698,
+    0.573483606800437,
+    0.39978268882259727,
+    0.41861561965197325,
+    0.29543563164770603,
+    0.34050646936520934,
+    0.26164759416133165,
+    0.3856496848165989,
+    0.33636926114559174,
+    0.350768088363111
+  ],
+  "stream_rms_per_block": [
+    0.3071992308832705,
+    0.7558505786582828,
+    1.0377850048244,
+    1.311074636876583,
+    1.5158952213823795,
+    1.7576894164085388,
+    1.9821624383330345,
+    2.3609559796750546,
+    2.8540590927004814,
+    3.7239820323884487
+  ],
+  "beta_mean_per_block": [
+    0.5868690405040979,
+    0.5123805785551667,
+    0.5181727465242147,
+    0.6135135563090444,
+    0.572796493768692,
+    0.4441201207228005,
+    0.587701047770679,
+    0.6833098046481609,
+    0.6960839834064245,
+    0.764547293074429
+  ],
+  "beta_std_per_block": [
+    0.29409751296043396,
+    0.35164508782327175,
+    0.3481026804074645,
+    0.3543485654518008,
+    0.3680644794367254,
+    0.3751959023065865,
+    0.3798958328552544,
+    0.38372580613940954,
+    0.3575280304066837,
+    0.33016346069052815
+  ],
+  "beta_max_per_block": [
+    0.9986749291419983,
+    0.9995133271440864,
+    0.9999083410948515,
+    0.999929616227746,
+    0.9999285601079464,
+    0.9999710489064455,
+    0.9999905042350292,
+    0.9999995827674866,
+    0.9999986924231052,
+    0.9999996982514858
+  ],
+  "beta_frac_gt1_per_block": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "gamma_mean_per_block": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612
+  ],
+  "alpha_mean_per_block": [
+    0.5615975987166166,
+    0.665494043380022,
+    0.7046916047111154,
+    0.6641475334763527,
+    0.7171182809397578,
+    0.7813581069931388,
+    0.7450057165697217,
+    0.7699085772037506,
+    0.8416116153821349,
+    0.8564139641821384
+  ],
+  "state_fro_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "mlp_ratio_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "key_cos_abs_per_block": [
+    0.5547011476010084,
+    0.31004328932613134,
+    0.25759206991642714,
+    0.3122057979926467,
+    0.2667527631856501,
+    0.2576132249087095,
+    0.24267423944547772,
+    0.33714411593973637,
+    0.29270079359412193,
+    0.4304657899774611
+  ],
+  "delta_out_rms_per_block": [
+    0.3441450041718781,
+    0.4621923789381981,
+    0.4716441542841494,
+    0.5696748429909348,
+    0.5253380239009857,
+    0.6043754359707236,
+    0.5758521445095539,
+    0.8063510218635201,
+    1.0120027707889676,
+    1.3508698251098394
+  ],
+  "sil_write_frac_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "sil_gate_mean_per_block": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "emb_rms": 0.033932480961084366,
+  "attn_lag_mean": null,
+  "attn_max_mean": null,
+  "hier_gate_mean": null,
+  "hier_gate_absmean": null,
+  "latent_rms_per_block": [
+    0.043605368584394455,
+    0.048830658197402954,
+    0.051709964871406555,
+    0.05279340222477913,
+    0.055213265120983124,
+    0.05749998241662979,
+    0.058399178087711334,
+    0.059661880135536194,
+    0.062314774841070175,
+    0.06574565172195435
+  ],
+  "student_final_train_ce": null,
+  "teach_alpha": null,
+  "distill_kd_final": 0.19546930491924286,
+  "distill_kd_weight_schedule": "w fixed 0.5",
+  "distill_kd_weight_mean_executed": 0.5,
+  "distill_kd_weight_first_last": [
+    0.5,
+    0.5
+  ],
+  "distill_temperature": 2.0,
+  "teacher_arm": "teach512",
+  "trainable_params": 23775040,
+  "frozen_params": 0
+}

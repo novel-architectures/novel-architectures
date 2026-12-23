@@ -1,0 +1,27 @@
+{
+  "candidate": 368,
+  "kind": "teacher",
+  "arm": "teach512",
+  "student": "maskbin512+ghost384 shared",
+  "seed": 0,
+  "params": 26273664,
+  "d": 512,
+  "heads": 8,
+  "n_blocks": 12,
+  "mlp_h": 704,
+  "quant": "none_plain_fp",
+  "lr": 0.000625,
+  "lr_note": "teach512 inherited 345, no probe",
+  "steps": 3000,
+  "tail_snaps": 0,
+  "tail_val_ppl": 3.191120491442615,
+  "tail_test_ppl": 3.2710628631700707,
+  "post_train_leak": 0.0,
+  "train_seconds": 386.4,
+  "stored": false,
+  "shared_by": [
+    "maskbin512",
+    "ghost384"
+  ],
+  "note": "shared teacher trained in-leg per seed: soft targets both students, discarded after distillation, compute disclosed separate; student steps equal"
+}
