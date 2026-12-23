@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4918 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4927 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
-- proof-369-teach512-teacher-seed0.json: None steps=3000 acc=None
-- proof-369-summary.json: None steps=3000 acc=None
-- proof-369-ghost384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- proof-369-entgate384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- proof-364-teach512attn-teacher-seed0.json: None steps=3000 acc=None
-- proof-364-teach512-teacher-seed0.json: None steps=3000 acc=None
-- proof-364-summary.json: None steps=3000 acc=None
-- proof-364-lrprobe-teach512attn-lr0.000938-seed0.json: None steps=400 acc=None
+- proof-368-teach512-teacher-seed0.json: None steps=3000 acc=None
+- proof-368-maskbin512-d512-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
+- proof-363-teach512B-teacher-seed0.json: None steps=3000 acc=None
+- proof-363-teach512A-teacher-seed0.json: None steps=3000 acc=None
+- proof-363-summary.json: None steps=3000 acc=None
+- proof-363-ghost384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
+- proof-363-ensghost384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
+- ckpt-363-ghost384-seed0.json: None steps=None acc=None

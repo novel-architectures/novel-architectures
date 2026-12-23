@@ -198,6 +198,13 @@ cmd_tick() {
     bash "$SCRIPTS/liveness.sh" --write >/dev/null
   fi
   log "liveness written"
+  # 1a. Legion dashboard pull (Dec 23 2026, Thomas: code only, no tokens).
+  # Deterministic SSH pull, writes both status copies; failure keeps the
+  # last good snapshot and never fails the tick. ~30m cadence here plus
+  # the Space-action ingest cron; page flags stale after 10m honestly.
+  if [ "$DRY_RUN" != 1 ]; then
+    timeout 45 python3 "$HOME/workspace/legion-dashboard/pull-legion.py" >/dev/null 2>&1 && log "legion dashboard pulled" || log "legion dashboard pull failed (last good kept)"
+  fi
   # 1b. Watchdog — auto-resume a dead recorded trainer (Thomas's rule
   # Nov 19: do this without being told).
   watchdog_resume
