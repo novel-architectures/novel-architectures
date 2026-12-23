@@ -1,0 +1,793 @@
+{
+  "candidate": "365",
+  "steps": 3000,
+  "means": {},
+  "verdict": "VOID-BUILD",
+  "verdict_spec": {
+    "candidate_arm": "graft384",
+    "candidate_arms": [
+      "graft384"
+    ],
+    "plain_arm": null,
+    "control_arms": [
+      {
+        "arm": "ghost384",
+        "band": 0.0235
+      }
+    ],
+    "metric_field": "tail_val_ppl",
+    "band_plain": null,
+    "band_control": 0.0235,
+    "absolute_val_max": 3.3036,
+    "pass_band_val_max": 3.3036,
+    "kill_gap_lt": -0.01,
+    "stage": 1,
+    "promote_gap0_gt": 0.01,
+    "control_band_locked": 0.0235,
+    "coded_saving_frac_min": 0.08,
+    "coded_total_max_bytes": 3442470,
+    "state_floats": {
+      "graft384": 122880,
+      "ghost384": 122880
+    },
+    "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+    "teacher_arm": "teach512",
+    "teacher_params": 26273664,
+    "teacher_lr": 0.000625,
+    "control_teacher_arm": "teach512",
+    "control_teacher_params": 26273664,
+    "teacher_shared_per_seed": true,
+    "distill_kd_weight_schedule": "fixed w=0.5 both students",
+    "distill_temperature": 2.0,
+    "recipe_lock": "AdamW lr1.25e-3 both students; shared teach512 lr0.625e-3; graft init structured prune of same teacher",
+    "note": "365 PRUNE-GRAFT GHOST PC: graft384 exact ghost384 shape/bytes, init structured prune of shared in-leg teach512 (probe-ranked channels/heads/blocks/MLP) then ghost recipe vs random-init ghost384 same teacher/batches, fixed w=0.5 T=2, teacher discarded compute disclosed not equal-compute, pre-train graft gate tail64 finite<6.0 else VOID-BUILD, permuted-channel diagnostic recorded, PROMOTE gap0>+0.01+gates then seed1, PASS 2-seed mean>+0.0235 abs<=3.3036 gates, KILL gap0<-0.01 else KILLED-BY-BAND, no channel/block/lr/T/w/heal rescue"
+  },
+  "primary_metric": "tail_val_ppl",
+  "stack": "autocast_bf16_fla_scan_pc_no_compile",
+  "benchmark_manifest": {
+    "schema_version": 2,
+    "dataset": {
+      "name": "wikitext2-raw-v1",
+      "train": {
+        "file": "train.txt",
+        "sha256": "c58d555a94ada0882d1e8c0b3dc7ba68e1c269da5ad9e7a057300245d130c4e8",
+        "size_bytes": 10951562
+      },
+      "val": {
+        "file": "valid.txt",
+        "sha256": "714a24a5de7459876f7cfdc64837e551dd7cde2a51f95b763ee083fff273e307",
+        "size_bytes": 1148007
+      },
+      "test": {
+        "file": "test.txt",
+        "sha256": "aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc",
+        "size_bytes": 1292013
+      }
+    },
+    "batch": 32,
+    "seq": 256,
+    "steps": 3000,
+    "chars_per_leg": 24576000,
+    "train_seeds": [
+      0,
+      1
+    ],
+    "eval_seeds": [
+      90000,
+      90001,
+      90002,
+      90003,
+      90004,
+      90005,
+      90006,
+      90007,
+      90008,
+      90009,
+      90010,
+      90011,
+      90012,
+      90013,
+      90014,
+      90015,
+      90016,
+      90017,
+      90018,
+      90019,
+      90020,
+      90021,
+      90022,
+      90023,
+      90024,
+      90025,
+      90026,
+      90027,
+      90028,
+      90029,
+      90030,
+      90031,
+      90032,
+      90033,
+      90034,
+      90035,
+      90036,
+      90037,
+      90038,
+      90039,
+      90040,
+      90041,
+      90042,
+      90043,
+      90044,
+      90045,
+      90046,
+      90047,
+      90048,
+      90049,
+      90050,
+      90051,
+      90052,
+      90053,
+      90054,
+      90055,
+      90056,
+      90057,
+      90058,
+      90059,
+      90060,
+      90061,
+      90062,
+      90063
+    ],
+    "eval_batches": 64,
+    "metric_definition": "perplexity = exp(mean token-level cross-entropy over the eval batches); lower is better",
+    "primary_metric": "tail_val_ppl",
+    "code_rev": "unknown",
+    "code_rev_source": "arg",
+    "dirty": false,
+    "arm_recipes": {
+      "graft384": {
+        "shape": "d384 H6 dk32 dv64 10blk untied + ternary SwiGLU h528 EXACT ghost384 champion shape/ledger, bf16 tied embedding, arithmetic-coded codes; PRUNE-GRAFT GHOST: init = structured prune of in-leg teach512 (top-384 residual channels by mean |activation| on 64 fixed probe batches seeds500000-500063, top-6 heads by mean |o*gate|, drop 2 blocks smallest residual contribution, per-block top-528 MLP h by mean |silu(gate)|), then exact ghost recipe 0.5*CE+0.5*T^2*KL T=2 vs same teach512, AdamW lr1.25e-3 wd0.01",
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp": "swiglu",
+        "mlp_h": 528,
+        "params": 12486000,
+        "stored_bytes": 3443486,
+        "macs_per_tok": 12423552,
+        "state_floats": 122880,
+        "teacher": {
+          "arm": "teach512",
+          "d": 512,
+          "heads": 8,
+          "dk": 32,
+          "dv": 64,
+          "n_blocks": 12,
+          "mlp_h": 704,
+          "params": 26273664,
+          "quant": "none_plain_fp",
+          "steps": 3000,
+          "lr": 0.000625,
+          "stored": false,
+          "shared_per_seed": true,
+          "note": "teach512 trained in-leg per seed, SHARED by graft384 (prune stock + soft targets) and ghost384 control, discarded; compute disclosed, not equal-compute"
+        },
+        "distill": {
+          "alpha_hard_ce": 0.5,
+          "temperature": 2.0,
+          "loss": "0.5*CE + 0.5*T^2*KL(student/T || teacher/T)"
+        },
+        "stored_bytes_note": "ESTIMATED coded total 3443486 identical ledger to ghost384 champion; actual coded measured in-leg, entropy noise around cap 3442470 disclosed-not-gated (345 precedent), saving>=8% gate charged, actual coded-vs-coded recorded; teacher not stored; pruned-init checkpoint saved",
+        "state_note": "state floats 122880 identical to champion",
+        "quant": "ternary_ste_levels_-1_0_1_x_absmean_row (embedding unquantized); codes arithmetic-coded",
+        "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+        "optimizer": "adamw(lr1.25e-3,wd0.01 trunk+head,nodecay holders,fused)",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "wsd warmup100 stable to 2700 linear cooldown to 0 at 3000",
+        "warmup_steps": 100,
+        "lr": 0.00125,
+        "lr_note": "inherited ghost384 lr1.25e-3 both students, no probes, no heal-steps rescue",
+        "batch": 32,
+        "seq": 256
+      },
+      "ghost384": {
+        "shape": "d384 H6 dk32 dv64 10blk untied + ternary SwiGLU h528 EXACT champion shape/ledger, bf16 tied embedding, arithmetic-coded codes; TEACHER GHOST control (345 champion recipe): random init, soft targets from shared per-seed teach512, loss 0.5*CE+0.5*T^2*KL T=2, all-AdamW lr1.25e-3; identical batches/steps to graft384, only init differs (365 in-leg control)",
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp": "swiglu",
+        "mlp_h": 528,
+        "params": 12486000,
+        "stored_bytes": 3443486,
+        "macs_per_tok": 12423552,
+        "state_floats": 122880,
+        "teacher": {
+          "arm": "teach512",
+          "d": 512,
+          "heads": 8,
+          "dk": 32,
+          "dv": 64,
+          "n_blocks": 12,
+          "mlp_h": 704,
+          "params": 26273664,
+          "quant": "none_plain_fp",
+          "steps": 3000,
+          "lr": 0.000625,
+          "stored": false,
+          "shared_per_seed": true,
+          "note": "same shared teach512 per seed as graft384 prune stock, in-leg, discarded"
+        },
+        "distill": {
+          "alpha_hard_ce": 0.5,
+          "temperature": 2.0,
+          "loss": "0.5*CE + 0.5*T^2*KL(student/T || teacher/T)"
+        },
+        "stored_bytes_note": "ESTIMATED coded total 3443486; actual coded re-measured in-leg coded-vs-coded; cap 3442470",
+        "quant": "ternary_ste_levels_-1_0_1_x_absmean_row (embedding unquantized); codes arithmetic-coded",
+        "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+        "optimizer": "adamw(lr1.25e-3,wd0.01 trunk+head,nodecay holders,fused)",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "wsd warmup100 stable to 2700 linear cooldown to 0 at 3000",
+        "warmup_steps": 100,
+        "lr": 0.00125,
+        "lr_note": "inherited from 345 ghost384, no re-probe",
+        "batch": 32,
+        "seq": 256
+      },
+      "teach512": {
+        "shape": "d512 H8 dk32 dv64 12blk + plain (non-ternary) SwiGLU h704 TEACHER ONLY, trained in-leg 3000 steps per seed, prune stock for graft384 + soft targets for both students (shared), discarded, not stored",
+        "d": 512,
+        "heads": 8,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 12,
+        "mlp": "swiglu",
+        "mlp_h": 704,
+        "params": 26273664,
+        "stored_bytes": 52547328,
+        "macs_per_tok": 25559040,
+        "state_floats": 196608,
+        "stored_bytes_note": "teacher NOT stored; figure is fp weight bytes for scale disclosure only",
+        "quant": "none_identity_plain",
+        "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+        "optimizer": "adamw(lr0.625e-3,wd0.01,nodecay holders,fused)",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "wsd warmup100 stable to 2700 linear cooldown to 0 at 3000",
+        "warmup_steps": 100,
+        "lr": 0.000625,
+        "lr_note": "inherited 345 probe winner (edge extension 0.625e-3 beat 1.25e-3), no re-probe",
+        "batch": 32,
+        "seq": 256
+      }
+    },
+    "library_versions": {
+      "torch": "2.11.0+cu128",
+      "flash-linear-attention": "0.6.2",
+      "numpy": "2.5.5",
+      "triton": "3.6.0"
+    },
+    "extra": {
+      "stack": "autocast_bf16_fla_scan_pc_no_compile",
+      "candidate": "365",
+      "staged": false,
+      "stage": 1,
+      "promote_gap_min": 0.01,
+      "leg": "365-prune-graft-ghost-seed0-plus-seed1-on-promote",
+      "arms": [
+        "graft384",
+        "ghost384",
+        "teach512"
+      ],
+      "use_compile": false
+    },
+    "config_hash": "80e4c70500b829c86955cd0f4d2c3186b6b0e61853455aca6f93d35520b0068d",
+    "run_hash": "7e49b3ec6fbd52ebbd1fad9d00ecfa95e36c56bced364d5163b3fbcfbe9338bf",
+    "manifest_hash": "7e49b3ec6fbd52ebbd1fad9d00ecfa95e36c56bced364d5163b3fbcfbe9338bf"
+  },
+  "stage": 1,
+  "leg": "365-prune-graft-ghost-seed0-plus-seed1-on-promote",
+  "gap_per_seed": [
+    null,
+    null
+  ],
+  "gap0": null,
+  "gap1": null,
+  "gap_ghost384_minus_graft384": null,
+  "mean_gap": null,
+  "promoted": false,
+  "passed": false,
+  "seeds_run": [
+    0
+  ],
+  "best_candidate": "graft384",
+  "absolute_val_max": 3.3036,
+  "absolute_ok": false,
+  "separated_over_ghost384": false,
+  "pass_by_band_not_separated": false,
+  "third_seed_owed_before_separation_claim": false,
+  "separation_note": "PASS band >+0.0235 is 2x noise SD 0.01177; PROMOTE gap0>+0.01+gates incl pre-train graft gate; no channel/block/lr/T/w/heal rescue; scaling-potential noted not focus: graft stock quality scales with teacher size, bands honored at tested scale",
+  "teachers": [
+    {
+      "arm": "teach512",
+      "student": "graft384+ghost384 shared",
+      "seed": 0,
+      "params": 26273664,
+      "d": 512,
+      "heads": 8,
+      "n_blocks": 12,
+      "mlp_h": 704,
+      "quant": "none_plain_fp",
+      "lr": 0.000625,
+      "lr_note": "teach512 inherited 345, no probe",
+      "steps": 3000,
+      "tail_snaps": 0,
+      "tail_val_ppl": 3.191120491442615,
+      "tail_test_ppl": 3.2710628631700707,
+      "post_train_leak": 0.0,
+      "train_seconds": 465.5,
+      "stored": false,
+      "shared_by": [
+        "graft384",
+        "ghost384"
+      ],
+      "note": "shared teacher trained in-leg per seed: graft prune stock + soft targets both students, discarded after distillation, compute disclosed separate; student steps equal"
+    }
+  ],
+  "teacher": {
+    "arm": "teach512",
+    "student": "graft384+ghost384 shared",
+    "seed": 0,
+    "params": 26273664,
+    "d": 512,
+    "heads": 8,
+    "n_blocks": 12,
+    "mlp_h": 704,
+    "quant": "none_plain_fp",
+    "lr": 0.000625,
+    "lr_note": "teach512 inherited 345, no probe",
+    "steps": 3000,
+    "tail_snaps": 0,
+    "tail_val_ppl": 3.191120491442615,
+    "tail_test_ppl": 3.2710628631700707,
+    "post_train_leak": 0.0,
+    "train_seconds": 465.5,
+    "stored": false,
+    "shared_by": [
+      "graft384",
+      "ghost384"
+    ],
+    "note": "shared teacher trained in-leg per seed: graft prune stock + soft targets both students, discarded after distillation, compute disclosed separate; student steps equal"
+  },
+  "graft_meta": {
+    "0": {
+      "pretrain_tail64": 29.543863785707323,
+      "pretrain_leak": 0.0,
+      "perm_pretrain_tail64": 30.10839599435759,
+      "perm_leak": 0.0,
+      "perm_worse": true,
+      "pretrain_gate_pass": false,
+      "kept_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "dropped_blocks": [
+        6,
+        9
+      ],
+      "kept_heads": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "block_contrib": [
+        24.83674880862236,
+        0.8195977061986923,
+        0.5184973878785968,
+        0.5070692533627152,
+        0.4491571239195764,
+        0.37711012409999967,
+        0.34076413977891207,
+        0.3917415449395776,
+        0.41723812231794,
+        0.3425021949224174,
+        0.41892808210104704,
+        0.5415171207860112
+      ],
+      "head_score": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probe_batches": 64,
+      "probe_seeds": [
+        500000,
+        500063
+      ],
+      "prune_seconds": 39.4,
+      "pruned_init_ckpt": "ckpt-365-graft384-pruned-init-seed0-latent-bf16.pt"
+    }
+  },
+  "void_build": true,
+  "distill_kd_weight_schedule": "fixed w=0.5 both students",
+  "distill_temperature": 2.0,
+  "recipe_lock": "adamw students lr1.25e-3; shared teach512 lr0.625e-3; graft init structured prune of same teacher",
+  "distill_kd_final": null,
+  "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+  "verify_gate_failures": [],
+  "promote_gap_min": 0.01,
+  "coded_gate": {
+    "saving_frac_min": 0.08,
+    "coded_total_max_bytes": 3442470,
+    "candidate_per_seed_actual_coded_total_bytes": null,
+    "candidate_per_seed_coded_saving_frac_of_twobit": null,
+    "candidate_gates_ok": false,
+    "champion_per_seed_actual_coded_total_bytes": null,
+    "champion_gates_ok": false,
+    "champion_note": "identical ledger both students; actual coded entropy noise around cap 3442470 disclosed-not-gated (339/345/349 precedent), saving>=8% charged, actual coded-vs-coded recorded; teacher not stored"
+  },
+  "chosen_lr": {
+    "graft384": 0.00125,
+    "ghost384": 0.00125,
+    "teach512": 0.000625
+  },
+  "probe_ranked": "no lr probes 365; student lr1.25e-3 inherited, shared teach512 lr0.625e-3 inherited 345; graft probe 64 fixed batches seeds500000-500063 activation-ranked channels/heads/blocks/MLP locked rules",
+  "headline_error": {},
+  "meta": {
+    "device": "NVIDIA GeForce RTX 4060 Ti",
+    "torch": "2.11.0+cu128",
+    "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+    "stack": "autocast_bf16_fla_scan_pc_no_compile",
+    "use_compile": false,
+    "compile_mode": null,
+    "eval_packed": "eager_raw",
+    "outdir": "/mnt/c/Users/bubby/ai-lab/out365",
+    "wt2_env": "/mnt/c/Users/bubby/ai-lab/data/wikitext2-raw-v1",
+    "bench_compile_graft384": {
+      "skipped": true,
+      "use_compile": false,
+      "stack": "autocast_bf16_fla_scan_pc_no_compile"
+    },
+    "smoke_teacher_student": {
+      "teacher_leak": 0.0,
+      "teacher_params": 26273664,
+      "graft_smoke": {
+        "kept_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "dropped_blocks": [
+          10,
+          11
+        ],
+        "kept_heads": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "graft384_kd_smoke": [
+        0.17066408693790436,
+        0.17019596695899963,
+        0.16905809938907623
+      ],
+      "ghost384_kd_smoke": [
+        0.17842715978622437,
+        0.17815479636192322,
+        0.17785781621932983
+      ]
+    },
+    "optimizer": "adamw(lr1.25e-3,wd0.01,fused) BOTH students; shared teach512 adamw lr0.625e-3",
+    "distill": "fixed w=0.5 T=2 both students; graft384 prune-init from shared teach512, ghost384 random init same teacher, teacher in-leg discarded compute disclosed not equal-compute"
+  },
+  "verify": {
+    "mechanism": "365 PRUNE-GRAFT GHOST PC: graft384 exact ghost384 shape/bytes, init structured prune of shared in-leg teach512 then ghost recipe vs random-init ghost384 same teacher/batches, fixed w=0.5 T=2, teacher discarded compute disclosed, pre-train graft gate tail64 finite<6.0 else VOID-BUILD, permuted-channel diagnostic recorded, PROMOTE gap0>+0.01+gates then seed1, PASS 2-seed mean>+0.0235 abs<=3.3036, KILL gap0<-0.01 else KILLED-BY-BAND, FLA bf16 eager USE_COMPILE=0, checkpoints both students/seeds + pruned init",
+    "stack": "autocast_bf16_fla_scan_pc_no_compile",
+    "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+    "n_blocks": {
+      "graft384": 10,
+      "ghost384": 10,
+      "plain": 6
+    },
+    "stored_bytes": {
+      "graft384": 3443486,
+      "ghost384": 3443486,
+      "plain": 3753282
+    },
+    "state_floats": {
+      "graft384": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 20480,
+        "n_blocks": 10,
+        "heads": 6,
+        "total_floats_all_heads_layers": 122880,
+        "state_bytes_fp32": 491520,
+        "state_bytes_bf16": 245760,
+        "state_bytes_int8": 122880
+      },
+      "ghost384": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 20480,
+        "n_blocks": 10,
+        "heads": 6,
+        "total_floats_all_heads_layers": 122880,
+        "state_bytes_fp32": 491520,
+        "state_bytes_bf16": 245760,
+        "state_bytes_int8": 122880
+      },
+      "plain": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 4,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      }
+    },
+    "kd_weight": {
+      "w_fixed": 0.5,
+      "teacher_for": {
+        "graft384": [
+          "teach512",
+          0.000625
+        ],
+        "ghost384": [
+          "teach512",
+          0.000625
+        ]
+      }
+    },
+    "graft384_ledger": {
+      "params": 12486000,
+      "est_coded": 3443486,
+      "cap": 3442470,
+      "state_floats": 122880,
+      "note": "exact champion shape/bytes; only init differs (graft prune vs random)"
+    },
+    "coder_selftest": {
+      "synthetic_symbols": 300000,
+      "synthetic_coded_bytes": 59406,
+      "synthetic_bits_per_symbol": 1.5842,
+      "roundtrip_exact": true,
+      "edge_cases_exact": true
+    },
+    "sched_wsd_3000": {
+      "0": 0.01,
+      "100": 1.0,
+      "2700": 1.0,
+      "2850": 0.5,
+      "3000": 0.0
+    },
+    "wd_groups_ok": true,
+    "fused_adamw": true,
+    "adamw_both_arms_ok": true,
+    "kd_grad_student_only": true,
+    "tail_snaps": [
+      2400,
+      2500,
+      2600,
+      2700,
+      2800,
+      2900,
+      3000
+    ],
+    "eval_batches": 64,
+    "batch_identity_ok": true,
+    "init_deterministic": true,
+    "quant_ternary_exact": true,
+    "cross_arm_init_identical": true,
+    "plain_identity": true,
+    "equiv_chunkwise_vs_naive": {
+      "graft384": {
+        "out_max_abs": 1.4901161193847656e-07,
+        "out_rel": 2.1681351825009187e-07,
+        "grad_norms": [
+          73.01811981201172,
+          74.35657501220703,
+          24.602815628051758,
+          33.98841094970703,
+          22.502748489379883
+        ]
+      },
+      "ghost384": {
+        "out_max_abs": 1.4901161193847656e-07,
+        "out_rel": 2.1681351825009187e-07,
+        "grad_norms": [
+          73.01811981201172,
+          74.35657501220703,
+          24.602815628051758,
+          33.98841094970703,
+          22.502748489379883
+        ]
+      }
+    },
+    "leak_graft384": 0.0,
+    "rf_graft384": [
+      0.99609375,
+      0.03643798828125,
+      0.033203125
+    ],
+    "eval_smoke_graft384": 1208.6051547495615,
+    "leaky_worst": 2.36328125,
+    "leak_ghost384": 0.0,
+    "rf_ghost384": [
+      0.99609375,
+      0.03643798828125,
+      0.033203125
+    ],
+    "eval_smoke_ghost384": 1208.6051547495615,
+    "grad_probe_ok": true,
+    "graft_build": {
+      "kept_blocks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "dropped_blocks": [
+        10,
+        11
+      ],
+      "kept_heads": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "leak": 0.0,
+      "random_teacher_val64": 1218.9763504581022,
+      "random_teacher_perm_val64": 1224.206684825489,
+      "probe_batches_verify": 8,
+      "probe_batches_leg": 64
+    },
+    "bench_compile_graft384": {
+      "skipped": true,
+      "use_compile": false,
+      "stack": "autocast_bf16_fla_scan_pc_no_compile"
+    },
+    "smoke_teacher_student": {
+      "teacher_leak": 0.0,
+      "teacher_params": 26273664,
+      "graft_smoke": {
+        "kept_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "dropped_blocks": [
+          10,
+          11
+        ],
+        "kept_heads": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "graft384_kd_smoke": [
+        0.17066408693790436,
+        0.17019596695899963,
+        0.16905809938907623
+      ],
+      "ghost384_kd_smoke": [
+        0.17842715978622437,
+        0.17815479636192322,
+        0.17785781621932983
+      ]
+    }
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "graft384": 0.07433870553970337
+    },
+    "projected_total_s": 2684.128932952881,
+    "projected_hours": 0.7455913702646891,
+    "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+    "stack": "autocast_bf16_fla_scan_pc_no_compile",
+    "use_compile": false
+  },
+  "bench_compile_graft384": {
+    "skipped": true,
+    "use_compile": false,
+    "stack": "autocast_bf16_fla_scan_pc_no_compile"
+  },
+  "gate_locked": {
+    "control_band": 0.0235,
+    "se_diff_2v2": 0.01177,
+    "note": "PROMOTE gap0>+0.01 AND gates both arms incl pre-train graft tail64 finite<6.0 then seed1 immediately same leg; PASS 2-seed mean gap>+0.0235 AND abs<=3.3036 AND leak+packed(decoded)+coded(saving>=8pct; identical-ledger cap entropy-noise disclosed-not-gated) gates both seeds; KILL gap0<-0.01; else KILLED-BY-BAND; dead graft VOID-BUILD not kill"
+  },
+  "spec": "365 PRUNE-GRAFT GHOST PC: graft384 exact ghost384 shape/bytes params12486000 state122880, init structured prune of shared in-leg teach512 d512H8 12blk h704 params26273664 lr0.625e-3 (top-384 channels mean|act| 64 probe batches seeds500000-500063, top-6 heads mean|o*gate|, drop 2 weakest blocks, per-block top-528 MLP h mean|silu(gate)|) then ghost recipe fixed w=0.5 T=2 vs random-init ghost384 same teacher/batches, teacher discarded not stored compute disclosed not equal-compute, BOTH students AdamW lr1.25e-3, FLA bf16 eager USE_COMPILE=0, no lr probes, pre-train graft gate tail64 finite<6.0 else VOID-BUILD, permuted-channel diagnostic recorded, seed1 on PROMOTE gap0>+0.01+gates, tail64, checkpoints both students/seeds + pruned init; PASS 2-seed mean gap>+0.0235 abs<=3.3036 gates, KILL gap0<-0.01 else KILLED-BY-BAND; no channel/block/lr/T/w/heal rescue",
+  "total_seconds": 555.8,
+  "candidate_arm_missing_from_means": true
+}

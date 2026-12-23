@@ -1,0 +1,26 @@
+{
+  "candidate": 355,
+  "kind": "teacher",
+  "arm": "teach512",
+  "seed": 1,
+  "params": 26273664,
+  "d": 512,
+  "heads": 8,
+  "n_blocks": 12,
+  "mlp_h": 704,
+  "quant": "none_plain_fp",
+  "lr": 0.000625,
+  "lr_note": "inherited 345 probe winner, no re-probe",
+  "steps": 3000,
+  "tail_snaps": 0,
+  "tail_val_ppl": 3.1937182946049276,
+  "tail_test_ppl": 3.280538292094605,
+  "post_train_leak": 0.0,
+  "train_seconds": 1096.2,
+  "stored": false,
+  "shared_by": [
+    "ghostmuon384",
+    "ghost384"
+  ],
+  "note": "teacher trained in-leg per seed, shared by both students, discarded after distillation, compute disclosed separate; student steps equal"
+}
