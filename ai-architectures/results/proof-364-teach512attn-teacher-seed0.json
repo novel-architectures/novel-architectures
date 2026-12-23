@@ -1,0 +1,28 @@
+{
+  "candidate": 364,
+  "kind": "teacher",
+  "arm": "teach512attn",
+  "student": "attnghost384",
+  "seed": 0,
+  "params": 26267136,
+  "d": 512,
+  "heads": 8,
+  "dk": 64,
+  "dv": 64,
+  "n_blocks": 12,
+  "mlp_h": 709,
+  "quant": "none_plain_fp",
+  "lr": 0.000417,
+  "lr_note": "probe {0.417,0.625,0.938}e-3 x400 seed0 winner locked",
+  "steps": 3000,
+  "tail_snaps": 0,
+  "tail_val_ppl": 3.297867617505285,
+  "tail_test_ppl": 3.389187682698666,
+  "post_train_leak": 0.0,
+  "train_seconds": 403.7,
+  "stored": false,
+  "shared_by": [
+    "attnghost384"
+  ],
+  "note": "teacher trained in-leg per seed for one student, discarded after distillation, compute disclosed separate; student steps equal"
+}

@@ -1,0 +1,440 @@
+{
+  "candidate": "366",
+  "steps": 0,
+  "means": {
+    "flip384": {
+      "tail_val_ppl": 3.2800692475833166,
+      "per_seed_tail_val": [
+        3.2730015299069217,
+        3.2871369652597116
+      ],
+      "post_train_leak": [
+        0.0,
+        0.0
+      ],
+      "n_seeds": 2,
+      "seeds": [
+        0,
+        1
+      ]
+    },
+    "ghost384": {
+      "tail_val_ppl": 3.2800692475833166,
+      "per_seed_tail_val": [
+        3.2730015299069217,
+        3.2871369652597116
+      ],
+      "post_train_leak": [
+        0.0,
+        0.0
+      ],
+      "n_seeds": 2,
+      "seeds": [
+        0,
+        1
+      ]
+    }
+  },
+  "verdict": "KILL",
+  "verdict_spec": {
+    "candidate_arm": "flip384",
+    "candidate_arms": [
+      "flip384"
+    ],
+    "plain_arm": null,
+    "control_arms": [
+      {
+        "arm": "ghost384",
+        "band": 0.0235
+      }
+    ],
+    "metric_field": "tail_val_ppl",
+    "band_plain": null,
+    "band_control": 0.0235,
+    "absolute_val_max": 3.3036,
+    "kill_gap_lt": null,
+    "stage": 0,
+    "promote_gap0_gt": null,
+    "note": "366 DISCRETE FLIP SEARCH eval/search-only verdict: PASS 2-seed mean gap (ghost384 parent - flip384, tail64) >+0.0235 AND abs<=3.3036 AND gates (identity 0 flips codes bitwise parent + parent recon within 0.001, leak <1e-5, packed decoded-from-stream match, coder round-trip on flipped weights, coded bytes recomputed vs cap 3442470 + entropy-noise disclosure, >cap*1.001 constrained byte-neutral); KILL gap<=+0.01, between killed-by-band; selection 512 train-split batches seeds700000-700511 disjoint tail64 val90000-90063, top4096 proxy candidates exact-verified cumulative chunks256 on 32-batch subset, 20000 accepted-flip budget/seed, scales fixed, per-seed wall cap 20min quota-adapted; no budget/split/proxy/scale rescue"
+  },
+  "primary_metric": "tail_val_ppl",
+  "stack": "autocast_fp16_compile",
+  "benchmark_manifest": {
+    "schema_version": 2,
+    "dataset": {
+      "name": "wikitext2-raw-v1",
+      "train": {
+        "file": "train.txt",
+        "sha256": "c58d555a94ada0882d1e8c0b3dc7ba68e1c269da5ad9e7a057300245d130c4e8",
+        "size_bytes": 10951562
+      },
+      "val": {
+        "file": "valid.txt",
+        "sha256": "714a24a5de7459876f7cfdc64837e551dd7cde2a51f95b763ee083fff273e307",
+        "size_bytes": 1148007
+      },
+      "test": {
+        "file": "test.txt",
+        "sha256": "aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc",
+        "size_bytes": 1292013
+      }
+    },
+    "batch": 32,
+    "seq": 256,
+    "steps": 1,
+    "chars_per_leg": 8192,
+    "train_seeds": [
+      0,
+      1
+    ],
+    "eval_seeds": [
+      90000,
+      90001,
+      90002,
+      90003,
+      90004,
+      90005,
+      90006,
+      90007,
+      90008,
+      90009,
+      90010,
+      90011,
+      90012,
+      90013,
+      90014,
+      90015,
+      90016,
+      90017,
+      90018,
+      90019,
+      90020,
+      90021,
+      90022,
+      90023,
+      90024,
+      90025,
+      90026,
+      90027,
+      90028,
+      90029,
+      90030,
+      90031,
+      90032,
+      90033,
+      90034,
+      90035,
+      90036,
+      90037,
+      90038,
+      90039,
+      90040,
+      90041,
+      90042,
+      90043,
+      90044,
+      90045,
+      90046,
+      90047,
+      90048,
+      90049,
+      90050,
+      90051,
+      90052,
+      90053,
+      90054,
+      90055,
+      90056,
+      90057,
+      90058,
+      90059,
+      90060,
+      90061,
+      90062,
+      90063
+    ],
+    "eval_batches": 64,
+    "metric_definition": "perplexity = exp(mean token-level cross-entropy over the eval batches); lower is better",
+    "primary_metric": "tail_val_ppl",
+    "code_rev": "unknown",
+    "code_rev_source": "arg",
+    "dirty": false,
+    "arm_recipes": {
+      "flip384": {
+        "shape": "d384 H6 dk32 dv64 10blk ternary SwiGLU h528 bf16 tied emb arithmetic-coded (366 ghost384 + greedy ternary flip search, scales fixed)",
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp": "swiglu",
+        "mlp_h": 528,
+        "params": 12486000,
+        "stored_bytes": 3442470,
+        "batch": 32,
+        "seq": 256
+      },
+      "ghost384": {
+        "shape": "d384 H6 dk32 dv64 10blk ternary SwiGLU h528 bf16 tied emb arithmetic-coded (345 champion parent, 0 flips)",
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp": "swiglu",
+        "mlp_h": 528,
+        "params": 12486000,
+        "stored_bytes": 3442470,
+        "batch": 32,
+        "seq": 256
+      }
+    },
+    "library_versions": {
+      "torch": "2.11.0+cu130",
+      "flash-linear-attention": "0.6.2",
+      "numpy": "2.1.3",
+      "triton": "3.6.0"
+    },
+    "extra": {
+      "stack": "autocast_fp16_compile",
+      "candidate": "366",
+      "staged": false,
+      "stage": 0,
+      "promote_gap_min": 0.01,
+      "stage2_arms": [
+        "flip384",
+        "ghost384"
+      ],
+      "training_steps": 0,
+      "untrained_eval_only": true,
+      "manifest_steps_floor_1_for_schema": true,
+      "parents": "345 ghost384 checkpoints seed0+seed1 (flip search start)"
+    },
+    "config_hash": "c32b5212fe2e5423628052840cac99da60e48cf344752776b66b1ef08a3017dc",
+    "run_hash": "20499e020f6ca74c796be16052f1ef6d0907c4b3ec0d7760673d679034af35e6",
+    "manifest_hash": "20499e020f6ca74c796be16052f1ef6d0907c4b3ec0d7760673d679034af35e6"
+  },
+  "stage": 0,
+  "total_seconds": 1180.1,
+  "meta": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "install_s": 5.3,
+    "install_rc": 0,
+    "fla_version": "0.6.2"
+  },
+  "parents": {
+    "ghost384:seed0": {
+      "path": "/kaggle/input/datasets/charlesblob/arch-358-soup-ckpts/ckpt-345-ghost384-seed0.json",
+      "packed_codes_sha256": "563e066cd0d6a981b0c2524f12b95b4d191b9a050cf4a7a5eafa73b0e8934c46",
+      "config": {
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp_h": 528,
+        "attn_blocks": [],
+        "teacher_ghost": true,
+        "teacher_arm": "teach512",
+        "attn_window": null
+      }
+    },
+    "ghost384:seed1": {
+      "path": "/kaggle/input/datasets/charlesblob/arch-358-soup-ckpts/ckpt-345-ghost384-seed1.json",
+      "packed_codes_sha256": "796649c0cbfdacd38faacfd62d6f4d41f9cb6a9102144ace87526ad65069d133",
+      "config": {
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp_h": 528,
+        "attn_blocks": [],
+        "teacher_ghost": true,
+        "teacher_arm": "teach512",
+        "attn_window": null
+      }
+    }
+  },
+  "results": {
+    "ghost384_parent_seed0": {
+      "tail_val_ppl": 3.2730015299069217,
+      "tail_val_ppl10": 3.2381012929017663,
+      "acc": 0.6506690979003906,
+      "leak": 0.0,
+      "recorded_tail64": 3.272992994901458,
+      "reconstruction_delta": 8.535005463716772e-06,
+      "codes_sha256": "337dc3d1a4f2c15ef591a6608ccb6b1bb7153958d912790b53d1bfee47d84419"
+    },
+    "ghost384_parent_seed1": {
+      "tail_val_ppl": 3.2871369652597116,
+      "tail_val_ppl10": 3.239937994322059,
+      "acc": 0.6494388580322266,
+      "leak": 0.0,
+      "recorded_tail64": 3.2871320425565402,
+      "reconstruction_delta": 4.9227031713172664e-06,
+      "codes_sha256": "29731fcda592cc356dd5caa65b76383f05f909967a735e3e34d7fa293aecd026"
+    },
+    "flip384_seed0": {
+      "tail_val_ppl": 3.2730015299069217,
+      "tail_val_ppl10": 3.2381012929017663,
+      "acc": 0.6506690979003906,
+      "leak": 0.0,
+      "coded_stream_bytes": 2372822,
+      "fixed_bytes": {
+        "scales_fp16": 59520,
+        "nonquant_fp16": 123360,
+        "embedding_bf16": 885504,
+        "final_ln": 1536
+      },
+      "coded_total_bytes": 3442742,
+      "cap_bytes": 3442470,
+      "coded_vs_cap_bytes": 272,
+      "coded_saving_frac_of_twobit": 0.15310199944897074,
+      "packed_decoded_match": true,
+      "ckpt_path": "/kaggle/working/ckpt-366-flip384-seed0.json",
+      "packed_codes_sha256": "337dc3d1a4f2c15ef591a6608ccb6b1bb7153958d912790b53d1bfee47d84419"
+    },
+    "flip384_seed1": {
+      "tail_val_ppl": 3.2871369652597116,
+      "tail_val_ppl10": 3.239937994322059,
+      "acc": 0.6494388580322266,
+      "leak": 0.0,
+      "coded_stream_bytes": 2372840,
+      "fixed_bytes": {
+        "scales_fp16": 59520,
+        "nonquant_fp16": 123360,
+        "embedding_bf16": 885504,
+        "final_ln": 1536
+      },
+      "coded_total_bytes": 3442760,
+      "cap_bytes": 3442470,
+      "coded_vs_cap_bytes": 290,
+      "coded_saving_frac_of_twobit": 0.1530975715354036,
+      "packed_decoded_match": true,
+      "ckpt_path": "/kaggle/working/ckpt-366-flip384-seed1.json",
+      "packed_codes_sha256": "29731fcda592cc356dd5caa65b76383f05f909967a735e3e34d7fa293aecd026"
+    }
+  },
+  "identity_ok": true,
+  "reconstruction_ok": true,
+  "gap_per_seed": [
+    0.0,
+    0.0
+  ],
+  "mean_gap": 0.0,
+  "gap_ghost384_minus_flip384": 0.0,
+  "gates_ok": true,
+  "coder_selftest": {
+    "synthetic_symbols": 300000,
+    "synthetic_coded_bytes": 59406,
+    "synthetic_bits_per_symbol": 1.5842,
+    "roundtrip_exact": true,
+    "edge_cases_exact": true
+  },
+  "flip_info": {
+    "flip384:seed0": {
+      "coded_stream_bytes": 2372822,
+      "fixed_bytes": {
+        "scales_fp16": 59520,
+        "nonquant_fp16": 123360,
+        "embedding_bf16": 885504,
+        "final_ln": 1536
+      },
+      "coded_total_bytes": 3442742,
+      "cap_bytes": 3442470,
+      "coded_vs_cap_bytes": 272,
+      "coded_saving_frac_of_twobit": 0.15310199944897074,
+      "packed_decoded_match": true,
+      "ckpt_path": "/kaggle/working/ckpt-366-flip384-seed0.json",
+      "packed_codes_sha256": "337dc3d1a4f2c15ef591a6608ccb6b1bb7153958d912790b53d1bfee47d84419"
+    },
+    "flip384:seed1": {
+      "coded_stream_bytes": 2372840,
+      "fixed_bytes": {
+        "scales_fp16": 59520,
+        "nonquant_fp16": 123360,
+        "embedding_bf16": 885504,
+        "final_ln": 1536
+      },
+      "coded_total_bytes": 3442760,
+      "cap_bytes": 3442470,
+      "coded_vs_cap_bytes": 290,
+      "coded_saving_frac_of_twobit": 0.1530975715354036,
+      "packed_decoded_match": true,
+      "ckpt_path": "/kaggle/working/ckpt-366-flip384-seed1.json",
+      "packed_codes_sha256": "29731fcda592cc356dd5caa65b76383f05f909967a735e3e34d7fa293aecd026"
+    }
+  },
+  "search": {
+    "seed0": {
+      "accepted_flips": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "selection_ce_start": 1.1139393178746104,
+          "subset32_ce_after": 1.1087828427553177,
+          "accepted_round": 0,
+          "accepted_total": 0,
+          "chunks_kept": 0,
+          "chunks_tried": 1,
+          "top_proxy_score": 1.762600732035935e-07,
+          "est_coded_bytes": 3442693.5917403107,
+          "byte_constrained": false,
+          "elapsed_s": 500.5
+        }
+      ],
+      "selection_ce_before": 1.1139400308020413,
+      "selection_ce_after": 1.1139400308020413,
+      "subset32_ce_before": 1.1087828427553177,
+      "subset32_ce_after": 1.1087828427553177,
+      "parent_tail64": 3.2730015299069217,
+      "flip_tail64": 3.2730015299069217,
+      "search_seconds": 618.2,
+      "byte_constrained": false
+    },
+    "seed1": {
+      "accepted_flips": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "selection_ce_start": 1.115576836746186,
+          "subset32_ce_after": 1.1106777116656303,
+          "accepted_round": 0,
+          "accepted_total": 0,
+          "chunks_kept": 0,
+          "chunks_tried": 1,
+          "top_proxy_score": 3.1509262043982744e-07,
+          "est_coded_bytes": 3442713.56055205,
+          "byte_constrained": false,
+          "elapsed_s": 103.2
+        }
+      ],
+      "selection_ce_before": 1.1155759571120143,
+      "selection_ce_after": 1.1155759571120143,
+      "subset32_ce_before": 1.1106777116656303,
+      "subset32_ce_after": 1.1106777116656303,
+      "parent_tail64": 3.2871369652597116,
+      "flip_tail64": 3.2871369652597116,
+      "search_seconds": 221.3,
+      "byte_constrained": false
+    }
+  },
+  "selection": {
+    "split": "train",
+    "seeds": [
+      700000,
+      700511
+    ],
+    "batches": 512,
+    "verify_subset_batches": 32,
+    "tail64_split": "val",
+    "tail64_seeds": [
+      90000,
+      90063
+    ],
+    "disjoint": "different split files (train.txt vs valid.txt) and disjoint seed ranges"
+  },
+  "spec": "366 DISCRETE FLIP SEARCH eval/search-only: greedy adjacent ternary flips of ghost384 345 ckpts, scales fixed, selection 512 train-split batches seeds700000-700511 CE only disjoint tail64 val90000-90063, gradxstep proxy one backward pass/round over selection, top4096 exact-verified cumulative chunks256 on 32-batch subset kept only if exact CE improves, 20000 accepted budget/seed, stop subset improvement<=1e-4/round, per-seed wall cap 20min quota-adapted (spec 2h PC) kernel soft deadline 50min, identity 0 flips codes bitwise + parent recon within 0.001 gate, byte guard coded recomputed exact vs cap3442470 +noise disclosure constrained byte-neutral over cap*1.001, leak<1e-5 packed match coder round-trip flipped ckpts saved; PASS 2-seed gap>+0.0235 abs<=3.3036+gates, POSITIVE-SUB-BAND +0.01<gap<=+0.0235, KILL <=+0.01, no budget/split/proxy/scale rescue"
+}
