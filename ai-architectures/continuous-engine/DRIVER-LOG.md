@@ -1583,3 +1583,4 @@ Append-only log. One line per driver run: timestamp + decision. Never rewrite hi
 2026-12-24 03:42 EST — slots (pc=385/held-morning-gpu-unlock ETA None, kaggle-andrew=367/parked-quota ETA None, kaggle-thomas=366/complete ETA 2026-12-22T20:44, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-24 04:12 EST — slots (pc=385/held-morning-gpu-unlock ETA None, kaggle-andrew=367/parked-quota ETA None, kaggle-thomas=366/complete ETA 2026-12-22T20:44, spend $150.4/$200), no action [arch-tick script gate]
 2026-12-24 04:42 EST — slots (pc=385/held-until-8am-thomas-order ETA None, kaggle-andrew=367/parked-quota ETA None, kaggle-thomas=366/complete ETA 2026-12-22T20:44, spend $150.4/$200), no action [arch-tick script gate]
+2026-12-24 05:12 EST — slots (pc=385/held-until-8am-thomas-order ETA None, kaggle-andrew=367/parked-quota ETA None, kaggle-thomas=366/complete ETA 2026-12-22T20:44, spend $150.4/$200), no action [arch-tick script gate]
