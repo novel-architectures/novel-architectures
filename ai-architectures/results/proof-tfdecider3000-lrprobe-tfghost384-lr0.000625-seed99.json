@@ -1,0 +1,15 @@
+{
+  "candidate": "tfdecider3000",
+  "kind": "lrprobe",
+  "arm": "tfghost384",
+  "seed": 99,
+  "lr": 0.000625,
+  "steps": 400,
+  "schedule_steps": 3000,
+  "warmup_steps": 100,
+  "ce_only": true,
+  "val_perplexity": 4.7722347832866765,
+  "raw_val64": 4.7722347832866765,
+  "stack": "autocast_fp16_compile_aws",
+  "stage": "3000-step-stage decider probe (NOT 48000-step champion horizon)"
+}
