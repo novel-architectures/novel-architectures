@@ -1,0 +1,27 @@
+{
+  "candidate": "tfdecider3000",
+  "kind": "teacher",
+  "arm": "teach512",
+  "student": "ghost384",
+  "seed": 1,
+  "params": 26273664,
+  "d": 512,
+  "heads": 8,
+  "n_blocks": 12,
+  "mlp_h": 704,
+  "quant": "none_plain_fp",
+  "lr": 0.000625,
+  "lr_note": "teach512 inherited 345, no probe; ONE shared teacher both students",
+  "steps": 3000,
+  "tail_snaps": 0,
+  "tail_val_ppl": 3.2054992545225893,
+  "tail_test_ppl": 3.286460009713517,
+  "post_train_leak": 0.0,
+  "train_seconds": 1092.3,
+  "stored": false,
+  "shared_by": [
+    "tfghost384",
+    "ghost384"
+  ],
+  "note": "ONE teacher trained in-leg per seed shared by both students (363 nested precedent), discarded after distillation, compute disclosed; student steps equal"
+}
