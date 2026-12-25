@@ -1,0 +1,188 @@
+{
+  "candidate": "398",
+  "steps": 6000,
+  "means": {},
+  "verdict": "FALSIFIER-KILL",
+  "verdict_spec": {
+    "candidate_arm": "ensghost384",
+    "candidate_arms": [
+      "ensghost384"
+    ],
+    "plain_arm": null,
+    "control_arms": [
+      {
+        "arm": "xxlongghost384",
+        "band": 0.0235
+      }
+    ],
+    "metric_field": "tail_val_ppl",
+    "band_plain": null,
+    "band_control": 0.0235,
+    "absolute_val_max": 3.0507,
+    "pass_band_val_max": 3.0507,
+    "kill_gap_lt": -0.01,
+    "stage": 0,
+    "promote_gap0_gt": 0.01,
+    "control_band_locked": 0.0235,
+    "falsifier": {
+      "steps": 6000,
+      "arms": [
+        "ensghost384",
+        "xxlongghost384",
+        "ensghost384-repeat"
+      ],
+      "gates": "6k falsifier paired gap (single-teacher control - ensemble) >+0.01 to spend 24000; <=+0.01 = KILL per spec candidates/398-ensemble-teacher-horizon-ghost-champion-lm.md bands"
+    },
+    "compute_unmatched": true,
+    "compute_unmatched_note": "teacher-side 3x forwards ensghost384; student steps/bytes matched; crown wording would have carried 3x teacher compute",
+    "champion_abs_ref": 2.9901,
+    "note": "398 ENSEMBLE-TEACHER HORIZON GHOST PC: ensghost384 exact champion stored shape/bytes, KD logit-average of 3 teach512 (seeds0/1/2) vs xxlongghost384 single-teacher KD, 6k falsifier first; PROMOTE gap0>+0.01+gates then seed1, PASS 2-seed mean>+0.0235 abs<=3.0507 gates, KILL gap0<-0.01 or 6k falsifier paired gap<=+0.01, crown only abs<2.9901, no rescue"
+  },
+  "primary_metric": "tail_val_ppl",
+  "stage": 0,
+  "leg": "398-ensemble-teacher-horizon-ghost-falsifier6k-then-seed0-plus-seed1-on-promote",
+  "gap_per_seed": [
+    0.007147780574613183,
+    null
+  ],
+  "gap0": 0.007147780574613183,
+  "gap1": null,
+  "gap_xxlongghost384_minus_ensghost384": 0.007147780574613183,
+  "mean_gap": 0.007147780574613183,
+  "promoted": false,
+  "passed": false,
+  "seeds_run": [
+    0
+  ],
+  "best_candidate": "ensghost384",
+  "absolute_val_max": 3.0507,
+  "absolute_ok": false,
+  "champion_abs_ref": 2.9901,
+  "crown_eligible": false,
+  "under_3_0": false,
+  "void_reason": null,
+  "falsifier": {
+    "status": "ok",
+    "passed": false,
+    "steps": 6000,
+    "seed": 0,
+    "metric": "raw_val64",
+    "metric_note": "tail64 unavailable: tail_val_perplexity is None in all three 6k arm JSONs (tail_snaps=0 at 6000 steps); paired gap computed on raw_val64, same 64-batch eval both arms; no tail64 invented",
+    "ens_raw_val64": 3.115657189458424,
+    "single_raw_val64": 3.1228049700330374,
+    "repeat_raw_val64": 3.124528566435686,
+    "ens_tail64": null,
+    "single_tail64": null,
+    "repeat_tail64": null,
+    "gap_ens": 0.007147780574613183,
+    "gap_repeat": -0.0017235964026487416,
+    "require_gap_gt": 0.01,
+    "gates": {
+      "falsifier_gap_gt_0.01": false,
+      "teacher_gate_pass": true,
+      "teacher_ensemble_minus_single_gap": 0.117841156902176,
+      "teacher_gate_required_gap": 0.05,
+      "member_pairwise_kl_mean": 0.1169059087599938
+    },
+    "arm_files": [
+      "results/proof-398-ensghost384-falsifier6k-seed0.json",
+      "results/proof-398-xxlongghost384-falsifier6k-seed0.json",
+      "results/proof-398-ensghost384-falsifier6k-repeat-seed0.json"
+    ],
+    "arm_train_seconds": {
+      "ensghost384": 1187.9,
+      "xxlongghost384": 658.8,
+      "ensghost384_repeat": 1191.7
+    }
+  },
+  "teachers": {
+    "members": [
+      {
+        "arm": "teach512",
+        "seed": 0,
+        "params": 26273664,
+        "d": 512,
+        "heads": 8,
+        "n_blocks": 12,
+        "mlp_h": 704,
+        "quant": "none_plain_fp",
+        "lr": 0.000625,
+        "lr_note": "teach512 inherited 345, no probe; ensemble member",
+        "steps": 3000,
+        "tail_snaps": 0,
+        "tail_val_ppl": 3.191120491442615,
+        "tail_test_ppl": 3.2710628631700707,
+        "post_train_leak": 0.0,
+        "train_seconds": 332.0,
+        "stored": false,
+        "note": "ensemble member trained in-leg once, fixed across student seeds, discarded"
+      },
+      {
+        "arm": "teach512",
+        "seed": 1,
+        "params": 26273664,
+        "d": 512,
+        "heads": 8,
+        "n_blocks": 12,
+        "mlp_h": 704,
+        "quant": "none_plain_fp",
+        "lr": 0.000625,
+        "lr_note": "teach512 inherited 345, no probe; ensemble member",
+        "steps": 3000,
+        "tail_snaps": 0,
+        "tail_val_ppl": 3.2018268310930207,
+        "tail_test_ppl": 3.2830558032531005,
+        "post_train_leak": 0.0,
+        "train_seconds": 332.1,
+        "stored": false,
+        "note": "ensemble member trained in-leg once, fixed across student seeds, discarded"
+      },
+      {
+        "arm": "teach512",
+        "seed": 2,
+        "params": 26273664,
+        "d": 512,
+        "heads": 8,
+        "n_blocks": 12,
+        "mlp_h": 704,
+        "quant": "none_plain_fp",
+        "lr": 0.000625,
+        "lr_note": "teach512 inherited 345, no probe; ensemble member",
+        "steps": 3000,
+        "tail_snaps": 0,
+        "tail_val_ppl": 3.185734911519267,
+        "tail_test_ppl": 3.26553260389025,
+        "post_train_leak": 0.0,
+        "train_seconds": 332.9,
+        "stored": false,
+        "note": "ensemble member trained in-leg once, fixed across student seeds, discarded"
+      }
+    ],
+    "ensemble_tail_val_ppl": 3.073279334540439,
+    "single_seed0_tail_val_ppl": 3.191120491442615,
+    "ensemble_minus_single_gap": 0.117841156902176,
+    "member_pairwise_kl_mean": 0.1169059087599938,
+    "gate_required_gap": 0.05,
+    "gate_pass": true,
+    "note": "ensemble ppl from logit-averaged member logits on val64; disagreement = mean pairwise KL member distributions"
+  },
+  "distill_kd_weight_schedule": "fixed w=0.5 both students",
+  "distill_temperature": 2.0,
+  "recipe_lock": "ensghost384 KD logit-average teach512 seeds0/1/2 vs xxlongghost384 KD seed0; AdamW lr1.25e-3; 6k falsifier then 24000 WSD warmup800; teachers fixed across student seeds",
+  "arm_steps": {
+    "ensghost384": 6000,
+    "xxlongghost384": 6000,
+    "ensghost384_repeat": 6000
+  },
+  "compute_unmatched": true,
+  "promote_gap_min": 0.01,
+  "gate_locked": {
+    "control_band": 0.0235,
+    "se_diff_2v2": 0.01177,
+    "note": "teacher gate ens ppl < single by >=0.05 else VOID; 6k falsifier paired gap>+0.01 to spend 24k; PROMOTE gap0>+0.01 AND gates then seed1; PASS 2-seed mean gap>+0.0235 AND abs<=3.0507 AND gates; KILL gap0<-0.01 or falsifier gap<=+0.01; crown only abs<2.9901"
+  },
+  "spec": "398 ENSEMBLE-TEACHER HORIZON GHOST PC: ensghost384 exact champion bytes 24000 KD 3-teach512 logit average vs xxlongghost384 single-teacher KD 24000, 6k falsifier first, PROMOTE/PASS/KILL house bands, crown only abs<2.9901, no rescue",
+  "runner_bug_disclosure": "Runner crashed AFTER all three 6k falsifier arms completed (run_398.py line 1717: TypeError subtracting tail64 None-None, tail_val_perplexity None at 6k / tail_snaps=0), so no proof-398-summary.json was written by the leg. This summary was recorded post-hoc Dec 25 2026 ~16:20 EST by repair subagent from the three collected arm JSONs; verdict arithmetic is on paired raw_val64 (see falsifier.metric_note). run_398.py patched with None-guard/raw fallback for the record; 398 not requeued (dead by band).",
+  "note": "6k falsifier paired gap +0.00715 <= +0.01: FALSIFIER-KILL, 363 ensemble axis closed at horizon, 24000 not spent, no rescue, no seed1. Repeat-same-teacher diagnostic gap -0.00172 (no diversity-free gain either). Teacher engagement was real (ensemble teacher 3.0733 vs single 3.1911, gap +0.11784 >= 0.05 gate, member KL 0.11691) so this is a true negative, not a no-op. Champion xxxlongghost384 2.9901 (392) stands. Spend unchanged $150.4/$200 (PC leg).",
+  "recorded": "2026-12-25T16:20-05:00 repair subagent (driver tick Dec25 ~16:15 EST); STATE.md/QUEUE.md owed driver (two-writer)"
+}
