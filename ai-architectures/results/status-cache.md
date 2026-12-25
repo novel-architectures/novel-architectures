@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4945 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4947 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
+- proof-407-summary.json: None steps=0 acc=None
+- proof-390-summary.json: None steps=3000 acc=None
 - proof-389-summary.json: None steps=3000 acc=None
 - proof-388-summary.json: None steps=3000 acc=None
 - proof-383-summary.json: None steps=6000 acc=None
 - proof-387-summary.json: None steps=3000 acc=None
 - proof-385-summary.json: None steps=3000 acc=None
 - proof-382-summary.json: None steps=6000 acc=None
-- proof-378-summary.json: None steps=3000 acc=None
-- proof-379-summary.json: None steps=3000 acc=None
