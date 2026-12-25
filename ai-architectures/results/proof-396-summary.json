@@ -1,0 +1,910 @@
+{
+  "candidate": "396",
+  "steps": 3000,
+  "means": {},
+  "verdict": "FALSIFIER-FAIL",
+  "verdict_spec": {
+    "candidate_arm": "oceanannealghost384",
+    "candidate_arms": [
+      "oceanannealghost384"
+    ],
+    "plain_arm": null,
+    "control_arms": [
+      {
+        "arm": "xxlongghost384",
+        "band": 0.0235
+      }
+    ],
+    "metric_field": "tail_val_ppl",
+    "band_plain": null,
+    "band_control": 0.0235,
+    "absolute_val_max": 3.0507,
+    "pass_band_val_max": 3.0507,
+    "kill_gap_lt": -0.01,
+    "stage": 1,
+    "promote_gap0_gt": 0.01,
+    "control_band_locked": 0.0235,
+    "coded_saving_frac_min": 0.08,
+    "coded_total_max_bytes": 3442470,
+    "state_floats": {
+      "oceanannealghost384": 122880,
+      "xxlongghost384": 122880
+    },
+    "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+    "teacher_arm": "teach512",
+    "teacher_params": 26273664,
+    "teacher_lr": 0.000625,
+    "control_teacher_arm": "teach512",
+    "control_teacher_params": 26273664,
+    "teacher_shared_per_seed": true,
+    "teacher_tail_val_ppl_gate": [
+      3.14,
+      3.26
+    ],
+    "control_reproduction_gate": {
+      "seed": 0,
+      "ref": 3.0272,
+      "tol": 0.03,
+      "fail": "VOID"
+    },
+    "distill_kd_weight_schedule": "fixed w=0.5 on WT2 batches; CE only on ocean batches",
+    "distill_temperature": 2.0,
+    "recipe_lock": "AdamW lr1.25e-3 both students; shared WT2 teach512 lr0.625e-3; both 24000 WSD warmup800; only batch mixture differs",
+    "arm_steps": {
+      "oceanannealghost384": 24000,
+      "xxlongghost384": 24000,
+      "teach512": 3000
+    },
+    "falsifier": {
+      "steps": 6000,
+      "arms": [
+        "oceanannealghost384",
+        "xxlongghost384",
+        "oceanonly384",
+        "oceanshuffled384"
+      ],
+      "gates": "mixture gap>0.000 AND oceanonly within 0.15 of WT2 control AND shuffled gap<=0.000 else FALSIFIER-FAIL, 24000 leg not spent"
+    },
+    "compute_unmatched": false,
+    "champion_abs_ref": 3.0272,
+    "mixture": {
+      "ocean_fraction_start": 0.85,
+      "ocean_fraction_end": 0.0,
+      "decay": "linear across stable phase steps 0..21600",
+      "cooldown": "WT2-only 21600..24000",
+      "draws": "deterministic Bresenham on cumulative fraction",
+      "ocean_steps_24000": 9180,
+      "ocean_char_frac": 0.3825,
+      "spec_integral_flag": "spec text ~65%/~128M inconsistent with 0.85->0 linear (38.25%/~75.2M); literal schedule implemented"
+    },
+    "note": "396 OCEAN-ANNEAL GHOST PC: oceanannealghost384 exact champion stored shape/bytes, mixture anneal ocean v2 0.85->0 stable phase WT2-only cooldown, CE ocean/KD WT2 shared teach512, vs xxlongghost384 24000 in-leg control; 6k falsifier first; PROMOTE gap0>+0.01+gates then seed1, PASS 2-seed mean>+0.0235 abs<=3.0507 gates, KILL gap0<-0.01 else KILLED-BY-BAND, runner/teacher/control/corpus gate fail = VOID not kill, no rescue"
+  },
+  "primary_metric": "tail_val_ppl",
+  "stack": "autocast_bf16_fla_scan_pc_no_compile",
+  "benchmark_manifest": {
+    "schema_version": 2,
+    "dataset": {
+      "name": "wikitext2-raw-v1",
+      "train": {
+        "file": "train.txt",
+        "sha256": "c58d555a94ada0882d1e8c0b3dc7ba68e1c269da5ad9e7a057300245d130c4e8",
+        "size_bytes": 10951562
+      },
+      "val": {
+        "file": "valid.txt",
+        "sha256": "714a24a5de7459876f7cfdc64837e551dd7cde2a51f95b763ee083fff273e307",
+        "size_bytes": 1148007
+      },
+      "test": {
+        "file": "test.txt",
+        "sha256": "aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc",
+        "size_bytes": 1292013
+      }
+    },
+    "batch": 32,
+    "seq": 256,
+    "steps": 3000,
+    "chars_per_leg": 24576000,
+    "train_seeds": [
+      0,
+      1
+    ],
+    "eval_seeds": [
+      90000,
+      90001,
+      90002,
+      90003,
+      90004,
+      90005,
+      90006,
+      90007,
+      90008,
+      90009,
+      90010,
+      90011,
+      90012,
+      90013,
+      90014,
+      90015,
+      90016,
+      90017,
+      90018,
+      90019,
+      90020,
+      90021,
+      90022,
+      90023,
+      90024,
+      90025,
+      90026,
+      90027,
+      90028,
+      90029,
+      90030,
+      90031,
+      90032,
+      90033,
+      90034,
+      90035,
+      90036,
+      90037,
+      90038,
+      90039,
+      90040,
+      90041,
+      90042,
+      90043,
+      90044,
+      90045,
+      90046,
+      90047,
+      90048,
+      90049,
+      90050,
+      90051,
+      90052,
+      90053,
+      90054,
+      90055,
+      90056,
+      90057,
+      90058,
+      90059,
+      90060,
+      90061,
+      90062,
+      90063
+    ],
+    "eval_batches": 64,
+    "metric_definition": "perplexity = exp(mean token-level cross-entropy over the eval batches); lower is better",
+    "primary_metric": "tail_val_ppl",
+    "code_rev": "unknown",
+    "code_rev_source": "arg",
+    "dirty": false,
+    "arm_recipes": {
+      "oceanannealghost384": {
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp": "swiglu",
+        "mlp_h": 528,
+        "params": 12486000,
+        "stored_params": 12486000,
+        "stored_bytes": 3443486,
+        "macs_per_tok": 12423552,
+        "state_floats": 122880,
+        "distill": {
+          "alpha_hard_ce": 0.5,
+          "temperature": 2.0,
+          "loss": "0.5*CE + 0.5*T^2*KL(student/T || teacher/T) on WT2 batches; CE only on ocean batches"
+        },
+        "stored_bytes_note": "ESTIMATED coded total 3443486 identical ledger to xxlongghost384 champion; actual coded measured in-leg, entropy noise around cap 3442470 disclosed-not-gated (379/385 precedent), saving>=8% gate charged; teacher/corpus not stored",
+        "state_note": "S state floats 122880 identical to champion; zero extra stored bytes",
+        "quant": "ternary_ste_levels_-1_0_1_x_absmean_row (embedding unquantized); codes arithmetic-coded",
+        "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+        "optimizer": "adamw(lr1.25e-3,wd0.01 trunk+head,nodecay holders,fused)",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "wsd warmup800 stable to 21600 linear cooldown to 0 at 24000",
+        "warmup_steps": 800,
+        "lr": 0.00125,
+        "steps": 24000,
+        "lr_note": "inherited champion lr1.25e-3 both arms, no probe (data is the only treatment)",
+        "batch": 32,
+        "seq": 256,
+        "shape": "d384 H6 dk32 dv64 10blk untied + ternary SwiGLU h528 EXACT xxlongghost384 champion stored shape/ledger, bf16 tied embedding, arithmetic-coded codes; OCEAN-ANNEAL GHOST: identical shape/steps/WSD/lr/teacher to xxlongghost384 control; only batch mixture differs: ocean corpus v2 (format-matched SimpleWiki, dedup, decontaminated 0 hits, frozen+hashed) fraction linear 0.85->0.0 across stable phase steps0..21600, WT2-only cooldown 21600..24000, deterministic Bresenham draws, integral 9180 ocean steps = 38.25% chars (spec ~65% figure inconsistent with its schedule, flagged, literal schedule run); CE ocean batches, KD WT2 batches",
+        "teacher": {
+          "arm": "teach512",
+          "d": 512,
+          "heads": 8,
+          "dk": 32,
+          "dv": 64,
+          "n_blocks": 12,
+          "mlp_h": 704,
+          "params": 26273664,
+          "quant": "none_plain_fp",
+          "steps": 3000,
+          "lr": 0.000625,
+          "stored": false,
+          "shared_per_seed": true,
+          "note": "ONE WT2 teach512 per seed shared by both students, in-leg, discarded; KD only on WT2 batches; no ocean teacher"
+        },
+        "mixture": {
+          "ocean_fraction_start": 0.85,
+          "ocean_fraction_end": 0.0,
+          "decay": "linear across stable phase steps 0..21600",
+          "cooldown": "WT2-only 21600..24000",
+          "draws": "deterministic Bresenham on cumulative fraction",
+          "ocean_steps_24000": 9180,
+          "ocean_char_frac": 0.3825,
+          "spec_integral_flag": "spec text ~65%/~128M inconsistent with 0.85->0 linear (38.25%/~75.2M); literal schedule implemented"
+        }
+      },
+      "xxlongghost384": {
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp": "swiglu",
+        "mlp_h": 528,
+        "params": 12486000,
+        "stored_params": 12486000,
+        "stored_bytes": 3443486,
+        "macs_per_tok": 12423552,
+        "state_floats": 122880,
+        "distill": {
+          "alpha_hard_ce": 0.5,
+          "temperature": 2.0,
+          "loss": "0.5*CE + 0.5*T^2*KL(student/T || teacher/T) on WT2 batches; CE only on ocean batches"
+        },
+        "stored_bytes_note": "ESTIMATED coded total 3443486 identical ledger to xxlongghost384 champion; actual coded measured in-leg, entropy noise around cap 3442470 disclosed-not-gated (379/385 precedent), saving>=8% gate charged; teacher/corpus not stored",
+        "state_note": "S state floats 122880 identical to champion; zero extra stored bytes",
+        "quant": "ternary_ste_levels_-1_0_1_x_absmean_row (embedding unquantized); codes arithmetic-coded",
+        "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+        "optimizer": "adamw(lr1.25e-3,wd0.01 trunk+head,nodecay holders,fused)",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "wsd warmup800 stable to 21600 linear cooldown to 0 at 24000",
+        "warmup_steps": 800,
+        "lr": 0.00125,
+        "steps": 24000,
+        "lr_note": "inherited champion lr1.25e-3 both arms, no probe (data is the only treatment)",
+        "batch": 32,
+        "seq": 256,
+        "shape": "d384 H6 dk32 dv64 10blk untied + ternary SwiGLU h528 EXACT xxlongghost384 champion stored shape/ledger, bf16 tied embedding, arithmetic-coded codes; xxlongghost384 control (385 champion recipe, tail64 3.0272): WT2 only, soft targets from shared per-seed teach512, loss 0.5*CE+0.5*T^2*KL T=2, all-AdamW lr1.25e-3; identical init/recipe to oceanannealghost384, only batch mixture differs; seed0 control-reproduction gate within 0.03 of 3.0272 else VOID",
+        "teacher": {
+          "arm": "teach512",
+          "d": 512,
+          "heads": 8,
+          "dk": 32,
+          "dv": 64,
+          "n_blocks": 12,
+          "mlp_h": 704,
+          "params": 26273664,
+          "quant": "none_plain_fp",
+          "steps": 3000,
+          "lr": 0.000625,
+          "stored": false,
+          "shared_per_seed": true,
+          "note": "ONE WT2 teach512 per seed shared by both students, in-leg, discarded; KD only on WT2 batches; no ocean teacher"
+        }
+      },
+      "oceanonly384": {
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp": "swiglu",
+        "mlp_h": 528,
+        "params": 12486000,
+        "stored_params": 12486000,
+        "stored_bytes": 3443486,
+        "macs_per_tok": 12423552,
+        "state_floats": 122880,
+        "distill": {
+          "loss": "CE only, no KD, no teacher"
+        },
+        "stored_bytes_note": "ESTIMATED coded total 3443486 identical ledger to xxlongghost384 champion; actual coded measured in-leg, entropy noise around cap 3442470 disclosed-not-gated (379/385 precedent), saving>=8% gate charged; teacher/corpus not stored",
+        "state_note": "S state floats 122880 identical to champion; zero extra stored bytes",
+        "quant": "ternary_ste_levels_-1_0_1_x_absmean_row (embedding unquantized); codes arithmetic-coded",
+        "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+        "optimizer": "adamw(lr1.25e-3,wd0.01 trunk+head,nodecay holders,fused)",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "wsd warmup200 stable to 5400 linear cooldown to 0 at 6000 (falsifier only)",
+        "warmup_steps": 200,
+        "lr": 0.00125,
+        "steps": 6000,
+        "lr_note": "inherited champion lr1.25e-3 both arms, no probe (data is the only treatment)",
+        "batch": 32,
+        "seq": 256,
+        "shape": "d384 H6 dk32 dv64 10blk untied + ternary SwiGLU h528 EXACT xxlongghost384 champion stored shape/ledger, bf16 tied embedding, arithmetic-coded codes; oceanonly384 FALSIFIER DIAGNOSTIC ONLY (6000 steps): ocean corpus v2 CE only, no WT2, no KD; gate within 0.15 of 6000-step WT2 control on WT2 val; never stored/crowned"
+      },
+      "oceanshuffled384": {
+        "d": 384,
+        "heads": 6,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 10,
+        "mlp": "swiglu",
+        "mlp_h": 528,
+        "params": 12486000,
+        "stored_params": 12486000,
+        "stored_bytes": 3443486,
+        "macs_per_tok": 12423552,
+        "state_floats": 122880,
+        "distill": {
+          "alpha_hard_ce": 0.5,
+          "temperature": 2.0,
+          "loss": "0.5*CE + 0.5*T^2*KL(student/T || teacher/T) on WT2 batches; CE only on ocean batches"
+        },
+        "stored_bytes_note": "ESTIMATED coded total 3443486 identical ledger to xxlongghost384 champion; actual coded measured in-leg, entropy noise around cap 3442470 disclosed-not-gated (379/385 precedent), saving>=8% gate charged; teacher/corpus not stored",
+        "state_note": "S state floats 122880 identical to champion; zero extra stored bytes",
+        "quant": "ternary_ste_levels_-1_0_1_x_absmean_row (embedding unquantized); codes arithmetic-coded",
+        "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+        "optimizer": "adamw(lr1.25e-3,wd0.01 trunk+head,nodecay holders,fused)",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "wsd warmup200 stable to 5400 linear cooldown to 0 at 6000 (falsifier only)",
+        "warmup_steps": 200,
+        "lr": 0.00125,
+        "steps": 6000,
+        "lr_note": "inherited champion lr1.25e-3 both arms, no probe (data is the only treatment)",
+        "batch": 32,
+        "seq": 256,
+        "shape": "d384 H6 dk32 dv64 10blk untied + ternary SwiGLU h528 EXACT xxlongghost384 champion stored shape/ledger, bf16 tied embedding, arithmetic-coded codes; oceanshuffled384 FALSIFIER IDENTITY ONLY (6000 steps): same mixture schedule/KD as oceanannealghost384 falsifier arm but ocean window chars deterministically permuted (marginals/format kept, sequence destroyed); gate gap vs WT2 control <=0.000; never stored/crowned",
+        "teacher": {
+          "arm": "teach512",
+          "d": 512,
+          "heads": 8,
+          "dk": 32,
+          "dv": 64,
+          "n_blocks": 12,
+          "mlp_h": 704,
+          "params": 26273664,
+          "quant": "none_plain_fp",
+          "steps": 3000,
+          "lr": 0.000625,
+          "stored": false,
+          "shared_per_seed": true,
+          "note": "ONE WT2 teach512 per seed shared by both students, in-leg, discarded; KD only on WT2 batches; no ocean teacher"
+        }
+      },
+      "teach512": {
+        "shape": "d512 H8 dk32 dv64 12blk + plain (non-ternary) SwiGLU h704 TEACHER ONLY, trained in-leg 3000 steps per seed on WT2 only, soft targets, discarded, not stored; identity gate tail_val_ppl in [3.14,3.26] before any student, else VOID",
+        "d": 512,
+        "heads": 8,
+        "dk": 32,
+        "dv": 64,
+        "n_blocks": 12,
+        "mlp_h": 704,
+        "params": 26273664,
+        "stored_bytes": 52547328,
+        "macs_per_tok": 25559040,
+        "state_floats": 196608,
+        "stored_bytes_note": "teacher NOT stored; figure is fp weight bytes for scale disclosure only",
+        "quant": "none_identity_plain",
+        "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+        "optimizer": "adamw(lr0.625e-3,wd0.01,nodecay holders,fused)",
+        "wd": 0.01,
+        "wd_trunk": 0.01,
+        "wd_head": 0.01,
+        "wd_nodecay_holders": 0.0,
+        "schedule": "wsd warmup100 stable to 2700 linear cooldown to 0 at 3000",
+        "warmup_steps": 100,
+        "lr": 0.000625,
+        "lr_note": "inherited 345 probe winner, no re-probe",
+        "batch": 32,
+        "seq": 256
+      }
+    },
+    "library_versions": {
+      "torch": "2.11.0+cu128",
+      "flash-linear-attention": "0.6.2",
+      "numpy": "2.5.5",
+      "triton": "3.6.0"
+    },
+    "extra": {
+      "stack": "autocast_bf16_fla_scan_pc_no_compile",
+      "candidate": "396",
+      "staged": false,
+      "stage": 1,
+      "promote_gap_min": 0.01,
+      "leg": "396-ocean-anneal-ghost-falsifier6k-seed0-plus-seed1-on-promote",
+      "arms": [
+        "oceanannealghost384",
+        "xxlongghost384",
+        "oceanonly384",
+        "oceanshuffled384",
+        "teach512"
+      ],
+      "mixture_24000": {
+        "total_steps": 24000,
+        "stable_end": 21600,
+        "ocean_steps": 9180,
+        "wt2_steps": 14820,
+        "ocean_step_frac": 0.3825,
+        "ocean_steps_stable": 9180,
+        "ocean_steps_cooldown": 0,
+        "fraction_start": 0.85,
+        "fraction_at_stable_end_minus1": 3.935185185182655e-05,
+        "fraction_cooldown": 0.0
+      },
+      "mixture_6000": {
+        "total_steps": 6000,
+        "stable_end": 5400,
+        "ocean_steps": 2295,
+        "wt2_steps": 3705,
+        "ocean_step_frac": 0.3825,
+        "ocean_steps_stable": 2295,
+        "ocean_steps_cooldown": 0,
+        "fraction_start": 0.85,
+        "fraction_at_stable_end_minus1": 0.00015740740740740055,
+        "fraction_cooldown": 0.0
+      },
+      "ocean_v2_ids_sha256": "d4c022529161c502b95c63d2f8c1c3018bf4581e3736868172f077f02fa5fead",
+      "ocean_v2_txt_sha256": "7bcd4afbc92a59a301fbda4c6f743f684e99d73abe1f7e63bd7e14d8826ee0cb",
+      "ocean_v2_chars": 149999965,
+      "use_compile": false
+    },
+    "config_hash": "6c392fb1f175c402c9ae7df1898a0ff40ae166c89aa2d0651e7ae8d148b614d2",
+    "run_hash": "21dd603b8aa015bc9d5f2734bc17e13015fb30f8bab3033577203dae26b9edaf",
+    "manifest_hash": "21dd603b8aa015bc9d5f2734bc17e13015fb30f8bab3033577203dae26b9edaf"
+  },
+  "stage": 1,
+  "leg": "396-ocean-anneal-ghost-falsifier6k-seed0-plus-seed1-on-promote",
+  "gap_per_seed": [
+    null,
+    null
+  ],
+  "gap0": null,
+  "gap1": null,
+  "gap_xxlongghost384_minus_oceanannealghost384": null,
+  "mean_gap": null,
+  "promoted": false,
+  "passed": false,
+  "seeds_run": [],
+  "best_candidate": "oceanannealghost384",
+  "absolute_val_max": 3.0507,
+  "absolute_ok": false,
+  "champion_abs_ref": 3.0272,
+  "crown_eligible": false,
+  "under_3_0": false,
+  "void_reason": null,
+  "falsifier": {
+    "status": "ok",
+    "passed": false,
+    "gap_mixture": 0.009877188869855225,
+    "gap_shuffled": -0.12367340206443922,
+    "oceanonly_minus_control": 0.2599462112612314,
+    "control_tail64": 3.1228049700330374,
+    "gates": {
+      "mixture_gap_gt_0": true,
+      "oceanonly_within_0.15": false,
+      "shuffled_gap_le_0": true,
+      "leak_ok": false
+    }
+  },
+  "phases": {
+    "falsifier": {
+      "status": "ok",
+      "rc": 0,
+      "reason": null
+    }
+  },
+  "mixture_24000": {
+    "total_steps": 24000,
+    "stable_end": 21600,
+    "ocean_steps": 9180,
+    "wt2_steps": 14820,
+    "ocean_step_frac": 0.3825,
+    "ocean_steps_stable": 9180,
+    "ocean_steps_cooldown": 0,
+    "fraction_start": 0.85,
+    "fraction_at_stable_end_minus1": 3.935185185182655e-05,
+    "fraction_cooldown": 0.0
+  },
+  "mixture_6000": {
+    "total_steps": 6000,
+    "stable_end": 5400,
+    "ocean_steps": 2295,
+    "wt2_steps": 3705,
+    "ocean_step_frac": 0.3825,
+    "ocean_steps_stable": 2295,
+    "ocean_steps_cooldown": 0,
+    "fraction_start": 0.85,
+    "fraction_at_stable_end_minus1": 0.00015740740740740055,
+    "fraction_cooldown": 0.0
+  },
+  "spec_integral_flag": "spec ~65% ocean integral inconsistent with literal 0.85->0 linear schedule (38.25%, 9180/24000 steps); literal schedule run, integral logged",
+  "ocean_v2": {
+    "ids_sha256": "d4c022529161c502b95c63d2f8c1c3018bf4581e3736868172f077f02fa5fead",
+    "txt_sha256": "7bcd4afbc92a59a301fbda4c6f743f684e99d73abe1f7e63bd7e14d8826ee0cb",
+    "meta_sha256": "050aeaa1b4da3088930a0dd40b84f6f0df089902d9982128d053c18294581c6f",
+    "chars": 149999965,
+    "decontam_hits": 0,
+    "ocean_fractions": {
+      "chars": 149999965,
+      "space_frac": 0.19791541284692968,
+      "punct_frac": 0.020260391394091325,
+      "period_frac": 0.010002975667360988,
+      "comma_frac": 0.009286022166738506,
+      "newline_frac": 0.01238332955611023,
+      "digit_frac": 0.020699284829833128,
+      "at_frac": 0.00338836745728574,
+      "equals_frac": 0.006604341541013027,
+      "headings": 249554
+    },
+    "wt2_train_fractions": {
+      "chars": 10929707,
+      "space_frac": 0.18991597853446573,
+      "punct_frac": 0.017902401226309178,
+      "period_frac": 0.00771210060800349,
+      "comma_frac": 0.009389455728319158,
+      "newline_frac": 0.005533908640002884,
+      "digit_frac": 0.015541862192646153,
+      "at_frac": 0.0041721155013579045,
+      "equals_frac": 0.0027054705126130095,
+      "headings": 6211
+    }
+  },
+  "teachers": [],
+  "distill_kd_weight_schedule": "fixed w=0.5 on WT2 batches; CE only on ocean batches",
+  "distill_temperature": 2.0,
+  "recipe_lock": "AdamW lr1.25e-3 both students; shared WT2 teach512 lr0.625e-3; both 24000 WSD warmup800; only batch mixture differs",
+  "arm_steps": {
+    "oceanannealghost384": 24000,
+    "xxlongghost384": 24000,
+    "oceanonly384": 6000,
+    "oceanshuffled384": 6000,
+    "teach512": 3000
+  },
+  "compute_unmatched": false,
+  "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+  "promote_gap_min": 0.01,
+  "coded_gate": {
+    "saving_frac_min": 0.08,
+    "coded_total_max_bytes": 3442470,
+    "note": "identical stored ledger both students; actual coded entropy noise around cap 3442470 disclosed-not-gated, saving>=8% charged; teacher/corpus not stored"
+  },
+  "chosen_lr": {
+    "oceanannealghost384": 0.00125,
+    "xxlongghost384": 0.00125,
+    "teach512": 0.000625
+  },
+  "meta": {
+    "device": "NVIDIA GeForce RTX 4060 Ti",
+    "torch": "2.11.0+cu128",
+    "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+    "stack": "autocast_bf16_fla_scan_pc_no_compile",
+    "use_compile": false,
+    "compile_mode": null,
+    "eval_packed": "eager_raw",
+    "outdir": "/mnt/c/Users/bubby/ai-lab/out396",
+    "wt2_env": "/mnt/c/Users/bubby/ai-lab/data/wikitext2-raw-v1",
+    "ocean_v2_bin_env": "/mnt/c/Users/bubby/ai-lab/data/ocean-ghost/ocean-v2.ids.bin",
+    "ocean_v2_meta_env": "/mnt/c/Users/bubby/ai-lab/data/ocean-ghost/ocean-v2-meta.json",
+    "runner_sha256": "cf6d6b83e8b3440e339ed03903e54bde1e8ced5b9b5f5da7547cd31cf92e633c",
+    "bench_compile_oceanannealghost384": {
+      "skipped": true,
+      "use_compile": false,
+      "stack": "autocast_bf16_fla_scan_pc_no_compile"
+    },
+    "smoke_teacher_student": {
+      "teacher_leak": 0.0,
+      "teacher_params": 26273664,
+      "oceanannealghost384_kd_smoke": [
+        0.17842715978622437
+      ],
+      "xxlongghost384_kd_smoke": [
+        0.17842715978622437,
+        0.17815479636192322,
+        0.17785781621932983
+      ],
+      "oceanonly384_kd_smoke": []
+    },
+    "optimizer": "adamw(lr1.25e-3 both students, wd0.01, fused); shared WT2 teach512 lr0.625e-3",
+    "distill": "fixed w=0.5 T=2 on WT2 batches, CE only on ocean batches; ONE shared WT2 teach512 per seed/phase in-leg discarded; mixture ocean 0.85->0 stable, WT2-only cooldown; falsifier 6k first; subprocess per phase"
+  },
+  "verify": {
+    "mechanism": "396 OCEAN-ANNEAL GHOST PC: oceanannealghost384 exact champion stored shape/bytes/params, mixture anneal ocean-v2 0.85->0 stable WT2-only cooldown CE-ocean/KD-WT2 shared teach512, vs xxlongghost384 24000 control, 6k falsifier first (mixture/WT2/oceanonly/shuffled), PROMOTE gap0>+0.01+gates then seed1, PASS 2-seed mean>+0.0235 abs<=3.0507, KILL gap0<-0.01 else KILLED-BY-BAND, runner/corpus/teacher/control gate fail VOID, FLA bf16 eager USE_COMPILE=0, checkpoints headline students/seeds",
+    "stack": "autocast_bf16_fla_scan_pc_no_compile",
+    "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+    "n_blocks": {
+      "oceanannealghost384": 10,
+      "xxlongghost384": 10,
+      "plain": 6
+    },
+    "stored_bytes": {
+      "oceanannealghost384": 3443486,
+      "xxlongghost384": 3443486,
+      "plain": 3753282
+    },
+    "state_floats": {
+      "oceanannealghost384": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 20480,
+        "n_blocks": 10,
+        "heads": 6,
+        "total_floats_all_heads_layers": 122880,
+        "state_bytes_fp32": 491520,
+        "state_bytes_bf16": 245760,
+        "state_bytes_int8": 122880
+      },
+      "xxlongghost384": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 20480,
+        "n_blocks": 10,
+        "heads": 6,
+        "total_floats_all_heads_layers": 122880,
+        "state_bytes_fp32": 491520,
+        "state_bytes_bf16": 245760,
+        "state_bytes_int8": 122880
+      },
+      "plain": {
+        "per_layer_per_head": [
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "avg_per_head": 2048,
+        "total_per_head_all_layers": 12288,
+        "n_blocks": 6,
+        "heads": 4,
+        "total_floats_all_heads_layers": 49152,
+        "state_bytes_fp32": 196608,
+        "state_bytes_bf16": 98304,
+        "state_bytes_int8": 49152
+      }
+    },
+    "kd_weight": {
+      "w_fixed": 0.5,
+      "teacher_for": {
+        "oceanannealghost384": [
+          "teach512",
+          0.000625
+        ],
+        "xxlongghost384": [
+          "teach512",
+          0.000625
+        ],
+        "oceanshuffled384": [
+          "teach512",
+          0.000625
+        ]
+      }
+    },
+    "oceanannealghost384_ledger": {
+      "params": 12486000,
+      "stored_params": 12486000,
+      "arm_steps": {
+        "oceanannealghost384": 24000,
+        "xxlongghost384": 24000,
+        "oceanonly384": 6000,
+        "oceanshuffled384": 6000,
+        "teach512": 3000
+      },
+      "compute_unmatched": false,
+      "est_coded": 3443486,
+      "cap": 3442470,
+      "state_floats": 122880,
+      "note": "exact champion stored shape/bytes/params; zero extra stored bytes"
+    },
+    "coder_selftest": {
+      "synthetic_symbols": 300000,
+      "synthetic_coded_bytes": 59406,
+      "synthetic_bits_per_symbol": 1.5842,
+      "roundtrip_exact": true,
+      "edge_cases_exact": true
+    },
+    "sched_wsd_3000": {
+      "0": 0.01,
+      "100": 1.0,
+      "2700": 1.0,
+      "2850": 0.5,
+      "3000": 0.0
+    },
+    "wd_groups_ok": true,
+    "fused_adamw": true,
+    "opt_partition_ok": true,
+    "falsifier_steps": 6000,
+    "kd_grad_student_only": true,
+    "arm_steps": {
+      "oceanannealghost384": 24000,
+      "xxlongghost384": 24000,
+      "oceanonly384": 6000,
+      "oceanshuffled384": 6000,
+      "teach512": 3000
+    },
+    "white_arms": [],
+    "tail_snaps": [
+      2400,
+      2500,
+      2600,
+      2700,
+      2800,
+      2900,
+      3000
+    ],
+    "eval_batches": 64,
+    "batch_identity_ok": true,
+    "mixture_24000": {
+      "total_steps": 24000,
+      "stable_end": 21600,
+      "ocean_steps": 9180,
+      "wt2_steps": 14820,
+      "ocean_step_frac": 0.3825,
+      "ocean_steps_stable": 9180,
+      "ocean_steps_cooldown": 0,
+      "fraction_start": 0.85,
+      "fraction_at_stable_end_minus1": 3.935185185182655e-05,
+      "fraction_cooldown": 0.0
+    },
+    "mixture_6000": {
+      "total_steps": 6000,
+      "stable_end": 5400,
+      "ocean_steps": 2295,
+      "wt2_steps": 3705,
+      "ocean_step_frac": 0.3825,
+      "ocean_steps_stable": 2295,
+      "ocean_steps_cooldown": 0,
+      "fraction_start": 0.85,
+      "fraction_at_stable_end_minus1": 0.00015740740740740055,
+      "fraction_cooldown": 0.0
+    },
+    "ocean_v2": {
+      "ids_sha256": "d4c022529161c502b95c63d2f8c1c3018bf4581e3736868172f077f02fa5fead",
+      "txt_sha256": "7bcd4afbc92a59a301fbda4c6f743f684e99d73abe1f7e63bd7e14d8826ee0cb",
+      "chars": 149999965,
+      "decontam_hits": 0,
+      "ocean_fractions": {
+        "chars": 149999965,
+        "space_frac": 0.19791541284692968,
+        "punct_frac": 0.020260391394091325,
+        "period_frac": 0.010002975667360988,
+        "comma_frac": 0.009286022166738506,
+        "newline_frac": 0.01238332955611023,
+        "digit_frac": 0.020699284829833128,
+        "at_frac": 0.00338836745728574,
+        "equals_frac": 0.006604341541013027,
+        "headings": 249554
+      },
+      "wt2_train_fractions": {
+        "chars": 10929707,
+        "space_frac": 0.18991597853446573,
+        "punct_frac": 0.017902401226309178,
+        "period_frac": 0.00771210060800349,
+        "comma_frac": 0.009389455728319158,
+        "newline_frac": 0.005533908640002884,
+        "digit_frac": 0.015541862192646153,
+        "at_frac": 0.0041721155013579045,
+        "equals_frac": 0.0027054705126130095,
+        "headings": 6211
+      }
+    },
+    "init_deterministic": true,
+    "quant_ternary_exact": true,
+    "cross_arm_init_identical": true,
+    "export_shape_identity": true,
+    "plain_identity": true,
+    "equiv_chunkwise_vs_naive": {
+      "oceanannealghost384": {
+        "out_max_abs": 1.4901161193847656e-07,
+        "out_rel": 2.1681351825009187e-07,
+        "grad_norms": [
+          73.01811981201172,
+          74.35657501220703,
+          24.602815628051758,
+          33.98841094970703,
+          22.502748489379883
+        ]
+      },
+      "xxlongghost384": {
+        "out_max_abs": 1.4901161193847656e-07,
+        "out_rel": 2.1681351825009187e-07,
+        "grad_norms": [
+          73.01811981201172,
+          74.35657501220703,
+          24.602815628051758,
+          33.98841094970703,
+          22.502748489379883
+        ]
+      }
+    },
+    "leak_oceanannealghost384": 0.0,
+    "rf_oceanannealghost384": [
+      0.99609375,
+      0.03643798828125,
+      0.033203125
+    ],
+    "eval_smoke_oceanannealghost384": 1208.6051547495615,
+    "leaky_worst": 2.36328125,
+    "leak_xxlongghost384": 0.0,
+    "rf_xxlongghost384": [
+      0.99609375,
+      0.03643798828125,
+      0.033203125
+    ],
+    "eval_smoke_xxlongghost384": 1208.6051547495615,
+    "grad_probe_ok": true,
+    "bench_compile_oceanannealghost384": {
+      "skipped": true,
+      "use_compile": false,
+      "stack": "autocast_bf16_fla_scan_pc_no_compile"
+    },
+    "smoke_teacher_student": {
+      "teacher_leak": 0.0,
+      "teacher_params": 26273664,
+      "oceanannealghost384_kd_smoke": [
+        0.17842715978622437
+      ],
+      "xxlongghost384_kd_smoke": [
+        0.17842715978622437,
+        0.17815479636192322,
+        0.17785781621932983
+      ],
+      "oceanonly384_kd_smoke": []
+    }
+  },
+  "timing_guard": {
+    "s_per_step": {
+      "oceanannealghost384": 0.06423651695251464
+    },
+    "projected_total_s": 9186.51068687439,
+    "projected_hours": 2.5518085241317747,
+    "scan": "fla_chunk_gated_delta_rule_bf16_pc",
+    "stack": "autocast_bf16_fla_scan_pc_no_compile",
+    "use_compile": false
+  },
+  "bench_compile_oceanannealghost384": {
+    "skipped": true,
+    "use_compile": false,
+    "stack": "autocast_bf16_fla_scan_pc_no_compile"
+  },
+  "gate_locked": {
+    "control_band": 0.0235,
+    "note": "FALSIFIER 6k first; PROMOTE gap0>+0.01 AND gates both arms then seed1 immediately; PASS 2-seed mean gap>+0.0235 AND abs<=3.0507 AND gates both seeds; KILL gap0<-0.01; else KILLED-BY-BAND; runner/corpus/teacher/control gate fail = VOID not kill; no rescue"
+  },
+  "spec": "396 OCEAN-ANNEAL GHOST PC: mixture anneal ocean-v2 0.85->0 stable WT2-only cooldown, CE ocean/KD WT2 shared teach512, vs xxlongghost384 24000 control, falsifier first, bands unmoved",
+  "total_seconds": 2570.1,
+  "candidate_arm_missing_from_means": true
+}
