@@ -1,0 +1,42 @@
+{
+  "candidate": 367,
+  "kind": "lrprobe",
+  "arm": "hybrid384",
+  "seed": 0,
+  "lr": 0.000625,
+  "diverged": false,
+  "steps": 400,
+  "steps_executed": 400,
+  "schedule_steps": 3000,
+  "batch": 32,
+  "seq_len": 256,
+  "warmup_steps": 100,
+  "schedule": "wsd",
+  "wd": 0.01,
+  "params": 12481392,
+  "d": 384,
+  "heads": 6,
+  "dk": 32,
+  "attn_dk": 64,
+  "dv": 64,
+  "mlp_h": 502,
+  "attn_blocks_0indexed": [
+    3,
+    7
+  ],
+  "attn_blocks_1indexed": [
+    4,
+    8
+  ],
+  "ternary": true,
+  "stored_bytes": 3443069,
+  "stack": "autocast_fp16_fla_scan_compile_kaggle",
+  "teacher": "ONE shared teach512 seed0, KD 0.5CE+0.5T2KL T=2",
+  "distill_kd_final": 0.7533071637153625,
+  "val_perplexity": 4.342410781344483,
+  "val_ppl10": 4.270751403310716,
+  "clip_fraction": 1.0,
+  "skipped_steps": 0,
+  "final_train_loss": 1.4694225788116455,
+  "train_seconds": 212.8
+}
