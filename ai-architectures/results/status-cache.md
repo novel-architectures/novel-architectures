@@ -1,5 +1,5 @@
 # Status cache — regenerated from results/*.json
-(4984 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
+(4998 result files. Do not hand-edit: run `python3 scripts/build-status-cache.py`.)
 
 ## Recall leaders (MQAR headline, 2000/6000 steps)
 - mqar-xlstm.json: MQAR 0.951 (steps 2000, d=64, train_pairs=None)
@@ -16,11 +16,11 @@
 ## Gates: 3 PASS / 29 FAIL of 32 gate files
 
 ## Most recent results
-- proof-362-teach512-teacher-seed0.json: None steps=3000 acc=None
-- proof-362-tape384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- proof-362-summary.json: None steps=3000 acc=None
-- proof-362-ghost384-d384-s3000-lr0.00125-seed0.json: charlm steps=3000 acc=None
-- ckpt-362-tape384-seed0.json: None steps=None acc=None
-- ckpt-362-ghost384-seed0.json: None steps=None acc=None
-- proof-414-summary.json: None steps=3000 acc=None
-- proof-367-teach512-teacher-seed0.json: None steps=3000 acc=None
+- proof-421-teach512A-teacher-seed1.json: None steps=3000 acc=None
+- proof-421-teach512A-teacher-seed0.json: None steps=3000 acc=None
+- proof-421-summary.json: None steps=6000 acc=None
+- proof-421-lrprobe-kdlight384-lr0.0025-seed0.json: None steps=400 acc=None
+- proof-421-lrprobe-kdlight384-lr0.00125-seed0.json: None steps=400 acc=None
+- proof-421-lrprobe-kdlight384-lr0.000625-seed0.json: None steps=400 acc=None
+- proof-421-kdlight384-d384-s6000-lr0.0025-seed1.json: charlm steps=6000 acc=None
+- proof-421-kdlight384-d384-s6000-lr0.0025-seed0.json: charlm steps=6000 acc=None

@@ -1,0 +1,14 @@
+{
+  "candidate": 421,
+  "kind": "lrprobe",
+  "arm": "kdlight384",
+  "seed": 0,
+  "lr": 0.0025,
+  "val_perplexity": 4.246201744170519,
+  "val_ppl10": 4.183997504714552,
+  "steps": 400,
+  "distill_alpha": 0.75,
+  "ternary": true,
+  "stored_bytes": 3443486,
+  "stack": "autocast_fp16_fla_scan_compile_kaggle"
+}
