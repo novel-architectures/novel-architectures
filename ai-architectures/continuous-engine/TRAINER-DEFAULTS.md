@@ -68,3 +68,21 @@ sched.step()
 Verify block in each leg must re-run: leak future-swap (0.0), scan equiv
 vs fp32 ref (fp16 out_rel ~0.0006), init-identical across arms,
 batch-identity if preloaded batches replace batch(seed) calls.
+
+## Kaggle additions — Dec 25 2026 audit (Thomas: apply all efficiencies)
+Full audit: logs/kaggle-efficiency-2026-12-25.md. Checker:
+`python3 scripts/kaggle_efficiency.py <runner.py>` (required rows must
+not read MISSING before push; tests scripts/test_kaggle_efficiency.py).
+- PAIRED_INTERLEAVE default True for shared-teacher student pairs on
+  identical batches: teacher forward once per step, complete-step
+  order, bench-gated with sequential fallback disclosed. Projected
+  ~1.14x whole-leg (PC teacher-fwd share), unmeasured on Kaggle until
+  first paired leg benches. Sequential only with written reason.
+- SHIP_RAW_PRIMARY default True (397), tail64 recorded; tail bands
+  only if pre-registered in writing before push. Never move bands on
+  a running/queued leg.
+- Seed1-in-leg elapsed-time guard (never gap-dependent), timing guard
+  includes fresh compile cost (no persistent inductor cache on Kaggle).
+- Not on Kaggle: ARM_CACHE (gated/ephemeral FS), full teacher-logits
+  cache (~57GB/seed infeasible; pairing replaces it), data-parallel
+  (changes batch semantics).
