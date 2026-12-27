@@ -86,3 +86,37 @@ not read MISSING before push; tests scripts/test_kaggle_efficiency.py).
 - Not on Kaggle: ARM_CACHE (gated/ephemeral FS), full teacher-logits
   cache (~57GB/seed infeasible; pairing replaces it), data-parallel
   (changes batch semantics).
+
+
+## Checkpoint/resume (Thomas Dec 26 2026)
+PC legs: scripts/checkpoint_resume.py mandatory. Full resume
+checkpoint every CKPT_INTERVAL=1000 steps (weights+optimizer+
+scheduler+tail-avg+histories+RNG+config hash incl runner sha),
+force-save + exit 75 on gaming SIGTERM/flag, exact frozen teacher
+persisted to disk, leg_state.json persists probe winners/finished
+arms. Local queue relaunches after gaming; arm resumes same run
+(batches deterministic by step), max loss 1000 steps. Attempts cap
+50 when resume ckpt/leg-state exists (2 crash-loop cap otherwise).
+Resume events disclosed in headline JSON + summary. Reference glue
+416/417 runners. Config-hash mismatch = stale ckpt renamed, fresh
+start loudly, never silent resume under changed code.
+
+## KD temperature T=1 (Thomas Dec 27 2026, 430 PASS)
+430 KD-TEMP1 PASS: T=1 tail64 3.1190 vs T=2 3.1510, mean gap
++0.03200 (seeds +0.02886/+0.03514) > PASS +0.0235, 6000 steps,
+frozen 414 teacher. PERMANENT DEFAULT for every new/queued KD leg:
+temperature T=1, alpha0.5, loss 0.5*CE + 0.5*1^2*KL(student ||
+teacher) = 0.5CE+0.5KL, ALL arms incl. control. No T=2 inheritance,
+no temperature sweep/rescue. Running legs untouched (fairness);
+queued-not-started legs re-lock to T=1 pre-start with abs gates
+re-based on 430 temp1 3.1190 where applicable, disclosed in spec.
+Record distill temperature=1.0 in arm recipes/summary.
+STALE-ASSERT GUARD (Dec27, after 417 verify death 02:38 + 435 ERROR
+~03:35, both zero-step stale T=2-era asserts): before pushing or
+launching any KD leg, run
+`python3 scripts/audit_stale_kd_asserts.py <runner> <spec>` — must
+exit 0. It fails on DISTILL_T/KD_TEMPERATURE/T_BY_ARM != 1.0,
+kd_coeff assert != 0.5, arm-recipe temperature != 1.0, or prose
+locking T=2. Also confirm the kernel slug is in
+logs/kaggle-active.txt at push time (435's ERROR sat unnoticed
+because its slug was missing and self-loop never polled it).
