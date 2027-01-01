@@ -9,17 +9,22 @@ Independent research into cheaper alternatives to the transformer: small models 
 - In a matched **3,000-step** comparison, the champion shape beat a ternary transformer by **+0.0767 perplexity**. Caveat, stated plainly: that is a 3,000-step decider, not a 48,000-step proof.
 - The long-term target is around **2.0 perplexity** at this storage size. That bar has not been met, and it may sit below the entropy floor of the current protocol. We report it as a target, not a claim.
 
-## What is published here
+The core architecture is a gated DeltaNet-style recurrent mixer with full attention in some layers, ternary weights, and a tied-embedding head. A clean reference implementation is in `model.py`. The training recipe and distillation pipeline are not published here.
 
-- `FINDINGS.md` — the main results ledger: what was tried, what worked, what was killed, and why.
-- `model.py` — a clean reference implementation of the core architecture (a gated DeltaNet-style recurrent mixer; no training recipe, no distillation pipeline).
-- `RESEARCH_ETHICS.md` — how this work is conducted and reported.
+## How the work is run
 
-## How we work
+- One or two candidates at a time, each tested against a pre-registered verdict rule written before the run.
+- Matched-budget baselines for every comparison claim.
+- Negative results published with the same care as positive ones — see the killed list in `FINDINGS.md`.
+- No breakthrough claims. If a rule is passed, the numbers and the rule are shown together.
+- Compute is rented by the hour and every run is budgeted; the goal is cheaper AI, including the research itself.
 
-- Pre-registered kill bands: experiments state their failure criteria before they run, and negative results are reported, not buried.
-- Matched comparisons: claims require same-budget, same-protocol controls. Unmatched numbers are labeled as such.
-- No breakthrough claims. This is incremental, measured research at small scale, published so others can check it.
+See [`FINDINGS.md`](FINDINGS.md) for the full results ledger and [`RESEARCH_ETHICS.md`](RESEARCH_ETHICS.md) for how the work is conducted and reported.
+
+## Repository layout
+
+- `model.py` — reference implementation of the core architecture.
+- `FINDINGS.md` — results, comparisons, and killed directions, updated as results land.
 
 ## December 31, 2026 update
 
@@ -36,4 +41,4 @@ Feedback we can give early-access programs: measured tool-use failures, latency,
 
 ## License
 
-AGPL-3.0. See `LICENSE`.
+AGPL-3.0. See [`LICENSE`](LICENSE).
